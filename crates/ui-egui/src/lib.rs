@@ -11,7 +11,7 @@
 pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
     icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/com.deskpilot.pilotvector.png")),
     accent: Some([0xe8, 0x57, 0x3f]),
-    ..craft::update::suite::PILOTVECTOR
+    ..craft::update::suite::VECTORCRAFT
 };
 
 /// Translate a UI string literal into the language the UI is drawn in (see [`i18n`]).
