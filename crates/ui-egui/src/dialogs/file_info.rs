@@ -32,7 +32,7 @@ use craft::ui::runtime::overlay::CloseReason;
 use craft::ui::sections::GroupBox;
 use craft::ui::text::{ChipField, SelectableText, TextField};
 use serde_json::{Map, Value, json};
-use vectorcraft_doc::CopyrightStatus;
+use pilotvector_doc::CopyrightStatus;
 use pilotvector_doc::metadata::MAX_RATING;
 
 use crate::{PilotvectorApp, file_asks};
@@ -821,7 +821,7 @@ mod tests {
         assert!(with_dialog(&app, |_| ()).is_none(), "OK closes the dialog");
         let st = app.session.active().unwrap();
         let m = &st.doc.metadata;
-        assert_eq!((m.author.as_str(), m.rating, m.copyright_status), ("Ada", 4, vectorcraft_doc::CopyrightStatus::Copyrighted));
+        assert_eq!((m.author.as_str(), m.rating, m.copyright_status), ("Ada", 4, pilotvector_doc::CopyrightStatus::Copyrighted));
         assert_eq!(m.keywords, ["poster", "print", "blue"], "typed keywords join the chips, each once");
         assert_eq!(st.history.undo.len(), 1);
         // A bad value keeps the dialog open and says why.

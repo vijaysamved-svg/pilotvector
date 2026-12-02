@@ -234,7 +234,7 @@ fn a_written_pdf_carries_the_file_info_title_not_the_documents_name() {
 
 #[test]
 fn a_written_pdf_gives_its_copyright_back() {
-    use vectorcraft_doc::CopyrightStatus;
+    use pilotvector_doc::CopyrightStatus;
     let notice = "(c) 2026 Ada & <Babbage>\r\nAll rights \"reserved\"";
     let url = "https://example.com/rights?a=1&b=2";
     for standard in [Standard::None, Standard::PdfA2b, Standard::PdfX1a, Standard::PdfX4] {

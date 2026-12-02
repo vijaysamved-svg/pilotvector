@@ -2,7 +2,7 @@
 //! PNG and SVG metadata it writes.
 
 use serde_json::{Value, json};
-use vectorcraft_doc::{CopyrightStatus, DocMetadata};
+use pilotvector_doc::{CopyrightStatus, DocMetadata};
 
 use crate::*;
 

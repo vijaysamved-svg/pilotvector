@@ -9,7 +9,7 @@
 
 use std::borrow::Cow;
 
-use vectorcraft_doc::{CopyrightStatus, DocMetadata};
+use pilotvector_doc::{CopyrightStatus, DocMetadata};
 
 use crate::encrypt::Obj;
 use crate::linearize::{self, Parsed};
