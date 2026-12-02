@@ -1,0 +1,16 @@
+[package]
+name = "pilotvector-three-d"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Portable 3D effect geometry (revolve, extrude and bevel, inflate, rotate) and projected vector shading"
+
+[lints]
+workspace = true
+
+[dependencies]
+pilotvector-geom = { workspace = true }
+pilotvector-pathops = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }

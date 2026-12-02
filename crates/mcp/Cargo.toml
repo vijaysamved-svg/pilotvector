@@ -1,0 +1,39 @@
+[package]
+name = "pilotvector-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PilotVector MCP server: JSON-RPC 2.0 over stdio, driving a running app or a headless session"
+
+[lints]
+workspace = true
+
+[features]
+default = ["bundled-fonts"]
+# The fonts pilotvector-text bundles for documents, through the engine's `bundled-fonts`, as
+# pilotvector-ui-egui's. Off, for an embedder that supplies every document font at run time.
+bundled-fonts = ["pilotvector-engine/bundled-fonts"]
+
+[dependencies]
+pilotvector-engine = { workspace = true }
+pilotvector-render = { workspace = true }
+pilotvector-svg = { workspace = true }
+pilotvector-format = { workspace = true }
+pilotvector-tools = { workspace = true }
+pilotvector-geom = { workspace = true }
+pilotvector-doc = { workspace = true }
+craft = { workspace = true, features = ["automation"] }
+serde_json = { workspace = true }
+log = { workspace = true }
+
+image = { workspace = true }
+craft-image-codecs = { workspace = true }
+
+[dev-dependencies]
+pilotvector-testkit = { workspace = true }
+proptest = { workspace = true }
+socket2 = { workspace = true }
+
+# The files of other crates that this crate's tests compile, for CI's test selection.
+[package.metadata.craft]
+reads = ["crates/apischema/src/conformance.rs"]

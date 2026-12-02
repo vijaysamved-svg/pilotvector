@@ -1,0 +1,19 @@
+[package]
+name = "pilotvector-pathops"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PilotVector path operations: booleans (Pathfinder), shape builder regions, offset, outline stroke, simplify"
+
+[lints]
+workspace = true
+
+[dependencies]
+pilotvector-geom = { workspace = true }
+kurbo = { workspace = true }
+thiserror = { workspace = true }
+linesweeper = { workspace = true }
+
+[dev-dependencies]
+pilotvector-testkit = { workspace = true }
+proptest = { workspace = true }

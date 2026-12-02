@@ -1,0 +1,25 @@
+[package]
+name = "pilotvector-testkit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PilotVector test helpers: fixtures, generators, render comparison, geometry assertions"
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+pilotvector-geom = { workspace = true }
+pilotvector-color = { workspace = true }
+pilotvector-doc = { workspace = true }
+pilotvector-engine = { workspace = true, features = ["bundled-fonts"] }
+pilotvector-render = { workspace = true }
+pilotvector-format = { workspace = true }
+pilotvector-svg = { workspace = true }
+kurbo = { workspace = true }
+serde_json = { workspace = true }
+proptest = { workspace = true }
+craft-image-codecs = { workspace = true }
+# A Group 4 encoder and the T.4 run codes, to write CCITT Group 3 TIFFs (`tiff::group3`).
+fax = "0.2"

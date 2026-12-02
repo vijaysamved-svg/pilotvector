@@ -1,0 +1,29 @@
+[package]
+name = "pilotvector-cad"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PilotVector CAD interchange: DXF export through craft-dxf and an HP-GL/2 plot file reader and writer"
+
+[lints]
+workspace = true
+
+[dependencies]
+craft-dxf = { workspace = true }
+craft-plotter = { workspace = true }
+pilotvector-geom = { workspace = true }
+pilotvector-color = { workspace = true }
+pilotvector-doc = { workspace = true }
+pilotvector-effects = { workspace = true }
+pilotvector-brush = { workspace = true }
+pilotvector-pathops = { workspace = true }
+pilotvector-text = { workspace = true }
+kurbo = { workspace = true }
+image = { workspace = true }
+craft-image-codecs = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+# The tests lay type out in the bundled fonts (the workspace leaves turning them on to the engine)
+# and in fonts built in code (`pilotvector_text::test_fonts`).
+pilotvector-text = { workspace = true, features = ["bundled-fonts", "test-fonts"] }

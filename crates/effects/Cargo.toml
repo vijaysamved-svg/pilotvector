@@ -1,0 +1,33 @@
+[package]
+name = "pilotvector-effects"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PilotVector live effects evaluated to geometry"
+
+[lints]
+workspace = true
+
+[dependencies]
+pilotvector-geom = { workspace = true }
+pilotvector-three-d = { workspace = true }
+pilotvector-doc = { workspace = true }
+pilotvector-pathops = { workspace = true }
+pilotvector-text = { workspace = true }
+pilotvector-plugins = { workspace = true }
+pilotvector-trace = { workspace = true }
+image = { workspace = true }
+craft-image-codecs = { workspace = true }
+kurbo = { workspace = true }
+# Effect › SVG Filters draws its filters with craft-svg's resvg (`tree-render`).
+craft-svg = { workspace = true, features = ["tree-render"] }
+# The number lists of filter attributes, read as usvg reads them (MIT OR Apache-2.0; already used by usvg).
+svgtypes = "0.16"
+serde_json = { workspace = true }
+
+[dev-dependencies]
+pilotvector-color = { workspace = true }
+# A face built in code from the bundled Source Sans 3 (no font file is committed).
+pilotvector-text = { workspace = true, features = ["test-fonts"] }
+# Test live-effect plug-ins written in WebAssembly text.
+wat = { workspace = true }

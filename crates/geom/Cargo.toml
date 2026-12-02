@@ -1,0 +1,18 @@
+[package]
+name = "pilotvector-geom"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PilotVector geom"
+
+[lints]
+workspace = true
+
+[dependencies]
+kurbo = { workspace = true }
+serde = { workspace = true }
+
+[dev-dependencies]
+pilotvector-testkit = { workspace = true }
+proptest = { workspace = true }
+serde_json = { workspace = true }

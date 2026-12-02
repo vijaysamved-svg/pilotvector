@@ -1,0 +1,25 @@
+[package]
+name = "pilotvector-metafile"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PilotVector metafiles: EMF and WMF export and EMF, EMF+, WMF and QuickDraw PICT import through craft-metafile"
+
+[lints]
+workspace = true
+
+[dependencies]
+pilotvector-geom = { workspace = true }
+pilotvector-color = { workspace = true }
+pilotvector-doc = { workspace = true }
+pilotvector-effects = { workspace = true }
+pilotvector-brush = { workspace = true }
+pilotvector-text = { workspace = true }
+craft-metafile = { workspace = true, features = ["write"] }
+kurbo = { workspace = true }
+image = { workspace = true }
+craft-image-codecs = { workspace = true }
+
+[dev-dependencies]
+# The tests lay type out in the bundled fonts (the workspace leaves turning them on to the engine).
+pilotvector-text = { workspace = true, features = ["bundled-fonts"] }

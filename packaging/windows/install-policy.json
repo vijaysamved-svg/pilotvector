@@ -1,0 +1,41 @@
+{
+  "id": "pilotvector",
+  "name": "PilotVector",
+  "upgradeCode": "601C6437-08AE-4645-ADCC-27F036C2EA2F",
+  "sources": [
+    "pilotvector.wxs"
+  ],
+  "icon": "assets/app-icon/pilotvector.ico",
+  "localization": [
+    "pilotvector.en-us.wxl"
+  ],
+  "extensions": [
+    "UI",
+    "Util"
+  ],
+  "payloads": [
+    "pilotvector-cli.exe",
+    "pilotvector.exe"
+  ],
+  "registry": [
+    [
+      "-1",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\pilotvector.exe",
+      "",
+      "[#PilotvectorExe]"
+    ],
+    [
+      "-1",
+      "Software\\PilotVector",
+      "InstallDir",
+      "[INSTALLFOLDER]"
+    ],
+    [
+      "-1",
+      "Software\\PilotVector",
+      "DesktopShortcut",
+      "#1"
+    ]
+  ],
+  "mode": "dualScope"
+}
