@@ -2038,8 +2038,8 @@ dependencies = [
  "roxmltree 0.21.2",
  "thiserror 2.0.21",
  "usvg 0.48.1",
- "pilotvector-geom 0.18.0",
- "pilotvector-pathops 0.18.0",
+ "vectorcraft-geom",
+ "vectorcraft-pathops",
 ]
 
 [[package]]
@@ -6111,6 +6111,667 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5be167a7af36ee22fe3115051bc51f6e6c7054c9348e28deb4f49bd6f705a315"
 
 [[package]]
+name = "pilotvector"
+version = "0.25.1"
+dependencies = [
+ "arboard",
+ "block2 0.6.2",
+ "chrono",
+ "clipboard-win",
+ "craft",
+ "craft-nightly",
+ "eframe",
+ "egui",
+ "egui_extras",
+ "image",
+ "log",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-core-foundation",
+ "objc2-core-graphics",
+ "objc2-core-text",
+ "objc2-foundation 0.3.2",
+ "objc2-quartz-core 0.3.2",
+ "pilotvector-engine",
+ "pilotvector-render",
+ "pilotvector-text",
+ "pilotvector-ui-egui",
+ "pollster 1.0.1",
+ "raw-window-handle",
+ "rustix 1.1.6",
+ "serde_json",
+ "tempfile",
+ "wayland-backend",
+ "wayland-client",
+ "wayland-protocols",
+ "windows",
+ "winit",
+ "winreg",
+ "winresource",
+ "winsafe",
+ "wl-clipboard-rs",
+ "x11rb",
+ "zbus",
+]
+
+[[package]]
+name = "pilotvector-affinity"
+version = "0.25.1"
+dependencies = [
+ "craft-affinity",
+ "craft-image-codecs",
+ "pilotvector-affinity",
+ "proptest",
+]
+
+[[package]]
+name = "pilotvector-apischema"
+version = "0.25.1"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
+name = "pilotvector-brush"
+version = "0.25.1"
+dependencies = [
+ "kurbo 0.13.1",
+ "pilotvector-color",
+ "pilotvector-doc",
+ "pilotvector-geom",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "pilotvector-cad"
+version = "0.25.1"
+dependencies = [
+ "craft-dxf",
+ "craft-image-codecs",
+ "craft-plotter",
+ "image",
+ "kurbo 0.13.1",
+ "pilotvector-brush",
+ "pilotvector-color",
+ "pilotvector-doc",
+ "pilotvector-effects",
+ "pilotvector-geom",
+ "pilotvector-pathops",
+ "pilotvector-text",
+ "serde_json",
+]
+
+[[package]]
+name = "pilotvector-cli"
+version = "0.25.1"
+dependencies = [
+ "log",
+ "objc2-core-foundation",
+ "objc2-core-text",
+ "pilotvector-color",
+ "pilotvector-doc",
+ "pilotvector-engine",
+ "pilotvector-format",
+ "pilotvector-geom",
+ "pilotvector-mcp",
+ "pilotvector-render",
+ "pilotvector-svg",
+ "pilotvector-testkit",
+ "pilotvector-text",
+ "serde_json",
+ "tempfile",
+ "windows",
+ "winsafe",
+]
+
+[[package]]
+name = "pilotvector-color"
+version = "0.25.1"
+dependencies = [
+ "craft-cms",
+ "craft-color-ui",
+ "craft-theme",
+ "kurbo 0.13.1",
+ "moxcms",
+ "proptest",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "pilotvector-doc"
+version = "0.25.1"
+dependencies = [
+ "chrono",
+ "craft-image-codecs",
+ "craft-stream-codecs",
+ "flate2",
+ "image",
+ "jpeg-encoder 0.6.1",
+ "kurbo 0.13.1",
+ "pilotvector-color",
+ "pilotvector-geom",
+ "proptest",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "thiserror 2.0.21",
+ "tiff",
+ "zune-jpeg",
+]
+
+[[package]]
+name = "pilotvector-effects"
+version = "0.25.1"
+dependencies = [
+ "craft-image-codecs",
+ "craft-svg",
+ "image",
+ "kurbo 0.13.1",
+ "pilotvector-color",
+ "pilotvector-doc",
+ "pilotvector-geom",
+ "pilotvector-pathops",
+ "pilotvector-plugins",
+ "pilotvector-text",
+ "pilotvector-three-d",
+ "pilotvector-trace",
+ "serde_json",
+ "svgtypes 0.16.1",
+ "wat",
+]
+
+[[package]]
+name = "pilotvector-engine"
+version = "0.25.1"
+dependencies = [
+ "apple-native-keyring-store",
+ "cfb",
+ "chrono",
+ "craft-cdr",
+ "craft-codepage",
+ "craft-doc",
+ "craft-docpath",
+ "craft-font-catalog",
+ "craft-font-store",
+ "craft-image-codecs",
+ "craft-jxl",
+ "craft-proof",
+ "craft-stream-codecs",
+ "craft-xml",
+ "crc32fast",
+ "encoding_rs",
+ "flate2",
+ "getrandom 0.4.3",
+ "hayro-ccitt",
+ "heic-rs",
+ "hmac 0.12.1",
+ "image",
+ "jxl-color",
+ "jxl-grid",
+ "jxl-oxide",
+ "keyring-core",
+ "kurbo 0.13.1",
+ "log",
+ "pilotvector-affinity",
+ "pilotvector-apischema",
+ "pilotvector-brush",
+ "pilotvector-cad",
+ "pilotvector-color",
+ "pilotvector-doc",
+ "pilotvector-eps",
+ "pilotvector-format",
+ "pilotvector-geom",
+ "pilotvector-js",
+ "pilotvector-metafile",
+ "pilotvector-pathops",
+ "pilotvector-pdf",
+ "pilotvector-plugins",
+ "pilotvector-render",
+ "pilotvector-scriptcheck",
+ "pilotvector-svg",
+ "pilotvector-testkit",
+ "pilotvector-text",
+ "pilotvector-three-d",
+ "pilotvector-tools",
+ "pilotvector-trace",
+ "proptest",
+ "rayon",
+ "rustix 1.1.6",
+ "ruzstd",
+ "same-file",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "skrifa 0.47.0",
+ "thiserror 2.0.21",
+ "tiff",
+ "wat",
+ "windows-native-keyring-store",
+ "zbus-secret-service-keyring-store",
+ "zune-core",
+ "zune-jpegxl",
+]
+
+[[package]]
+name = "pilotvector-eps"
+version = "0.25.1"
+dependencies = [
+ "craft-eps",
+ "craft-image-codecs",
+ "craft-pdf",
+ "craft-ps",
+ "craft-stream-codecs",
+ "encoding_rs",
+ "fax",
+ "flate2",
+ "image",
+ "kurbo 0.13.1",
+ "memchr",
+ "pilotvector-brush",
+ "pilotvector-color",
+ "pilotvector-doc",
+ "pilotvector-effects",
+ "pilotvector-eps",
+ "pilotvector-geom",
+ "pilotvector-metafile",
+ "pilotvector-pathops",
+ "pilotvector-pdf",
+ "pilotvector-render",
+ "pilotvector-testkit",
+ "pilotvector-text",
+ "ruzstd",
+ "serde_json",
+ "skrifa 0.47.0",
+]
+
+[[package]]
+name = "pilotvector-format"
+version = "0.25.1"
+dependencies = [
+ "craft-gzip",
+ "craft-vectorcraft-format",
+ "flate2",
+ "pilotvector-brush",
+ "pilotvector-doc",
+ "pilotvector-geom",
+ "pilotvector-testkit",
+ "proptest",
+ "rustix 1.1.6",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "pilotvector-geom"
+version = "0.25.1"
+dependencies = [
+ "kurbo 0.13.1",
+ "pilotvector-testkit",
+ "proptest",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "pilotvector-js"
+version = "0.25.1"
+dependencies = [
+ "chrono",
+ "craft-xml",
+ "getrandom 0.4.3",
+ "proptest",
+ "unicode-properties",
+]
+
+[[package]]
+name = "pilotvector-mcp"
+version = "0.25.1"
+dependencies = [
+ "craft",
+ "craft-image-codecs",
+ "image",
+ "log",
+ "pilotvector-doc",
+ "pilotvector-engine",
+ "pilotvector-format",
+ "pilotvector-geom",
+ "pilotvector-render",
+ "pilotvector-svg",
+ "pilotvector-testkit",
+ "pilotvector-tools",
+ "proptest",
+ "serde_json",
+ "socket2",
+]
+
+[[package]]
+name = "pilotvector-metafile"
+version = "0.25.1"
+dependencies = [
+ "craft-image-codecs",
+ "craft-metafile",
+ "image",
+ "kurbo 0.13.1",
+ "pilotvector-brush",
+ "pilotvector-color",
+ "pilotvector-doc",
+ "pilotvector-effects",
+ "pilotvector-geom",
+ "pilotvector-text",
+]
+
+[[package]]
+name = "pilotvector-pathops"
+version = "0.25.1"
+dependencies = [
+ "kurbo 0.13.1",
+ "linesweeper",
+ "pilotvector-geom",
+ "pilotvector-testkit",
+ "proptest",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "pilotvector-pdf"
+version = "0.25.1"
+dependencies = [
+ "aes 0.8.4",
+ "chrono",
+ "craft",
+ "craft-image-codecs",
+ "craft-stream-codecs",
+ "craft-xml",
+ "flate2",
+ "getrandom 0.4.3",
+ "image",
+ "jpeg-encoder 0.6.1",
+ "krilla",
+ "kurbo 0.13.1",
+ "log",
+ "md-5",
+ "objc2-core-foundation",
+ "objc2-core-graphics",
+ "pilotvector-brush",
+ "pilotvector-color",
+ "pilotvector-doc",
+ "pilotvector-effects",
+ "pilotvector-geom",
+ "pilotvector-pdf",
+ "pilotvector-testkit",
+ "pilotvector-text",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "siphasher",
+ "skrifa 0.47.0",
+ "smallvec",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "pilotvector-plugin-worker"
+version = "0.25.1"
+dependencies = [
+ "js-sys",
+ "pilotvector-plugins",
+ "wasm-bindgen",
+ "web-sys",
+]
+
+[[package]]
+name = "pilotvector-plugins"
+version = "0.25.1"
+dependencies = [
+ "craft-image-codecs",
+ "craft-vectorcraft-format",
+ "log",
+ "pilotvector-color",
+ "pilotvector-doc",
+ "pilotvector-geom",
+ "pilotvector-js",
+ "pilotvector-plugins",
+ "rustix 1.1.6",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "thiserror 2.0.21",
+ "wasmi",
+ "wasmparser 0.228.0",
+ "wat",
+ "web-time",
+]
+
+[[package]]
+name = "pilotvector-render"
+version = "0.25.1"
+dependencies = [
+ "craft-gif",
+ "craft-image-codecs",
+ "craft-psd",
+ "craft-stream-codecs",
+ "craft-tiff",
+ "flate2",
+ "image",
+ "jpeg-encoder 0.6.1",
+ "log",
+ "pilotvector-brush",
+ "pilotvector-color",
+ "pilotvector-doc",
+ "pilotvector-effects",
+ "pilotvector-geom",
+ "pilotvector-plugins",
+ "pilotvector-testkit",
+ "pilotvector-text",
+ "proptest",
+ "serde_json",
+ "unicode-general-category",
+ "vello_common",
+ "vello_cpu",
+ "wat",
+ "weezl 0.2.1",
+ "winsafe",
+]
+
+[[package]]
+name = "pilotvector-scriptcheck"
+version = "0.25.1"
+dependencies = [
+ "proptest",
+ "unicode-properties",
+]
+
+[[package]]
+name = "pilotvector-svg"
+version = "0.25.1"
+dependencies = [
+ "craft-docpath",
+ "craft-image-codecs",
+ "craft-mime",
+ "craft-svg",
+ "craft-xml",
+ "data-url",
+ "flate2",
+ "image",
+ "kurbo 0.13.1",
+ "pilotvector-brush",
+ "pilotvector-color",
+ "pilotvector-doc",
+ "pilotvector-effects",
+ "pilotvector-geom",
+ "pilotvector-pathops",
+ "pilotvector-render",
+ "pilotvector-testkit",
+ "pilotvector-text",
+ "proptest",
+ "serde",
+ "serde_json",
+ "simplecss",
+ "skrifa 0.47.0",
+ "svgtypes 0.16.1",
+ "thiserror 2.0.21",
+ "unicode-bidi",
+ "usvg 0.48.1",
+]
+
+[[package]]
+name = "pilotvector-testkit"
+version = "0.25.1"
+dependencies = [
+ "craft-image-codecs",
+ "fax",
+ "kurbo 0.13.1",
+ "pilotvector-color",
+ "pilotvector-doc",
+ "pilotvector-engine",
+ "pilotvector-format",
+ "pilotvector-geom",
+ "pilotvector-render",
+ "pilotvector-svg",
+ "proptest",
+ "serde_json",
+]
+
+[[package]]
+name = "pilotvector-text"
+version = "0.25.1"
+dependencies = [
+ "craft",
+ "craft-fonts-build",
+ "craft-proof",
+ "harfrust 0.13.3",
+ "icu_segmenter",
+ "kurbo 0.13.1",
+ "log",
+ "pilotvector-doc",
+ "pilotvector-geom",
+ "serde_json",
+ "skrifa 0.47.0",
+ "subsetter",
+ "unicode-bidi",
+ "unicode-general-category",
+ "unicode-normalization",
+ "unicode-script",
+ "unicode-segmentation",
+ "vello_cpu",
+ "write-fonts",
+]
+
+[[package]]
+name = "pilotvector-three-d"
+version = "0.25.1"
+dependencies = [
+ "pilotvector-geom",
+ "pilotvector-pathops",
+ "proptest",
+]
+
+[[package]]
+name = "pilotvector-thumbnail-handler"
+version = "0.25.1"
+dependencies = [
+ "png 0.18.1",
+ "windows",
+ "windows-core",
+]
+
+[[package]]
+name = "pilotvector-tools"
+version = "0.25.1"
+dependencies = [
+ "craft-image-codecs",
+ "kurbo 0.13.1",
+ "pilotvector-brush",
+ "pilotvector-color",
+ "pilotvector-doc",
+ "pilotvector-effects",
+ "pilotvector-geom",
+ "pilotvector-pathops",
+ "pilotvector-text",
+ "pilotvector-tools",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "pilotvector-trace"
+version = "0.25.1"
+dependencies = [
+ "craft-image-codecs",
+ "image",
+ "kurbo 0.13.1",
+ "pilotvector-geom",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "pilotvector-ui-egui"
+version = "0.25.1"
+dependencies = [
+ "bytemuck",
+ "chrono",
+ "craft",
+ "craft-image-codecs",
+ "egui",
+ "egui_extras",
+ "egui_kittest",
+ "image",
+ "log",
+ "pilotvector-apischema",
+ "pilotvector-brush",
+ "pilotvector-cad",
+ "pilotvector-color",
+ "pilotvector-doc",
+ "pilotvector-effects",
+ "pilotvector-engine",
+ "pilotvector-eps",
+ "pilotvector-format",
+ "pilotvector-geom",
+ "pilotvector-pdf",
+ "pilotvector-plugins",
+ "pilotvector-render",
+ "pilotvector-svg",
+ "pilotvector-testkit",
+ "pilotvector-text",
+ "pilotvector-three-d",
+ "pilotvector-tools",
+ "rustix 1.1.6",
+ "serde",
+ "serde_json",
+ "toml",
+ "wat",
+ "web-time",
+]
+
+[[package]]
+name = "pilotvector-web"
+version = "0.25.1"
+dependencies = [
+ "craft",
+ "craft-web-api",
+ "eframe",
+ "egui",
+ "egui_extras",
+ "js-sys",
+ "log",
+ "pilotvector-engine",
+ "pilotvector-format",
+ "pilotvector-text",
+ "pilotvector-ui-egui",
+ "serde_json",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+]
+
+[[package]]
 name = "pin-project"
 version = "1.1.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8525,303 +9186,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "pilotvector"
-version = "0.25.1"
-dependencies = [
- "arboard",
- "block2 0.6.2",
- "chrono",
- "clipboard-win",
- "craft",
- "craft-nightly",
- "eframe",
- "egui",
- "egui_extras",
- "image",
- "log",
- "objc2 0.6.5",
- "objc2-app-kit 0.3.2",
- "objc2-core-foundation",
- "objc2-core-graphics",
- "objc2-core-text",
- "objc2-foundation 0.3.2",
- "objc2-quartz-core 0.3.2",
- "pollster 1.0.1",
- "raw-window-handle",
- "rustix 1.1.6",
- "serde_json",
- "tempfile",
- "pilotvector-engine",
- "pilotvector-render",
- "pilotvector-text",
- "pilotvector-ui-egui",
- "wayland-backend",
- "wayland-client",
- "wayland-protocols",
- "windows",
- "winit",
- "winreg",
- "winresource",
- "winsafe",
- "wl-clipboard-rs",
- "x11rb",
- "zbus",
-]
-
-[[package]]
-name = "pilotvector-affinity"
-version = "0.25.1"
-dependencies = [
- "craft-affinity",
- "craft-image-codecs",
- "proptest",
- "pilotvector-affinity",
-]
-
-[[package]]
-name = "pilotvector-apischema"
-version = "0.25.1"
-dependencies = [
- "serde_json",
-]
-
-[[package]]
-name = "pilotvector-brush"
-version = "0.25.1"
-dependencies = [
- "kurbo 0.13.1",
- "serde",
- "serde_json",
- "pilotvector-color",
- "pilotvector-doc",
- "pilotvector-geom 0.25.1",
-]
-
-[[package]]
-name = "pilotvector-cad"
-version = "0.25.1"
-dependencies = [
- "craft-dxf",
- "craft-image-codecs",
- "craft-plotter",
- "image",
- "kurbo 0.13.1",
- "serde_json",
- "pilotvector-brush",
- "pilotvector-color",
- "pilotvector-doc",
- "pilotvector-effects",
- "pilotvector-geom 0.25.1",
- "pilotvector-pathops 0.25.1",
- "pilotvector-text",
-]
-
-[[package]]
-name = "pilotvector-cli"
-version = "0.25.1"
-dependencies = [
- "log",
- "objc2-core-foundation",
- "objc2-core-text",
- "serde_json",
- "tempfile",
- "pilotvector-color",
- "pilotvector-doc",
- "pilotvector-engine",
- "pilotvector-format",
- "pilotvector-geom 0.25.1",
- "pilotvector-mcp",
- "pilotvector-render",
- "pilotvector-svg",
- "pilotvector-testkit",
- "pilotvector-text",
- "windows",
- "winsafe",
-]
-
-[[package]]
-name = "pilotvector-color"
-version = "0.25.1"
-dependencies = [
- "craft-cms",
- "craft-color-ui",
- "craft-theme",
- "kurbo 0.13.1",
- "moxcms",
- "proptest",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "pilotvector-doc"
-version = "0.25.1"
-dependencies = [
- "chrono",
- "craft-image-codecs",
- "craft-stream-codecs",
- "flate2",
- "image",
- "jpeg-encoder 0.6.1",
- "kurbo 0.13.1",
- "proptest",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "thiserror 2.0.21",
- "tiff",
- "pilotvector-color",
- "pilotvector-geom 0.25.1",
- "zune-jpeg",
-]
-
-[[package]]
-name = "pilotvector-effects"
-version = "0.25.1"
-dependencies = [
- "craft-image-codecs",
- "craft-svg",
- "image",
- "kurbo 0.13.1",
- "serde_json",
- "svgtypes 0.16.1",
- "pilotvector-color",
- "pilotvector-doc",
- "pilotvector-geom 0.25.1",
- "pilotvector-pathops 0.25.1",
- "pilotvector-plugins",
- "pilotvector-text",
- "pilotvector-three-d",
- "pilotvector-trace",
- "wat",
-]
-
-[[package]]
-name = "pilotvector-engine"
-version = "0.25.1"
-dependencies = [
- "apple-native-keyring-store",
- "cfb",
- "chrono",
- "craft-cdr",
- "craft-codepage",
- "craft-doc",
- "craft-docpath",
- "craft-font-catalog",
- "craft-font-store",
- "craft-image-codecs",
- "craft-jxl",
- "craft-proof",
- "craft-stream-codecs",
- "craft-xml",
- "crc32fast",
- "encoding_rs",
- "flate2",
- "getrandom 0.4.3",
- "hayro-ccitt",
- "heic-rs",
- "hmac 0.12.1",
- "image",
- "jxl-color",
- "jxl-grid",
- "jxl-oxide",
- "keyring-core",
- "kurbo 0.13.1",
- "log",
- "proptest",
- "rayon",
- "rustix 1.1.6",
- "ruzstd",
- "same-file",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "skrifa 0.47.0",
- "thiserror 2.0.21",
- "tiff",
- "pilotvector-affinity",
- "pilotvector-apischema",
- "pilotvector-brush",
- "pilotvector-cad",
- "pilotvector-color",
- "pilotvector-doc",
- "pilotvector-eps",
- "pilotvector-format",
- "pilotvector-geom 0.25.1",
- "pilotvector-js",
- "pilotvector-metafile",
- "pilotvector-pathops 0.25.1",
- "pilotvector-pdf",
- "pilotvector-plugins",
- "pilotvector-render",
- "pilotvector-scriptcheck",
- "pilotvector-svg",
- "pilotvector-testkit",
- "pilotvector-text",
- "pilotvector-three-d",
- "pilotvector-tools",
- "pilotvector-trace",
- "wat",
- "windows-native-keyring-store",
- "zbus-secret-service-keyring-store",
- "zune-core",
- "zune-jpegxl",
-]
-
-[[package]]
-name = "pilotvector-eps"
-version = "0.25.1"
-dependencies = [
- "craft-eps",
- "craft-image-codecs",
- "craft-pdf",
- "craft-ps",
- "craft-stream-codecs",
- "encoding_rs",
- "fax",
- "flate2",
- "image",
- "kurbo 0.13.1",
- "memchr",
- "ruzstd",
- "serde_json",
- "skrifa 0.47.0",
- "pilotvector-brush",
- "pilotvector-color",
- "pilotvector-doc",
- "pilotvector-effects",
- "pilotvector-eps",
- "pilotvector-geom 0.25.1",
- "pilotvector-metafile",
- "pilotvector-pathops 0.25.1",
- "pilotvector-pdf",
- "pilotvector-render",
- "pilotvector-testkit",
- "pilotvector-text",
-]
-
-[[package]]
-name = "pilotvector-format"
-version = "0.25.1"
-dependencies = [
- "craft-gzip",
- "craft-vectorcraft-format",
- "flate2",
- "proptest",
- "rustix 1.1.6",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "pilotvector-brush",
- "pilotvector-doc",
- "pilotvector-geom 0.25.1",
- "pilotvector-testkit",
-]
-
-[[package]]
-name = "pilotvector-geom"
+name = "vectorcraft-geom"
 version = "0.18.0"
 source = "git+https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e#6b3a6b8788ebcb420d69449199cbdf323888d27e"
 dependencies = [
@@ -8831,379 +9196,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "pilotvector-geom"
-version = "0.25.1"
-dependencies = [
- "kurbo 0.13.1",
- "proptest",
- "serde",
- "serde_json",
- "pilotvector-testkit",
-]
-
-[[package]]
-name = "pilotvector-js"
-version = "0.25.1"
-dependencies = [
- "chrono",
- "craft-xml",
- "getrandom 0.4.3",
- "proptest",
- "unicode-properties",
-]
-
-[[package]]
-name = "pilotvector-mcp"
-version = "0.25.1"
-dependencies = [
- "craft",
- "craft-image-codecs",
- "image",
- "log",
- "proptest",
- "serde_json",
- "socket2",
- "pilotvector-doc",
- "pilotvector-engine",
- "pilotvector-format",
- "pilotvector-geom 0.25.1",
- "pilotvector-render",
- "pilotvector-svg",
- "pilotvector-testkit",
- "pilotvector-tools",
-]
-
-[[package]]
-name = "pilotvector-metafile"
-version = "0.25.1"
-dependencies = [
- "craft-image-codecs",
- "craft-metafile",
- "image",
- "kurbo 0.13.1",
- "pilotvector-brush",
- "pilotvector-color",
- "pilotvector-doc",
- "pilotvector-effects",
- "pilotvector-geom 0.25.1",
- "pilotvector-text",
-]
-
-[[package]]
-name = "pilotvector-pathops"
+name = "vectorcraft-pathops"
 version = "0.18.0"
 source = "git+https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e#6b3a6b8788ebcb420d69449199cbdf323888d27e"
 dependencies = [
  "kurbo 0.13.1",
  "linesweeper",
  "thiserror 2.0.21",
- "pilotvector-geom 0.18.0",
-]
-
-[[package]]
-name = "pilotvector-pathops"
-version = "0.25.1"
-dependencies = [
- "kurbo 0.13.1",
- "linesweeper",
- "proptest",
- "thiserror 2.0.21",
- "pilotvector-geom 0.25.1",
- "pilotvector-testkit",
-]
-
-[[package]]
-name = "pilotvector-pdf"
-version = "0.25.1"
-dependencies = [
- "aes 0.8.4",
- "chrono",
- "craft",
- "craft-image-codecs",
- "craft-stream-codecs",
- "craft-xml",
- "flate2",
- "getrandom 0.4.3",
- "image",
- "jpeg-encoder 0.6.1",
- "krilla",
- "kurbo 0.13.1",
- "log",
- "md-5",
- "objc2-core-foundation",
- "objc2-core-graphics",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "siphasher",
- "skrifa 0.47.0",
- "smallvec",
- "thiserror 2.0.21",
- "pilotvector-brush",
- "pilotvector-color",
- "pilotvector-doc",
- "pilotvector-effects",
- "pilotvector-geom 0.25.1",
- "pilotvector-pdf",
- "pilotvector-testkit",
- "pilotvector-text",
-]
-
-[[package]]
-name = "pilotvector-plugin-worker"
-version = "0.25.1"
-dependencies = [
- "js-sys",
- "pilotvector-plugins",
- "wasm-bindgen",
- "web-sys",
-]
-
-[[package]]
-name = "pilotvector-plugins"
-version = "0.25.1"
-dependencies = [
- "craft-image-codecs",
- "craft-vectorcraft-format",
- "log",
- "rustix 1.1.6",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "thiserror 2.0.21",
- "pilotvector-color",
- "pilotvector-doc",
- "pilotvector-geom 0.25.1",
- "pilotvector-js",
- "pilotvector-plugins",
- "wasmi",
- "wasmparser 0.228.0",
- "wat",
- "web-time",
-]
-
-[[package]]
-name = "pilotvector-render"
-version = "0.25.1"
-dependencies = [
- "craft-gif",
- "craft-image-codecs",
- "craft-psd",
- "craft-stream-codecs",
- "craft-tiff",
- "flate2",
- "image",
- "jpeg-encoder 0.6.1",
- "log",
- "proptest",
- "serde_json",
- "unicode-general-category",
- "pilotvector-brush",
- "pilotvector-color",
- "pilotvector-doc",
- "pilotvector-effects",
- "pilotvector-geom 0.25.1",
- "pilotvector-plugins",
- "pilotvector-testkit",
- "pilotvector-text",
- "vello_common",
- "vello_cpu",
- "wat",
- "weezl 0.2.1",
- "winsafe",
-]
-
-[[package]]
-name = "pilotvector-scriptcheck"
-version = "0.25.1"
-dependencies = [
- "proptest",
- "unicode-properties",
-]
-
-[[package]]
-name = "pilotvector-svg"
-version = "0.25.1"
-dependencies = [
- "craft-docpath",
- "craft-image-codecs",
- "craft-mime",
- "craft-svg",
- "craft-xml",
- "data-url",
- "flate2",
- "image",
- "kurbo 0.13.1",
- "proptest",
- "serde",
- "serde_json",
- "simplecss",
- "skrifa 0.47.0",
- "svgtypes 0.16.1",
- "thiserror 2.0.21",
- "unicode-bidi",
- "usvg 0.48.1",
- "pilotvector-brush",
- "pilotvector-color",
- "pilotvector-doc",
- "pilotvector-effects",
- "pilotvector-geom 0.25.1",
- "pilotvector-pathops 0.25.1",
- "pilotvector-render",
- "pilotvector-testkit",
- "pilotvector-text",
-]
-
-[[package]]
-name = "pilotvector-testkit"
-version = "0.25.1"
-dependencies = [
- "craft-image-codecs",
- "fax",
- "kurbo 0.13.1",
- "proptest",
- "serde_json",
- "pilotvector-color",
- "pilotvector-doc",
- "pilotvector-engine",
- "pilotvector-format",
- "pilotvector-geom 0.25.1",
- "pilotvector-render",
- "pilotvector-svg",
-]
-
-[[package]]
-name = "pilotvector-text"
-version = "0.25.1"
-dependencies = [
- "craft",
- "craft-fonts-build",
- "craft-proof",
- "harfrust 0.13.3",
- "icu_segmenter",
- "kurbo 0.13.1",
- "log",
- "serde_json",
- "skrifa 0.47.0",
- "subsetter",
- "unicode-bidi",
- "unicode-general-category",
- "unicode-normalization",
- "unicode-script",
- "unicode-segmentation",
- "pilotvector-doc",
- "pilotvector-geom 0.25.1",
- "vello_cpu",
- "write-fonts",
-]
-
-[[package]]
-name = "pilotvector-three-d"
-version = "0.25.1"
-dependencies = [
- "proptest",
- "pilotvector-geom 0.25.1",
- "pilotvector-pathops 0.25.1",
-]
-
-[[package]]
-name = "pilotvector-thumbnail-handler"
-version = "0.25.1"
-dependencies = [
- "png 0.18.1",
- "windows",
- "windows-core",
-]
-
-[[package]]
-name = "pilotvector-tools"
-version = "0.25.1"
-dependencies = [
- "craft-image-codecs",
- "kurbo 0.13.1",
- "serde",
- "serde_json",
- "pilotvector-brush",
- "pilotvector-color",
- "pilotvector-doc",
- "pilotvector-effects",
- "pilotvector-geom 0.25.1",
- "pilotvector-pathops 0.25.1",
- "pilotvector-text",
- "pilotvector-tools",
-]
-
-[[package]]
-name = "pilotvector-trace"
-version = "0.25.1"
-dependencies = [
- "craft-image-codecs",
- "image",
- "kurbo 0.13.1",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "pilotvector-geom 0.25.1",
-]
-
-[[package]]
-name = "pilotvector-ui-egui"
-version = "0.25.1"
-dependencies = [
- "bytemuck",
- "chrono",
- "craft",
- "craft-image-codecs",
- "egui",
- "egui_extras",
- "egui_kittest",
- "image",
- "log",
- "rustix 1.1.6",
- "serde",
- "serde_json",
- "toml",
- "pilotvector-apischema",
- "pilotvector-brush",
- "pilotvector-cad",
- "pilotvector-color",
- "pilotvector-doc",
- "pilotvector-effects",
- "pilotvector-engine",
- "pilotvector-eps",
- "pilotvector-format",
- "pilotvector-geom 0.25.1",
- "pilotvector-pdf",
- "pilotvector-plugins",
- "pilotvector-render",
- "pilotvector-svg",
- "pilotvector-testkit",
- "pilotvector-text",
- "pilotvector-three-d",
- "pilotvector-tools",
- "wat",
- "web-time",
-]
-
-[[package]]
-name = "pilotvector-web"
-version = "0.25.1"
-dependencies = [
- "craft",
- "craft-web-api",
- "eframe",
- "egui",
- "egui_extras",
- "js-sys",
- "log",
- "serde_json",
- "pilotvector-engine",
- "pilotvector-format",
- "pilotvector-text",
- "pilotvector-ui-egui",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "web-sys",
+ "vectorcraft-geom",
 ]
 
 [[package]]
