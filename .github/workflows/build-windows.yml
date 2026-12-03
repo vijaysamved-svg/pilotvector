@@ -60,6 +60,8 @@ jobs:
     env:
       CARGO_TERM_COLOR: always
       CARGO_INCREMENTAL: "0"
+      # Windows gives threads a 1 MB stack; the tests expect Linux's 8 MB
+      RUST_MIN_STACK: "8388608"
     steps:
       - uses: actions/checkout@v4
       - name: Fonts the app builds in (the font pack upstream pins; build time only)
@@ -81,4 +83,4 @@ jobs:
       - name: Download every library first (some tests read them offline, as upstream's CI does)
         run: cargo fetch --locked
       - name: Run the tests
-        run: cargo test --locked -p pilotvector-engine -p pilotvector-ui-egui -p pilotvector-cli --no-fail-fast
+        run: cargo test --locked -p pilotvector-engine -p pilotvector-ui-egui -p pilotvector-cli --no-fail-fast -- --test-threads=2

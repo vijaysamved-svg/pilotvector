@@ -125,7 +125,7 @@ pub fn root_theme(prefs: &Prefs) -> (ThemeId, ModeChoice, Option<Rgba>) {
     match scheme {
         Scheme::Classic => {
             let id = match brightness {
-                Brightness::MediumDark => "craft.deskpilot",
+                Brightness::MediumDark => "craft.artcraft",
                 Brightness::MediumLight => "craft.pro-light-gray",
                 Brightness::Dark | Brightness::Light => "craft.pro",
             };
