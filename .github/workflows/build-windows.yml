@@ -23,6 +23,15 @@ jobs:
       CARGO_INCREMENTAL: "0"
     steps:
       - uses: actions/checkout@v4
+      - name: Fonts the app builds in (the font pack upstream pins; build time only)
+        uses: actions/checkout@v4
+        with:
+          repository: storytold/craft-fonts
+          ref: 16bbfc3d451fad51971ca3f2a28c1e69e279b67c
+          path: craft-fonts
+      - name: Point the build at the fonts
+        shell: bash
+        run: echo "CRAFT_FONTS_DIR=$GITHUB_WORKSPACE/craft-fonts" >> "$GITHUB_ENV"
       # Rust 1.95: the release PilotVector declares (rust-version); 1.100 breaks its property tests (metadata stub for alloc)
       - uses: dtolnay/rust-toolchain@master
         with:
@@ -53,6 +62,15 @@ jobs:
       CARGO_INCREMENTAL: "0"
     steps:
       - uses: actions/checkout@v4
+      - name: Fonts the app builds in (the font pack upstream pins; build time only)
+        uses: actions/checkout@v4
+        with:
+          repository: storytold/craft-fonts
+          ref: 16bbfc3d451fad51971ca3f2a28c1e69e279b67c
+          path: craft-fonts
+      - name: Point the build at the fonts
+        shell: bash
+        run: echo "CRAFT_FONTS_DIR=$GITHUB_WORKSPACE/craft-fonts" >> "$GITHUB_ENV"
       # Rust 1.95: the release PilotVector declares (rust-version); 1.100 breaks its property tests (metadata stub for alloc)
       - uses: dtolnay/rust-toolchain@master
         with:
@@ -60,5 +78,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: tests
+      - name: Download every library first (some tests read them offline, as upstream's CI does)
+        run: cargo fetch --locked
       - name: Run the tests
         run: cargo test --locked -p pilotvector-engine -p pilotvector-ui-egui -p pilotvector-cli --no-fail-fast
