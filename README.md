@@ -3,6 +3,10 @@
 <h1 align="center">PilotVector</h1>
 <p align="center"><b>Vector illustration: pen and shapes, paths, gradients, type, artboards, SVG, PDF and AI files.</b><br>Part of <b>DeskPilot Studio</b>, the one dashboard for every creative and office tool.</p>
 
+<p align="center"><img src="docs/deskpilot/screenshot.png" alt="PilotVector running in DeskPilot Studio" width="900"></p>
+
+*PilotVector built from this repository and running on Windows (our own screenshot).*
+
 ## What it is
 
 PilotVector is one of the engines of **DeskPilot Studio**. In the Studio it backs the **Design** editor: the Studio's
