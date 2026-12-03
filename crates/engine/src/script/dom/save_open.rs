@@ -1032,7 +1032,7 @@ fn picks_artboards(st: &crate::doc_state::DocState) -> bool {
         return true;
     }
     let legacy = crate::cmd::fileio::saves_legacy_ai(st.format, &options);
-    if matches!(st.format, "pilotvector" | "template" | "ai" | "ait") && options.get("separateArtboards") == Some(&Value::Bool(true)) && !legacy {
+    if matches!(st.format, "vectorcraft" | "template" | "ai" | "ait") && options.get("separateArtboards") == Some(&Value::Bool(true)) && !legacy {
         return false;
     }
     let count = st.doc.artboards.len();

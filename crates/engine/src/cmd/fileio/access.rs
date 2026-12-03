@@ -157,7 +157,7 @@ pub(crate) fn names_linked_scripts(cmd: &str, format: &str, p: &Value, artboards
     };
     let art_page = || super::encode::use_artboards(cmd, p).is_ok_and(|u| u == Some(false));
     match format {
-        "svg" | "svgz" | "pilotvector" | "template" | "eps" => true,
+        "svg" | "svgz" | "vectorcraft" | "template" | "eps" => true,
         _ if pilotvector_plugins::export::plugin_id(format).is_some() => true,
         "ai" | "ait" => {
             let legacy = super::format(format).is_some_and(|f| super::legacy_ai::wanted(cmd, f, p).unwrap_or(false));
@@ -638,8 +638,8 @@ pub(crate) fn drive_share_of(path: &str, final_path: impl FnOnce(&str) -> Option
     })
 }
 
-/// The path of `document` (on a drive, `Z:\jobs\doc.pilotvector`) on the network share the drive is
-/// mapped to (`\\server\share\jobs\doc.pilotvector`), when its folder is on one and automation may
+/// The path of `document` (on a drive, `Z:\jobs\doc.vectorcraft`) on the network share the drive is
+/// mapped to (`\\server\share\jobs\doc.vectorcraft`), when its folder is on one and automation may
 /// read the folder. The folder's final path ([`std::fs::canonicalize`]) names the share as
 /// `\\?\UNC\server\share\…`.
 #[cfg(windows)]

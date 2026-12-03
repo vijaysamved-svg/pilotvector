@@ -846,7 +846,7 @@ mod tests {
             app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
             app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
             let dir = pilotvector_testkit::TempDir::new("document-setup-revert");
-            let path = dir.join("setup.pilotvector");
+            let path = dir.join("setup.vectorcraft");
             app.run("document.setup", json!({"bleed": [2, 2, 2, 2]})).unwrap();
             app.run("file.saveAs", json!({"path": path})).unwrap();
             app.run("document.setup", json!({"bleed": [7, 7, 7, 7]})).unwrap();

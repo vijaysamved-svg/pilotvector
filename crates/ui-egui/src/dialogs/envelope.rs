@@ -635,7 +635,7 @@ mod tests {
             let dir = pilotvector_testkit::TempDir::new("envelope-revert");
             app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
             app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
-            app.run("file.saveAs", json!({"path": dir.join("Art.pilotvector")})).unwrap();
+            app.run("file.saveAs", json!({"path": dir.join("Art.vectorcraft")})).unwrap();
             app.run("shape.ellipse", json!({"x": 5, "y": 5, "width": 20, "height": 20})).unwrap();
             app.run("select.set", json!({"ids": [rect.0]})).unwrap();
             open(&mut app, command).unwrap();

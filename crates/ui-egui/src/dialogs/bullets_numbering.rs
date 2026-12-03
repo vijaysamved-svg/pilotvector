@@ -815,7 +815,7 @@ mod tests {
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
         let saved = paras(&app, id);
-        app.run("file.saveAs", json!({"path": dir.join("Paragraphs.pilotvector")})).unwrap();
+        app.run("file.saveAs", json!({"path": dir.join("Paragraphs.vectorcraft")})).unwrap();
         app.run("text.setFormat", json!({"ids": [id], "leftIndent": 19})).unwrap();
         let drawing = app.session.active().unwrap();
         let (uid, reverts) = (drawing.uid, drawing.reverts);

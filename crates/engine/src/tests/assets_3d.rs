@@ -521,8 +521,8 @@ fn three_d_assets_round_trip_through_the_native_format() {
     let a = extruded(&mut s, 10.0, "Box");
     run(&mut s, "assets.add3D", json!({"ids": [a], "format": "usdz"}));
     let saved = s.doc().unwrap().doc.assets.clone();
-    let b64 = run(&mut s, "document.serialize", json!({"format": "pilotvector"}))["dataBase64"].as_str().unwrap().to_string();
-    run(&mut s, "document.open", json!({"name": "assets3d.pilotvector", "dataBase64": b64}));
+    let b64 = run(&mut s, "document.serialize", json!({"format": "vectorcraft"}))["dataBase64"].as_str().unwrap().to_string();
+    run(&mut s, "document.open", json!({"name": "assets3d.vectorcraft", "dataBase64": b64}));
     assert_eq!(s.doc().unwrap().doc.assets, saved);
     assert_eq!(saved[0].format_3d.as_deref(), Some("usdz"));
 }

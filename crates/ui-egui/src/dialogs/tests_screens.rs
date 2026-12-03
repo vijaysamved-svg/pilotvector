@@ -118,7 +118,7 @@ fn a_queued_download_requires_fresh_confirmation_after_file_revert() {
 
     for artboards in [1, 2] {
         let dir = pilotvector_testkit::TempDir::new("screens-held-revert");
-        let path = dir.join("saved.pilotvector").to_string_lossy().into_owned();
+        let path = dir.join("saved.vectorcraft").to_string_lossy().into_owned();
         let (mut app, log) = app(artboards, true);
         app.run("artboard.rename", json!({"indices": [0], "name": "Saved"})).unwrap();
         app.session.execute("document.save", &json!({"path": path})).unwrap();
@@ -260,7 +260,7 @@ fn the_dialogs_own_rows_and_settings_get_no_unused_option_notes() {
         json!({"format": "pdf", "marks": {"trim": true}, "suffix": "-print"}),
         json!({"format": "eps"}),
         json!({"format": "ai"}),
-        json!({"format": "pilotvector"}),
+        json!({"format": "vectorcraft"}),
     ]
     .into_iter()
     .map(|mut r| {
@@ -1544,7 +1544,7 @@ fn renaming_an_artboard_in_export_for_screens_renames_it() {
 fn an_artboard_name_cannot_reach_the_contents_loaded_by_file_revert() {
     for view in ["grid", "list"] {
         let dir = pilotvector_testkit::TempDir::new("screens-rename-revert");
-        let path = dir.join("saved.pilotvector").to_string_lossy().into_owned();
+        let path = dir.join("saved.vectorcraft").to_string_lossy().into_owned();
         let (mut app, log) = app(2, true);
         app.session.execute("document.save", &json!({"path": path})).unwrap();
         app.run("shape.rectangle", json!({"x": 1, "y": 1, "width": 5, "height": 5})).unwrap();

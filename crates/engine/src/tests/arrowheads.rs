@@ -247,9 +247,9 @@ fn a_document_keeps_its_custom_heads_without_the_arrowheads_file() {
     };
     let with_head = ink(&s);
     // Saved and opened in a session that has no arrowheads file: the head is drawn the same.
-    let saved = s.execute("document.export", &json!({"format": "pilotvector"})).unwrap()["dataBase64"].clone();
+    let saved = s.execute("document.export", &json!({"format": "vectorcraft"})).unwrap()["dataBase64"].clone();
     let mut o = Session::new();
-    o.execute("document.open", &json!({"name": "a.pilotvector", "dataBase64": saved})).unwrap();
+    o.execute("document.open", &json!({"name": "a.vectorcraft", "dataBase64": saved})).unwrap();
     assert_eq!(stroke(&o, id).start_arrow, Some(head));
     assert_eq!(ink(&o).pixels, with_head.pixels);
     // SVG and PDF write it as they write the built-in heads.

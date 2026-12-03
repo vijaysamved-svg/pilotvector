@@ -1178,7 +1178,7 @@ mod tests {
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
         let folder = pilotvector_testkit::TempDir::new("effect-opening-revert");
-        let path = folder.join("drawing.pilotvector");
+        let path = folder.join("drawing.vectorcraft");
         let original = rect(&mut app, 10);
         app.run("file.saveAs", json!({"path": path})).unwrap();
         rect(&mut app, 80);

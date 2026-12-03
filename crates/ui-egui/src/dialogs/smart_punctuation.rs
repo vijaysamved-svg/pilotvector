@@ -212,7 +212,7 @@ mod tests {
         let dir = pilotvector_testkit::TempDir::new("smart-punctuation-revert");
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
-        app.run("file.saveAs", json!({"path": dir.join("Art.pilotvector")})).unwrap();
+        app.run("file.saveAs", json!({"path": dir.join("Art.vectorcraft")})).unwrap();
         app.run("select.none", json!({})).unwrap();
         open(&mut app).unwrap();
         app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 20, "height": 20})).unwrap();

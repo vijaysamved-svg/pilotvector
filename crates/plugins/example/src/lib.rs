@@ -9,7 +9,7 @@
 use serde_json::{Value, json};
 
 const MANIFEST: &str = r#"{
-  "id": "org.pilotvector.example.desaturate",
+  "id": "org.vectorcraft.example.desaturate",
   "name": "Desaturate",
   "version": "1.0.0",
   "kind": "filter",

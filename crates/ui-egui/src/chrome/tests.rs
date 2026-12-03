@@ -1059,7 +1059,7 @@ fn background_activity_keeps_the_status_message_origin() {
         crate::background::run(
             &mut app,
             true,
-            "Saving test.pilotvector".to_owned(),
+            "Saving test.vectorcraft".to_owned(),
             None,
             move |_| {
                 rx.recv().unwrap();
@@ -1073,10 +1073,10 @@ fn background_activity_keeps_the_status_message_origin() {
         .unwrap();
     }
     let busy = status_readout_frame(&mut bar);
-    assert_eq!(status_text(&busy, "Saving test.pilotvector").at.x, before, "the work shows where the message was");
+    assert_eq!(status_text(&busy, "Saving test.vectorcraft").at.x, before, "the work shows where the message was");
     crate::background::run(&mut bar.app(), true, "Exporting test.svg".to_owned(), None, |_| Ok(json!({})), |_, result| result).unwrap();
     let several = status_readout_frame(&mut bar);
-    let message = status_text(&several, "Saving test.pilotvector");
+    let message = status_text(&several, "Saving test.vectorcraft");
     assert!(message.text.ends_with("(+1)"), "{message:?}");
     assert_eq!(message.at.x, before);
     assert!(!bar.fixture.by_role(Role::PROGRESS_INDICATOR).is_empty(), "the busy progress stays accessible: {:?}", bar.names());

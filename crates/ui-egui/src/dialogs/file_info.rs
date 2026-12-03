@@ -693,7 +693,7 @@ mod tests {
         let dir = pilotvector_testkit::TempDir::new("file-info-metadata-revert");
         app.run("file.new", json!({"width": 200, "height": 200})).unwrap();
         app.run("file.info", json!({"title": "Saved Title"})).unwrap();
-        app.run("file.saveAs", json!({"path": dir.join("metadata.pilotvector")})).unwrap();
+        app.run("file.saveAs", json!({"path": dir.join("metadata.vectorcraft")})).unwrap();
         let saved = &app.session.active().unwrap().doc;
         let (saved_title, saved_metadata) = (saved.info_title().to_owned(), saved.metadata.clone());
         app.run("file.info", json!({"title": "Unsaved Title"})).unwrap();

@@ -245,7 +245,7 @@ fn a_saved_document_exports_under_its_file_name() {
     s.execute("file.info", &json!({"title": "Logo: final version"})).unwrap();
     let dir = std::env::temp_dir().join(format!("vc-screens-filename-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    s.execute("document.save", &json!({"path": dir.join("my-logo.pilotvector").to_string_lossy()})).unwrap();
+    s.execute("document.save", &json!({"path": dir.join("my-logo.vectorcraft").to_string_lossy()})).unwrap();
     for (p, name) in [
         (json!({"name": "<filename>__<name>", "formats": [{"format": "png"}]}), "my-logo__Artboard 1.png"),
         (json!({"fullDocument": true, "formats": [{"format": "png"}]}), "my-logo.png"),
@@ -1430,7 +1430,7 @@ fn a_row_option_only_another_format_reads_gets_a_note() {
     let p = json!({"formats": [
         {"format": "png", "scale": "2x", "suffix": "@2x", "folder": "x", "includeArtboardFill": false, "artboard": 0, "useArtboards": true},
         {"format": "pdf", "marks": {"trim": true}, "preset": "High Quality Print"},
-        {"format": "pilotvector", "compress": true, "range": "1"},
+        {"format": "vectorcraft", "compress": true, "range": "1"},
     ]});
     let r = export(&mut s, p);
     assert!(unused(&r).is_empty(), "{r}");
@@ -1455,7 +1455,7 @@ fn a_row_option_only_another_format_reads_gets_a_note() {
     let r = export(&mut s, json!({"formats": rows, "settings": {"ai": {"editingData": false}}}));
     assert_eq!(unused(&r), ["`settings.ai.editingData` was not used: legacy .ai (version 7) files don't read it"], "{r}");
     // An export writes one file per row and item: a native row doesn't read `separateArtboards`.
-    let r = export(&mut s, json!({"formats": [{"format": "pilotvector", "separateArtboards": true}]}));
+    let r = export(&mut s, json!({"formats": [{"format": "vectorcraft", "separateArtboards": true}]}));
     assert_eq!(unused(&r), ["`formats[0].separateArtboards` was not used: PilotVector files don't read it"], "{r}");
 }
 
@@ -1502,7 +1502,7 @@ fn each_piece_writes_its_own_native_document() {
     for (id, name) in ids.iter().zip(["Square", "Circle"]) {
         assets.push(s.execute("assets.add", &json!({"ids": [id], "name": name})).unwrap()["assets"][0].as_u64().unwrap());
     }
-    let r = export(&mut s, json!({"assets": assets, "formats": [{"format": "pilotvector"}, {"format": "eps"}]}));
+    let r = export(&mut s, json!({"assets": assets, "formats": [{"format": "vectorcraft"}, {"format": "eps"}]}));
     let written = files(&r);
     assert_eq!(written.len(), 4, "{r}");
     for (name, bytes) in written {
@@ -1533,7 +1533,7 @@ fn include_bleed_native_files_hold_the_bleed_once() {
         let pages = page_sizes(&b64(&r));
         (t, pages)
     };
-    for format in ["pilotvector", "ai", "eps"] {
+    for format in ["vectorcraft", "ai", "eps"] {
         let r = export(&mut s, json!({"includeBleed": true, "artboard": 0, "formats": [{"format": format}]}));
         let [(name, bytes)] = &files(&r)[..] else { panic!("one {format} file: {r}") };
         let (t, pages) = reopened(name, bytes);
@@ -1543,7 +1543,7 @@ fn include_bleed_native_files_hold_the_bleed_once() {
         assert_eq!(t.doc().unwrap().doc.setup.bleed, [0.0; 4], "{format}: no second bleed");
     }
     // Full Document: the art's bounds, with the document's bleed around them.
-    let r = export(&mut s, json!({"includeBleed": true, "fullDocument": true, "formats": [{"format": "pilotvector"}]}));
+    let r = export(&mut s, json!({"includeBleed": true, "fullDocument": true, "formats": [{"format": "vectorcraft"}]}));
     let [(name, bytes)] = &files(&r)[..] else { panic!("one file: {r}") };
     let (t, _) = reopened(name, bytes);
     assert_eq!(t.doc().unwrap().doc.setup.bleed, [9.0; 4]);

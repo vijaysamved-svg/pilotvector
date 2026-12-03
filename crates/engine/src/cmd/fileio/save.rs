@@ -21,7 +21,7 @@ use crate::{DocState, Prefs};
 
 /// The formats Save As offers, in menu order (append-only). The other writable formats are exports:
 /// they never become the document's own file.
-pub const SAVE_FORMATS: &[&str] = &["pilotvector", "template", "pdf", "svg", "svgz", "ai", "eps"];
+pub const SAVE_FORMATS: &[&str] = &["vectorcraft", "template", "pdf", "svg", "svgz", "ai", "eps"];
 
 /// The formats Save as Template writes, the default first: a native template, or a
 /// PDF-compatible `.ait` (written as a `.ai` file is).
@@ -223,7 +223,7 @@ fn save_format_of(f: &str) -> std::result::Result<&'static Format, String> {
 /// The format Save writes for `format` (an id or extension), else the format `path`'s extension
 /// names, else native (see [`SAVE_FORMATS`]); other formats are exports.
 pub fn save_format(format: Option<&str>, path: Option<&str>) -> std::result::Result<&'static Format, String> {
-    save_format_of(format.or_else(|| path.and_then(format_for_name).map(|f| f.id)).unwrap_or("pilotvector"))
+    save_format_of(format.or_else(|| path.and_then(format_for_name).map(|f| f.id)).unwrap_or("vectorcraft"))
 }
 
 /// `path` for a template in format `f`: kept when its extension names `f`, with the extension
@@ -287,7 +287,7 @@ pub fn save_plan(s: &Session, mode: SaveMode, p: &Value) -> Result<SavePlan> {
     let mut options = if from_memory { remembered_save_options(st) } else { given };
     // Remember the effective choice, including the encoder's default, so another document's
     // later save cannot change what this one writes. Invalid non-null values still reach validation.
-    if matches!(format.id, "pilotvector" | "template") {
+    if matches!(format.id, "vectorcraft" | "template") {
         let pdf = match options.get("pdfCompatible") {
             None | Some(Value::Null) => Some(native_pdf_preference(s, Some(st)).unwrap_or(true)),
             _ => None,
@@ -400,7 +400,7 @@ fn same_value(a: &Value, b: &Value) -> bool {
 /// Native documents and templates share only their PDF choice. Other source formats use the
 /// application's last native choice, keeping an AI file's separate PDF option out of it.
 fn native_pdf_preference(s: &Session, st: Option<&DocState>) -> Option<bool> {
-    st.filter(|d| matches!(d.format, "pilotvector" | "template"))
+    st.filter(|d| matches!(d.format, "vectorcraft" | "template"))
         .and_then(|d| d.save_options.get("pdfCompatible"))
         .and_then(Value::as_bool)
         .or_else(|| s.prefs.native_save_options.get("pdfCompatible").and_then(Value::as_bool))
@@ -534,7 +534,7 @@ pub(super) fn unused_option_note(key: &str, written: &Format) -> String {
 /// Formats that carry the whole native document: they lose nothing, and record links relative to
 /// where they are written. A `.ai` or `.ait` file is a PDF carrying it; EPS carries it in comments.
 fn is_native(f: &Format) -> bool {
-    matches!(f.id, "pilotvector" | "template" | "ai" | "ait" | "eps")
+    matches!(f.id, "vectorcraft" | "template" | "ai" | "ait" | "eps")
 }
 
 fn is_pdf(f: &Format) -> bool {
@@ -934,7 +934,7 @@ fn job_for_stamped(s: &Session, st: &DocState, plan: SavePlan, stamped: Option<i
     let relative = plan.path.as_deref().filter(|_| is_native(plan.format)).and_then(|p| crate::cmd::links::with_relative_paths(&own, base, p));
     let doc = relative.map_or(own, Arc::new);
     let mut params = params;
-    if matches!(plan.format.id, "pilotvector" | "template") {
+    if matches!(plan.format.id, "vectorcraft" | "template") {
         // Not remembered with the options: the preference decides each time it isn't given.
         params = with_compression_pref(&s.prefs, &params);
         super::native::save_options(cmd, plan.format, &doc, &params).map_err(|e| named_for_save(cmd, e))?;
@@ -1106,7 +1106,7 @@ impl SaveJob {
     /// Is the file written as it is encoded by [`SaveJob::write_streamed`]? A native file (or
     /// template) to a path, without a file per artboard.
     pub fn streams(&self) -> bool {
-        self.plan.path.is_some() && matches!(self.plan.format.id, "pilotvector" | "template") && self.boards.is_empty()
+        self.plan.path.is_some() && matches!(self.plan.format.id, "vectorcraft" | "template") && self.boards.is_empty()
     }
 
     /// [`SaveJob::write`] through `stream`, which writes the file at a path with what the filler
@@ -1204,16 +1204,16 @@ impl SaveJob {
     /// its own also ends its Data Recovery copy.
     pub fn complete(self, s: &mut Session, uid: u64) {
         let saved = self.plan.retargets() && self.plan.path.is_some();
-        if saved && self.plan.format.id == "pilotvector" {
+        if saved && self.plan.format.id == "vectorcraft" {
             let mut last = self.plan.options.clone();
             last.retain(|k, _| !ARTBOARD_PARAMS.contains(&k.as_str()) && !matches!(k.as_str(), "separateArtboards" | "compress" | "precision"));
             s.prefs.native_save_options = last;
         }
         // The other open documents that place this one show the new version.
-        let written = self.plan.path.clone().filter(|_| matches!(self.plan.format.id, "pilotvector" | "template"));
+        let written = self.plan.path.clone().filter(|_| matches!(self.plan.format.id, "vectorcraft" | "template"));
         // A save of the arrowheads file lists its heads in the arrowhead menus, and one of the
         // bevels file its bevels in the Bevel Shape menus.
-        let native = self.plan.format.id == "pilotvector";
+        let native = self.plan.format.id == "vectorcraft";
         if let Some(st) = s.document_mut(uid) {
             self.finish(st);
         }
@@ -1332,7 +1332,7 @@ fn revert(s: &mut Session, _: &Value) -> Result<Value> {
 fn format_options(s: &mut Session, p: &Value) -> Result<Value> {
     const C: &str = "file.formatOptions";
     let st = s.active();
-    let id = str_param(p, "format").or(st.map(|d| d.format)).unwrap_or("pilotvector");
+    let id = str_param(p, "format").or(st.map(|d| d.format)).unwrap_or("vectorcraft");
     let f = format(id)
         .filter(|f| f.write || SAVE_FORMATS.contains(&f.id) || TEMPLATE_FORMATS.contains(&f.id))
         .ok_or_else(|| bad(C, format!("`{id}` is no writable format (see document.formats)")))?;
@@ -1341,14 +1341,14 @@ fn format_options(s: &mut Session, p: &Value) -> Result<Value> {
         .filter(|d| d.format == f.id)
         .map(remembered_save_options)
         .filter(|m| !m.is_empty())
-        .or_else(|| (f.id == "pilotvector" && !s.prefs.native_save_options.is_empty()).then(|| s.prefs.native_save_options.clone()));
+        .or_else(|| (f.id == "vectorcraft" && !s.prefs.native_save_options.is_empty()).then(|| s.prefs.native_save_options.clone()));
     // A native save compresses as Use Compression says, unless told otherwise.
     let prefs = with_compression_pref(&s.prefs, &json!({}));
-    let native_pdf = matches!(f.id, "pilotvector" | "template").then(|| native_pdf_preference(s, st)).flatten();
+    let native_pdf = matches!(f.id, "vectorcraft" | "template").then(|| native_pdf_preference(s, st)).flatten();
     let mut v = f.to_json();
     if let Some(options) = v["options"].as_object_mut() {
         for (name, o) in options.iter_mut() {
-            let default = prefs.get(name).filter(|_| matches!(f.id, "pilotvector" | "template")).unwrap_or(&o["default"]);
+            let default = prefs.get(name).filter(|_| matches!(f.id, "vectorcraft" | "template")).unwrap_or(&o["default"]);
             o["value"] = saved.as_ref().and_then(|m| m.get(name)).unwrap_or(default).clone();
             if name == "pdfCompatible"
                 && let Some(pdf) = native_pdf

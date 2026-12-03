@@ -546,7 +546,7 @@ mod tests {
         let dir = pilotvector_testkit::TempDir::new("blend-options-revert");
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
-        app.run("file.saveAs", json!({"path": dir.join("Art.pilotvector")})).unwrap();
+        app.run("file.saveAs", json!({"path": dir.join("Art.vectorcraft")})).unwrap();
         app.run(CMD, json!({"id": blend, "steps": 4})).unwrap();
         open(&mut app).unwrap();
         set(&app, "steps", json!(7));

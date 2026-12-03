@@ -916,7 +916,7 @@ mod tests {
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
         let art = app.session.doc().unwrap().selection.objects[0];
-        app.run("file.saveAs", json!({"path": dir.join("Art.pilotvector")})).unwrap();
+        app.run("file.saveAs", json!({"path": dir.join("Art.vectorcraft")})).unwrap();
         open_popover(&mut app);
         set(&app, "opacity", json!(25)).unwrap();
 

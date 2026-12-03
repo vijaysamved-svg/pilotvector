@@ -437,7 +437,7 @@ mod tests {
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
         app.run("dataset.new", json!({"name": "Row", "values": {"Title": "Saved", "Badge": false}})).unwrap();
         app.run("dataset.select", json!({"name": "Row"})).unwrap();
-        app.run("file.saveAs", json!({"path": dir.join("data-set.pilotvector")})).unwrap();
+        app.run("file.saveAs", json!({"path": dir.join("data-set.vectorcraft")})).unwrap();
         let uid = app.session.active().unwrap().uid;
         let reverts = app.session.active().unwrap().reverts;
         app.run("dataset.set", json!({"name": "Row", "values": {"Title": "In memory", "Badge": true}})).unwrap();

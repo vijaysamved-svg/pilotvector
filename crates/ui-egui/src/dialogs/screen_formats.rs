@@ -49,7 +49,7 @@ pub(crate) const FORMATS: [(&str, &str, Option<u8>, bool); 14] = [
     ("PDF Print", "pdf", None, true),
     ("EPS", "eps", None, false),
     ("AI", "ai", None, false),
-    ("PilotVector", "pilotvector", None, false),
+    ("PilotVector", "vectorcraft", None, false),
 ];
 /// The labels of [`FORMATS`], in order.
 pub(crate) const FORMAT_LABELS: [&str; 14] =

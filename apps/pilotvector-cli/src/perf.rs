@@ -76,7 +76,7 @@ fn native_io(doc: &Document) -> Result<(), String> {
     ] {
         let mut session = pilotvector_engine::Session::new();
         session.add_document(doc.clone(), None);
-        let mut params = json!({"format":"pilotvector","modified":null,"preview":preview,"compress":preview});
+        let mut params = json!({"format":"vectorcraft","modified":null,"preview":preview,"compress":preview});
         if let Some(value) = compatible {
             params["pdfCompatible"] = json!(value);
         }
@@ -97,7 +97,7 @@ fn native_io(doc: &Document) -> Result<(), String> {
             if compressed != preview || pilotvector_format::preview(&bytes).is_some() != preview {
                 return Err("native save did not apply the requested preview/compression options".into());
             }
-            let args = json!({"name":"perf.pilotvector","dataBase64":data});
+            let args = json!({"name":"perf.vectorcraft","dataBase64":data});
             let mut opened = pilotvector_engine::Session::new();
             let start = Instant::now();
             opened.execute("document.open", &args).map_err(|e| e.to_string())?;
@@ -537,14 +537,14 @@ pub fn run(args: &[String]) -> Result<(), String> {
     rows.push(("hit test (per click)", hits, 2.0));
 
     let mut bytes = vec![];
-    rows.push(("save .pilotvector", median_ms(3, || bytes = pilotvector_format::save_file(&doc)), 300.0));
+    rows.push(("save .vectorcraft", median_ms(3, || bytes = pilotvector_format::save_file(&doc)), 300.0));
     let mut failed = None;
     let open = median_ms(3, || {
         if let Err(e) = pilotvector_format::load(&bytes) {
-            failed = Some(format!("open .pilotvector: {e}"));
+            failed = Some(format!("open .vectorcraft: {e}"));
         }
     });
-    rows.push(("open .pilotvector", open, 300.0));
+    rows.push(("open .vectorcraft", open, 300.0));
     let svg_opts = pilotvector_svg::ExportOptions::default();
     rows.push(("export SVG", median_ms(3, || drop(pilotvector_svg::export(&doc, &svg_opts))), 500.0));
 

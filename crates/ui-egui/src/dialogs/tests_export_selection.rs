@@ -112,13 +112,13 @@ fn export_selection_to_svg_keeps_the_remembered_use_artboards() {
 fn export_selection_without_a_dialog_and_to_plug_ins_writes_the_selection() {
     let (mut app, written) = app_saving(1, |_| String::new());
     app.run("shape.rectangle", json!({"x": 40, "y": 30, "width": 10, "height": 5})).unwrap();
-    app.run("file.exportAs", json!({"path": "/out/all.pilotvector"})).unwrap();
+    app.run("file.exportAs", json!({"path": "/out/all.vectorcraft"})).unwrap();
     let all = paths_in(&written.borrow().last().unwrap().1);
-    picking("/out/sel.pilotvector");
+    picking("/out/sel.vectorcraft");
     app.run("document.exportSelection", json!({})).unwrap();
     answer_saves(&mut app);
     assert!(kind(&app).is_none(), "written at once");
-    assert_eq!(names(&written).last().map(String::as_str), Some("/out/sel.pilotvector"));
+    assert_eq!(names(&written).last().map(String::as_str), Some("/out/sel.vectorcraft"));
     let selected = paths_in(&written.borrow().last().unwrap().1);
     assert!(selected >= 1 && selected < all, "{selected} of {all} paths");
 

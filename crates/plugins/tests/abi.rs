@@ -46,7 +46,7 @@ fn two_slices() -> Limits {
 fn example_desaturate_loads_and_reports_its_manifest() {
     let p = Plugin::load(DESATURATE, Limits::default()).unwrap();
     let m = p.manifest();
-    assert_eq!(m.id, "org.pilotvector.example.desaturate");
+    assert_eq!(m.id, "org.vectorcraft.example.desaturate");
     assert_eq!(m.name, "Desaturate");
     assert_eq!(m.kind, Kind::Filter);
     assert_eq!(m.params_doc(), "{amount: 0..100 (100)}");
@@ -414,7 +414,7 @@ fn an_exporter_returns_its_file_with_an_export_s_budget() {
     let manifest = tpl::exporter("test.exporter", r#"["tst"]"#, r#"{"level":{"type":"int","min":1,"max":3,"default":2}}"#);
     let p = Plugin::load(&build(&tpl::returning(&manifest, r#"{"dataBase64":"SGk=","warnings":["note"]}"#)), Limits::default()).unwrap();
     assert_eq!((p.manifest().kind, p.manifest().extensions.clone()), (Kind::Exporter, vec!["tst".to_string()]));
-    let out = export::run(&p, br#"{"format":"pilotvector"}"#, &json!({"level": 9}), target).unwrap();
+    let out = export::run(&p, br#"{"format":"vectorcraft"}"#, &json!({"level": 9}), target).unwrap();
     assert_eq!((out.data_base64.as_str(), out.warnings), ("SGk=", vec!["note".to_string()]));
     let limits = export::limits(&p);
     assert_eq!((limits.fuel_base, limits.wall_time_ms), (export::FUEL, export::WALL_TIME_MS));
@@ -473,7 +473,7 @@ fn the_echo_exporter_writes_what_it_is_given() {
     let params = Plugin::load(&build(&tpl::echo_exporter(&manifest, tpl::Echo::Params)), Limits::default()).unwrap();
     let target = Target { extension: "txt", name: "a" };
     let decoded = |out: export::Exported| String::from_utf8(base64_decode(&out.data_base64)).unwrap();
-    for doc in ["{}", r#"{"a":1}"#, r#"{"ab":12}"#, r#"{"format":"pilotvector","é":"\u0000"}"#] {
+    for doc in ["{}", r#"{"a":1}"#, r#"{"ab":12}"#, r#"{"format":"vectorcraft","é":"\u0000"}"#] {
         assert_eq!(decoded(export::run(&input, doc.as_bytes(), &Value::Null, target).unwrap()), doc);
     }
     let sent: Value = serde_json::from_str(&decoded(export::run(&params, b"{}", &Value::Null, target).unwrap())).unwrap();
@@ -527,7 +527,7 @@ fn folder_loading_skips_bad_files() {
     std::fs::write(dir.join("b-broken.wasm"), b"\0asm junk").unwrap();
     std::fs::write(dir.join("notes.txt"), b"ignored").unwrap();
     let r = registry::load_folder(&dir).unwrap();
-    assert_eq!(r.loaded, ["org.pilotvector.example.desaturate"]);
+    assert_eq!(r.loaded, ["org.vectorcraft.example.desaturate"]);
     assert_eq!(r.failed.len(), 1);
     assert!(r.failed[0].0.ends_with("b-broken.wasm"));
     assert!(registry::load_folder(&dir.join("missing")).is_err());

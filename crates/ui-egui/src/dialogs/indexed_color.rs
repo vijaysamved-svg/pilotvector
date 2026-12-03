@@ -326,7 +326,7 @@ mod tests {
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
         let dir = pilotvector_testkit::TempDir::new("indexed-color-image-revert");
         let image = add_raster(&mut app);
-        app.run("file.saveAs", json!({"path": dir.join("raster.pilotvector")})).unwrap();
+        app.run("file.saveAs", json!({"path": dir.join("raster.vectorcraft")})).unwrap();
         app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 20, "height": 20})).unwrap();
         app.run("select.set", json!({"ids": [image.0]})).unwrap();
         open(&mut app);

@@ -760,7 +760,7 @@ mod drawing_tests {
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
         let folder = pilotvector_testkit::TempDir::new("three-d-opening-revert");
-        let path = folder.join("drawing.pilotvector");
+        let path = folder.join("drawing.vectorcraft");
         app.run("file.saveAs", json!({"path": path})).unwrap();
         rectangle(&mut app, 80);
         app.run("select.set", json!({"ids": [original]})).unwrap();

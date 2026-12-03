@@ -146,7 +146,7 @@ mod tests {
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
         app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
         let link = app.run("file.place", json!({"path": path, "at": [100, 100], "link": true})).unwrap()["ids"][0].as_u64().unwrap();
-        app.run("file.saveAs", json!({"path": dir.join("Art.pilotvector")})).unwrap();
+        app.run("file.saveAs", json!({"path": dir.join("Art.vectorcraft")})).unwrap();
         let placement = |app: &mut PilotvectorApp| app.run(CMD, json!({"ids": [link]})).unwrap()["placement"].clone();
         let original = placement(&mut app);
         app.run(CMD, json!({"ids": [link], "preserve": "fill"})).unwrap();

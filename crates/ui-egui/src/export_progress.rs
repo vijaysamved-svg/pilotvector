@@ -205,12 +205,12 @@ mod tests {
         let mut app = app(go.clone());
         for name in ["a", "b"] {
             app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
-            let r = app.run("file.save", json!({"path": format!("/docs/{name}.pilotvector")})).unwrap();
+            let r = app.run("file.save", json!({"path": format!("/docs/{name}.vectorcraft")})).unwrap();
             assert_eq!(r["background"], true, "{r}");
         }
         let ctx = crate::testing::ui_context();
         app.adopt_context(&ctx);
-        assert!(!frame(&mut app, &ctx).contains("Saving a.pilotvector"), "not before the delay");
+        assert!(!frame(&mut app, &ctx).contains("Saving a.vectorcraft"), "not before the delay");
         age(&mut app);
         frame(&mut app, &ctx);
         let visible: Vec<_> = (0..6).map(|_| (frame(&mut app, &ctx), app.any_dialog_open())).collect();
@@ -220,16 +220,16 @@ mod tests {
         go.store(true, std::sync::atomic::Ordering::SeqCst);
         background::wait_all(&mut app);
         for (shown, modal) in visible {
-            assert!(shown.contains("Saving a.pilotvector…") && shown.contains("waiting"), "{shown}");
+            assert!(shown.contains("Saving a.vectorcraft…") && shown.contains("waiting"), "{shown}");
             assert!(shown.contains("Cancel") && shown.contains("Continue in Background") && !shown.contains("export"), "{shown}");
             assert!(modal, "progress remains modal for input");
         }
         assert!(app.background.jobs.is_empty());
-        assert_eq!(app.session.active().unwrap().path.as_deref(), Some("/docs/b.pilotvector"));
+        assert_eq!(app.session.active().unwrap().path.as_deref(), Some("/docs/b.vectorcraft"));
         app.session.execute("prefs.set", &json!({"values": {"backgroundSave": false}})).unwrap();
         app.services.write = Some(Box::new(|_: &str, _: &[u8]| Ok(())));
         app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
-        let r = app.run("file.save", json!({"path": "/docs/c.pilotvector"}));
+        let r = app.run("file.save", json!({"path": "/docs/c.vectorcraft"}));
         assert!(r.as_ref().is_ok_and(|r| r.get("background").is_none()), "{r:?}");
         assert!(app.background.jobs.is_empty() && !frame(&mut app, &ctx).contains("Saving"));
     }

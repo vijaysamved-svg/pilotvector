@@ -529,7 +529,7 @@ fn a_later_copy_replaces_formats_not_written_yet() {
 /// formats at once: they don't wait for that work.
 #[test]
 fn a_copy_while_the_worker_saves_writes_the_formats_at_once() {
-    let (mut app, board, hold) = app_with_busy_worker("Saving a.pilotvector");
+    let (mut app, board, hold) = app_with_busy_worker("Saving a.vectorcraft");
     copy_elsewhere(&board, vec![(TEXT, b"Words another app copied".to_vec())]);
     copy_rect(&mut app);
     assert_eq!(written(&board), [TEXT, SVG, PNG]);
@@ -636,11 +636,11 @@ fn a_copy_note_does_not_replace_a_newer_message() {
     pilotvector_testkit::fixtures::place_cut_png(&mut app.session, &cut_short_png(), json!({}));
     app.status("Ready");
     run(&mut app, "edit.copy", json!({}));
-    app.status("Saved /out/a.pilotvector");
+    app.status("Saved /out/a.vectorcraft");
     drop(hold);
     background::wait_all(&mut app);
     assert_eq!(written(&board), [TEXT, SVG, PNG]);
-    assert_eq!((app.ui.status.as_str(), &app.ui.status_notes), ("Saved /out/a.pilotvector", &None));
+    assert_eq!((app.ui.status.as_str(), &app.ui.status_notes), ("Saved /out/a.vectorcraft", &None));
 }
 
 /// A message set while a Copy's formats are made on the worker stays even when its text is the
@@ -717,7 +717,7 @@ fn the_menus_paste_into_a_field_waits_for_the_formats() {
     run(&mut app, "select.set", json!({"ids": [t]}));
     copy_elsewhere(&board, vec![(TEXT, b"Words another app copied".to_vec())]);
     run(&mut app, "edit.copy", json!({}));
-    let hold = hold_worker(&mut app, "Saving a.pilotvector");
+    let hold = hold_worker(&mut app, "Saving a.vectorcraft");
     // A text field with the keyboard; in the second frame Paste is chosen from the menu.
     let (ctx, id, mut field) = (crate::testing::ui_context(), egui::Id::unique("field"), String::new());
     for paste in [false, true] {

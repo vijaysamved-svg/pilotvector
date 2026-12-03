@@ -567,7 +567,7 @@ mod tests {
         let dir = pilotvector_testkit::TempDir::new("transform-revert");
         rig.app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         rig.app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
-        rig.app.run("file.saveAs", json!({"path": dir.join("Art.pilotvector")})).unwrap();
+        rig.app.run("file.saveAs", json!({"path": dir.join("Art.vectorcraft")})).unwrap();
         rig.open("object.move");
         rig.set("dx", json!(35));
         assert_eq!(rig.bounds().x0, 135.0);

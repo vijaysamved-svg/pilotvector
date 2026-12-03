@@ -277,7 +277,7 @@ impl Writer<'_> {
         if let Some(p) = self.foreign_ns.get(ns) {
             return p.clone();
         }
-        const OURS: [&str; 5] = ["svg", "xlink", "rdf", "dc", "pilotvector"];
+        const OURS: [&str; 5] = ["svg", "xlink", "rdf", "dc", "vectorcraft"];
         let base = if wanted.to_ascii_lowercase().starts_with("xml") { "ns" } else { wanted };
         let taken = |p: &str| OURS.contains(&p) || self.foreign_ns.values().any(|q| q == p);
         let mut prefix = base.to_string();

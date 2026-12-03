@@ -1,9 +1,9 @@
-//! The native `.pilotvector` format.
+//! The native `.vectorcraft` format.
 //!
-//! A `.pilotvector` file is UTF-8 JSON, gzip-compressed when saved with Use Compression (told apart
+//! A `.vectorcraft` file is UTF-8 JSON, gzip-compressed when saved with Use Compression (told apart
 //! by its magic bytes on open, whatever the version):
 //! ```json
-//! { "format": "pilotvector", "version": 3, "generator": "PilotVector 0.1.0",
+//! { "format": "vectorcraft", "version": 3, "generator": "PilotVector 0.1.0",
 //!   "preview": { "mime": "image/png", "data": "<base64>" },
 //!   "profiles": { "<profile name>": { "mime": "application/vnd.iccprofile", "data": "<base64>" } },
 //!   "pdf": { "mime": "application/pdf", "data": "<base64>" },
@@ -872,11 +872,11 @@ mod tests {
     #[test]
     fn files_from_before_the_rename_still_open() {
         let d = Document::new(100.0, 50.0);
-        let legacy = String::from_utf8(save(&d, false)).unwrap().replacen("\"format\":\"pilotvector\"", "\"format\":\"drawcraft\"", 1);
+        let legacy = String::from_utf8(save(&d, false)).unwrap().replacen("\"format\":\"vectorcraft\"", "\"format\":\"drawcraft\"", 1);
         assert!(legacy.contains("\"drawcraft\""));
         assert!(sniff(legacy.as_bytes()));
         assert_eq!(load(legacy.as_bytes()).unwrap().artboards[0].rect, d.artboards[0].rect);
-        assert!(is_native_name("old/Poster.DrawCraft") && is_native_name("new.pilotvector") && !is_native_name("x.svg"));
+        assert!(is_native_name("old/Poster.DrawCraft") && is_native_name("new.vectorcraft") && !is_native_name("x.svg"));
         assert!(load(br#"{"format":"other","version":1,"document":{}}"#).is_err());
     }
 
@@ -990,7 +990,7 @@ mod tests {
         assert_eq!(load_info(&current).unwrap().1, FileInfo { version: VERSION, legacy: false, pdf_compatible: false });
         assert!(!load_info(&current).unwrap().1.is_old());
         let text = String::from_utf8(current).unwrap();
-        let legacy = text.replacen("\"format\":\"pilotvector\"", "\"format\":\"drawcraft\"", 1);
+        let legacy = text.replacen("\"format\":\"vectorcraft\"", "\"format\":\"drawcraft\"", 1);
         assert!(load_info(legacy.as_bytes()).unwrap().1.is_old());
         let v1 = text.replacen(&format!("\"version\":{VERSION}"), "\"version\":1", 1);
         assert_eq!(load_info(v1.as_bytes()).unwrap().1, FileInfo { version: 1, legacy: false, pdf_compatible: false });
@@ -1004,8 +1004,8 @@ mod tests {
         // `pilotvector` with its second `c` written as a JSON escape.
         let escaped = [br#"{"format":"vector\"#.as_slice(), br#"u0063raft","version":4,"document":{}}"#].concat();
         assert!(sniff(&escaped));
-        assert!(!sniff(br#"{"format":"other","generator":"pilotvector"}"#));
-        assert!(!sniff(br#"{"names":["pilotvector"],"format":"svg"}"#));
+        assert!(!sniff(br#"{"format":"other","generator":"vectorcraft"}"#));
+        assert!(!sniff(br#"{"names":["vectorcraft"],"format":"svg"}"#));
     }
 
     /// Every layout PilotVector has written puts `format` first: the version 1 and 2 files from
@@ -1137,21 +1137,21 @@ mod tests {
             Some(r#"not a PilotVector file: invalid type: string "x", expected struct File at line 1 column 3"#)
         );
         assert!(
-            message(r#"{"format":"pilotvector","version":4}"#).is_some_and(|m| m.starts_with("not a PilotVector file: missing field `document`"))
+            message(r#"{"format":"vectorcraft","version":4}"#).is_some_and(|m| m.starts_with("not a PilotVector file: missing field `document`"))
         );
         let v: serde_json::Value = serde_json::from_slice(&save(&Document::new(10.0, 10.0), false)).unwrap();
         let doc = v["document"].to_string();
         let file = |format: &str, version: u32| format!(r#"{{"format":"{format}","version":{version},"document":{doc}}}"#);
         assert_eq!(message(&file("svg", 4)).as_deref(), Some("not a PilotVector file: format is `svg`"));
-        assert_eq!(message(&file("pilotvector", 9)).as_deref(), Some("file version 9 is newer than this PilotVector supports (4)"));
+        assert_eq!(message(&file("vectorcraft", 9)).as_deref(), Some("file version 9 is newer than this PilotVector supports (4)"));
         // A document that does not read is reported first, as before.
         assert!(
-            message(r#"{"format":"pilotvector","version":9,"document":7}"#).is_some_and(|m| m.starts_with("not a PilotVector file: invalid type"))
+            message(r#"{"format":"vectorcraft","version":9,"document":7}"#).is_some_and(|m| m.starts_with("not a PilotVector file: invalid type"))
         );
-        for json in [format!(r#"["pilotvector",3,{doc},{{}},{{}}]"#), format!(r#"["pilotvector",3,{doc}]"#)] {
+        for json in [format!(r#"["vectorcraft",3,{doc},{{}},{{}}]"#), format!(r#"["vectorcraft",3,{doc}]"#)] {
             assert_eq!(load(json.as_bytes()).map(|d| d.artboards.len()).ok(), Some(1), "{json}");
         }
-        assert!(load(format!(r#"["pilotvector",3,{{}},{doc},{{}}]"#).as_bytes()).is_err());
+        assert!(load(format!(r#"["vectorcraft",3,{{}},{doc},{{}}]"#).as_bytes()).is_err());
     }
     use pilotvector_doc::{Appearance, ImageObject, Node, NodeKind};
     use pilotvector_geom::{Affine, Rect, shapes};

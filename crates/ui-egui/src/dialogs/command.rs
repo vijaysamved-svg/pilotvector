@@ -864,7 +864,7 @@ mod tests {
         let dir = pilotvector_testkit::TempDir::new("grid-repeat-revert");
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
-        app.run("file.saveAs", json!({"path": dir.join("Art.pilotvector")})).unwrap();
+        app.run("file.saveAs", json!({"path": dir.join("Art.vectorcraft")})).unwrap();
         crate::menus::invoke(&mut app, "object.repeat.options", json!({}));
         set(&mut app, "preview", json!(true));
         set(&mut app, "cols", json!(3));
@@ -1128,7 +1128,7 @@ mod tests {
         let dir = pilotvector_testkit::TempDir::new("fold-angle-revert");
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
-        app.run("file.saveAs", json!({"path": dir.join("Art.pilotvector")})).unwrap();
+        app.run("file.saveAs", json!({"path": dir.join("Art.vectorcraft")})).unwrap();
         app.run("select.set", json!({"ids": [a]})).unwrap();
         crate::menus::invoke(&mut app, SET_FOLD_ANGLE, json!({}));
         pump(&mut app);

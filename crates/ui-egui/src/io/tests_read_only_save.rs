@@ -231,7 +231,7 @@ fn readonly_automation_continuation_keeps_the_prefix_and_never_opens_a_panel() {
 #[test]
 fn readonly_background_completion_resumes_the_original_uid_without_repeating_save() {
     for streamed in [false, true] {
-        let format = if streamed { "pilotvector" } else { "svg" };
+        let format = if streamed { "vectorcraft" } else { "svg" };
         let (mut app, files) = app(format, ErrorKind::ReadOnlyFilesystem);
         let original = files.lock().unwrap().original.clone();
         let uid = app.session.doc().unwrap().uid;
@@ -315,11 +315,11 @@ fn readonly_changed_format_asks_for_its_options_before_writing() {
 #[test]
 fn readonly_typed_save_checks_sidecars_before_writing_and_after_retry() {
     for in_background in [false, true] {
-        let (mut app, files) = app("pilotvector", ErrorKind::PermissionDenied);
+        let (mut app, files) = app("vectorcraft", ErrorKind::PermissionDenied);
         app.run("artboard.new", json!({"x": 100, "y": 0, "width": 40, "height": 40, "name": "B"})).unwrap();
         app.session.doc_mut().unwrap().save_options.insert("separateArtboards".into(), json!(true));
         let before = state(&app);
-        let there = ["/locked/Poster-B.pilotvector", "/elsewhere/Poster-B.pilotvector"];
+        let there = ["/locked/Poster-B.vectorcraft", "/elsewhere/Poster-B.vectorcraft"];
         app.services.exists = Some(Arc::new(move |path| there.contains(&path)));
         app.services.write_shared = Some(Arc::new(|_, _| panic!("typed writer required")));
         app.session.prefs.background_save = in_background;
@@ -328,7 +328,7 @@ fn readonly_typed_save_checks_sidecars_before_writing_and_after_retry() {
         app.run("file.save", json!({})).unwrap();
         background::wait_all(&mut app);
         let asked = confirm::open_replace_files(&app).expect("ask before writing the existing artboard file");
-        assert_eq!(asked, ["/locked/Poster-B.pilotvector"]);
+        assert_eq!(asked, ["/locked/Poster-B.vectorcraft"]);
         assert!(files.lock().unwrap().attempts.is_empty());
         assert!(picker.requests().is_empty());
         assert_eq!(state(&app), before);
@@ -340,31 +340,31 @@ fn readonly_typed_save_checks_sidecars_before_writing_and_after_retry() {
         background::wait_all(&mut app);
         answer_replace(&mut app, true);
         background::wait_all(&mut app);
-        assert_eq!(files.lock().unwrap().attempts, ["/locked/Poster.pilotvector"]);
+        assert_eq!(files.lock().unwrap().attempts, ["/locked/Poster.vectorcraft"]);
         assert_eq!(state(&app), before);
         let requests = picker.requests();
         assert_eq!(requests.len(), 1, "expected one fallback panel");
-        assert_eq!(requests[0].file_name.as_deref(), Some("Poster.pilotvector"));
+        assert_eq!(requests[0].file_name.as_deref(), Some("Poster.vectorcraft"));
 
-        picker.answer_saved("/elsewhere/Poster.pilotvector", None);
+        picker.answer_saved("/elsewhere/Poster.vectorcraft", None);
         poll(&mut app);
         background::wait_all(&mut app);
         let asked = confirm::open_replace_files(&app).expect("the retry also checks its destination's artboard file");
-        assert_eq!(asked, ["/elsewhere/Poster-B.pilotvector"]);
-        assert_eq!(files.lock().unwrap().attempts, ["/locked/Poster.pilotvector"]);
+        assert_eq!(asked, ["/elsewhere/Poster-B.vectorcraft"]);
+        assert_eq!(files.lock().unwrap().attempts, ["/locked/Poster.vectorcraft"]);
         assert_eq!(state(&app), before);
         answer_replace(&mut app, true);
         background::wait_all(&mut app);
         assert_eq!(
             files.lock().unwrap().attempts,
             [
-                "/locked/Poster.pilotvector",
-                "/elsewhere/Poster.pilotvector",
-                "/elsewhere/Poster-Artboard-1.pilotvector",
-                "/elsewhere/Poster-B.pilotvector"
+                "/locked/Poster.vectorcraft",
+                "/elsewhere/Poster.vectorcraft",
+                "/elsewhere/Poster-Artboard-1.vectorcraft",
+                "/elsewhere/Poster-B.vectorcraft"
             ]
         );
-        assert_eq!(app.session.doc().unwrap().path.as_deref(), Some("/elsewhere/Poster.pilotvector"));
+        assert_eq!(app.session.doc().unwrap().path.as_deref(), Some("/elsewhere/Poster.vectorcraft"));
         assert!(!app.session.doc().unwrap().is_dirty());
         assert!(picker.requests().len() == 1 && !app.any_dialog_open());
     }

@@ -52,15 +52,15 @@ fn convert_pdf_omits_editing_data_unless_preserve_editing() {
     let plain = tmp("plain.pdf");
     ok(&["convert", &pdf, &plain]);
     let bytes = std::fs::read(&plain).unwrap();
-    assert!(!bytes.windows(b"pilotvector-editing.pilotvector".len()).any(|w| w == b"pilotvector-editing.pilotvector"));
+    assert!(!bytes.windows(b"pilotvector-editing.vectorcraft".len()).any(|w| w == b"pilotvector-editing.vectorcraft"));
     let kept = tmp("kept.pdf");
     let r: Value = serde_json::from_str(&ok(&["convert", &pdf, &kept, "--preserve-editing"])).unwrap();
     let bytes = std::fs::read(&kept).unwrap();
-    assert!(bytes.windows(b"pilotvector-editing.pilotvector".len()).any(|w| w == b"pilotvector-editing.pilotvector"), "{r}");
+    assert!(bytes.windows(b"pilotvector-editing.vectorcraft".len()).any(|w| w == b"pilotvector-editing.vectorcraft"), "{r}");
     assert!(r["warnings"].as_array().is_some_and(|w| w.iter().any(|w| w.as_str().is_some_and(|s| s.contains("preserveEditing")))), "{r}");
     // A --range without every artboard leaves the attachment out: no "embeds" note, even when the
     // output's own name contains the attachment's name.
-    let part = tmp("pilotvector-editing.pilotvector.pdf");
+    let part = tmp("pilotvector-editing.vectorcraft.pdf");
     let r: Value = serde_json::from_str(&ok(&["convert", &pdf, &part, "--preserve-editing", "--range", "2"])).unwrap();
     let warnings = r["warnings"].as_array().cloned().unwrap_or_default();
     assert!(warnings.iter().any(|w| w.as_str().is_some_and(|s| s.contains("every artboard"))), "{r}");
@@ -105,7 +105,7 @@ fn images_open_at_their_pixel_size() {
 
 #[test]
 fn raster_exports_use_document_resolution_unless_overridden() {
-    let source = tmp("resolution.pilotvector");
+    let source = tmp("resolution.vectorcraft");
     ok(&["run", "--cmd", "file.new", "--params", r#"{"width":72,"height":36,"rasterEffectsPpi":300}"#, "--export", &source]);
     for (flags, width, height) in [(vec![], 300u32, 150u32), (vec!["--scale", "1"], 72, 36), (vec!["--ppi", "150", "--scale", "2"], 150, 75)] {
         for mode in ["run", "convert"] {
@@ -138,7 +138,7 @@ fn raster_export_rejects_invalid_ppi() {
 #[test]
 fn help_lists_readable_formats() {
     let out = ok(&["--help"]);
-    assert!(out.contains("Readable formats: .pilotvector") && out.contains(".ait") && out.contains(".webp"), "{out}");
+    assert!(out.contains("Readable formats: .vectorcraft") && out.contains(".ait") && out.contains(".webp"), "{out}");
 }
 
 #[test]
@@ -187,7 +187,7 @@ fn convert_warns_about_an_unused_option_only_when_one_was_given() {
         let w = out["warnings"].as_array().unwrap_or_else(|| panic!("{out}"));
         w.iter().filter_map(Value::as_str).filter(|w| w.contains("was not used")).map(str::to_string).collect()
     };
-    for ext in ["png", "jpg", "pdf", "ai", "eps", "psd", "dxf", "svg", "txt", "pilotvector", "vctemplate"] {
+    for ext in ["png", "jpg", "pdf", "ai", "eps", "psd", "dxf", "svg", "txt", "vectorcraft", "vctemplate"] {
         let path = tmp(&format!("unused-option.{ext}"));
         let out: Value = serde_json::from_str(ok(&["convert", &svg, &path]).trim()).unwrap();
         assert!(unused(&out).is_empty(), "{ext}: {out}");
@@ -201,7 +201,7 @@ fn convert_warns_about_an_unused_option_only_when_one_was_given() {
 #[test]
 fn convert_writes_legacy_ai_with_its_options() {
     // Two artboards, a shown rectangle and a hidden one.
-    let src = tmp("legacy.pilotvector");
+    let src = tmp("legacy.vectorcraft");
     ok(&[
         "run",
         "--cmd",

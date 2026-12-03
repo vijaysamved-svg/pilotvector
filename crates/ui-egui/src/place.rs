@@ -453,7 +453,7 @@ fn is_pilotvector_file(app: &PilotvectorApp, file: &Value) -> bool {
         return false;
     }
     let Some(path) = file.get("path").and_then(Value::as_str) else { return false };
-    let native = ["pilotvector", pilotvector_format::LEGACY_EXTENSION, "vctemplate"];
+    let native = ["vectorcraft", pilotvector_format::LEGACY_EXTENSION, "vctemplate"];
     // The file's start, and the file's length when that is all of it.
     let bytes = || match (&app.services.read_head, &app.services.read) {
         (Some(read_head), _) => read_head(path, DCS_HEAD_BYTES + 1).ok().map(|mut b| {

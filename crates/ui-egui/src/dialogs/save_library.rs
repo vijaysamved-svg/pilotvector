@@ -166,7 +166,7 @@ mod tests {
         app.services.read = Some(Box::new(|path: &str| std::fs::read(path).map_err(|error| error.to_string())));
         let output = written.clone();
         app.services.write = Some(Box::new(move |path: &str, bytes: &[u8]| {
-            if path.ends_with(".pilotvector") {
+            if path.ends_with(".vectorcraft") {
                 std::fs::write(path, bytes).map_err(|error| error.to_string())
             } else {
                 output.borrow_mut().push((path.to_string(), bytes.to_vec()));
@@ -178,7 +178,7 @@ mod tests {
         app.run("graphicStyle.new", json!({"name": "Mark", "id": id.0})).unwrap();
         let saved_fill = app.session.active().unwrap().doc.graphic_style("Mark").unwrap().appearance.fill_paint();
         let temp = pilotvector_testkit::TempDir::new("save-library-revert");
-        let file = temp.join("library-source.pilotvector");
+        let file = temp.join("library-source.vectorcraft");
         app.run("file.saveAs", json!({"path": file})).unwrap();
         assert!(file.is_file());
         let state = app.session.active().unwrap();

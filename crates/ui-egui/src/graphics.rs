@@ -266,7 +266,7 @@ mod tests {
         app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 50, "height": 20})).unwrap();
         app.session.prefs.autosave_recovery = false;
         assert!(app.graphics_lost("test"), "copied even with Data Recovery off");
-        assert_eq!(store.list().unwrap().iter().filter(|n| n.ends_with(".pilotvector")).count(), 1);
+        assert_eq!(store.list().unwrap().iter().filter(|n| n.ends_with(".vectorcraft")).count(), 1);
         // Without a store the work isn't safe.
         assert!(!self::app().graphics_lost("test"));
     }

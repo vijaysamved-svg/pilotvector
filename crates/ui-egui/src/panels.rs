@@ -1201,7 +1201,7 @@ mod tests {
         app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 40, "height": 40})).unwrap();
         app.run("swatch.new", json!({"name": name, "color": "#ff0000"})).unwrap();
         let folder = pilotvector_testkit::TempDir::new("proxy-swatch-drop-revert");
-        let path = folder.join("drawing.pilotvector");
+        let path = folder.join("drawing.vectorcraft");
         app.run("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
         let drag = |app: &PilotvectorApp| {
             let st = app.session.active().unwrap();

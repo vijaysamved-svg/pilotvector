@@ -78,7 +78,7 @@ pub struct Services {
     pub exists: Option<ExistsFn>,
     /// Files that arrived asynchronously (web drops): (name, bytes).
     pub inbox: Option<Inbox>,
-    /// Web: files the page's script handed over (`window.pilotvector.openFile`). They open as
+    /// Web: files the page's script handed over (`window.vectorcraft.openFile`). They open as
     /// automation's.
     pub page_inbox: Option<Inbox>,
     /// Web: trigger a browser download instead of writing a path.

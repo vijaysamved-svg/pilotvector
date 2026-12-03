@@ -1463,7 +1463,7 @@ mod tests {
         one_piece(&d, &inline);
         // A placed document.
         let doc = PlacedDocument {
-            link: crate::LinkInfo::new("/art/logo.pilotvector"),
+            link: crate::LinkInfo::new("/art/logo.vectorcraft"),
             key: "k".into(),
             bounding: false,
             page_box: crate::PageBox::Crop,

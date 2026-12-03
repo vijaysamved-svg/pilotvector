@@ -167,7 +167,7 @@ mod tests {
 
     #[test]
     fn rename_cannot_use_a_draft_opened_before_file_revert() {
-        let path = SavedFile(std::env::temp_dir().join(format!("vc-ui-rename-artboards-revert-{}.pilotvector", std::process::id())));
+        let path = SavedFile(std::env::temp_dir().join(format!("vc-ui-rename-artboards-revert-{}.vectorcraft", std::process::id())));
         let services = crate::Services {
             read: Some(Box::new(|path: &str| std::fs::read(path).map_err(|e| e.to_string()))),
             write: Some(Box::new(|path: &str, bytes: &[u8]| std::fs::write(path, bytes).map_err(|e| e.to_string()))),

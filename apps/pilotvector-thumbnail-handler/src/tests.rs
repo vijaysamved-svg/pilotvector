@@ -49,7 +49,7 @@ fn registration_names_the_dll_and_the_handler_of_every_extension() {
         RegistryValue { key: class, name: None, data: DESCRIPTION.into() },
         RegistryValue { key: server.clone(), name: None, data: "C:\\Program Files\\PilotVector\\pilotvector_thumbnail_handler.dll".into() },
         RegistryValue { key: server, name: Some("ThreadingModel"), data: "Apartment".into() },
-        RegistryValue { key: format!(".pilotvector\\ShellEx\\{THUMBNAIL_SHELL_EX}"), name: None, data: CLSID.into() },
+        RegistryValue { key: format!(".vectorcraft\\ShellEx\\{THUMBNAIL_SHELL_EX}"), name: None, data: CLSID.into() },
         RegistryValue { key: format!(".drawcraft\\ShellEx\\{THUMBNAIL_SHELL_EX}"), name: None, data: CLSID.into() },
         RegistryValue { key: format!(".vctemplate\\ShellEx\\{THUMBNAIL_SHELL_EX}"), name: None, data: CLSID.into() },
     ];
@@ -109,8 +109,8 @@ fn the_size_asked_of_the_command_is_at_most_its_limit() {
 
 #[test]
 fn the_command_line_is_thumbnail_size_input_output() {
-    let args = arguments(96, Path::new("in.pilotvector"), Path::new("out.png"));
-    assert_eq!(args, ["thumbnail", "--size", "96", "in.pilotvector", "out.png"]);
+    let args = arguments(96, Path::new("in.vectorcraft"), Path::new("out.png"));
+    assert_eq!(args, ["thumbnail", "--size", "96", "in.vectorcraft", "out.png"]);
 }
 
 #[test]
@@ -156,7 +156,7 @@ fn render_runs_the_command_and_removes_its_files() {
     let writes = script(
         "writes",
         &format!(
-            "[ \"$1 $2 $3\" = \"thumbnail --size 64\" ] || exit 4\ncase \"$4\" in *.pilotvector) ;; *) exit 5 ;; esac\n\
+            "[ \"$1 $2 $3\" = \"thumbnail --size 64\" ] || exit 4\ncase \"$4\" in *.vectorcraft) ;; *) exit 5 ;; esac\n\
              cmp -s \"$4\" '{d}/document' || exit 3\ncp '{d}/picture.png' \"$5\""
         ),
     );

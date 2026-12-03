@@ -282,7 +282,7 @@ fn frame_of([tl, tr, br, bl]: [Point; 4]) -> Vec<PathEl> {
 #[test]
 fn a_selected_linked_image_is_crossed_and_an_embedded_one_is_not() {
     let png = red_png("selection-linked");
-    let placed = png.with_file_name("art.pilotvector");
+    let placed = png.with_file_name("art.vectorcraft");
     std::fs::write(&placed, pilotvector_format::save_file(&pilotvector_doc::Document::new(60.0, 40.0))).unwrap();
     let mut app = blank();
     let place = |app: &mut PilotvectorApp, path: &std::path::Path, link: bool, at: [f64; 2]| {

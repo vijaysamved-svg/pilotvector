@@ -925,7 +925,7 @@ mod tests {
         app.run("file.new", json!({"width": 200, "height": 200})).unwrap();
         let made = app.run("dimension.create", json!({"a": [0, 0], "b": [72, 0], "options": {"lineColor": [17, 34, 51]}})).unwrap();
         let dimension = NodeId(made["id"].as_u64().unwrap());
-        app.run("file.saveAs", json!({"path": dir.join("Dimension.pilotvector")})).unwrap();
+        app.run("file.saveAs", json!({"path": dir.join("Dimension.vectorcraft")})).unwrap();
         app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 20, "height": 20})).unwrap();
         app.run("select.set", json!({"ids": [dimension.0]})).unwrap();
         let state = app.session.active().unwrap();

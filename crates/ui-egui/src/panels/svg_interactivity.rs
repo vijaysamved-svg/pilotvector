@@ -292,7 +292,7 @@ mod tests {
         impl Drop for SavedDrawing {
             fn drop(&mut self) {
                 // Clean the task-owned file on both a red baseline unwind and a successful test.
-                let _ = std::fs::remove_file(self.0.join("saved.pilotvector"));
+                let _ = std::fs::remove_file(self.0.join("saved.vectorcraft"));
                 let _ = std::fs::remove_dir(&self.0);
             }
         }
@@ -306,7 +306,7 @@ mod tests {
             let dir = std::env::temp_dir().join(format!("pilotvector-svg-revert-{}-{stamp}-{frame_without_selection}", std::process::id()));
             std::fs::create_dir(&dir).unwrap();
             let saved_file = SavedDrawing(dir);
-            let path = saved_file.0.join("saved.pilotvector");
+            let path = saved_file.0.join("saved.vectorcraft");
             app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
             app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
             app.run("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();

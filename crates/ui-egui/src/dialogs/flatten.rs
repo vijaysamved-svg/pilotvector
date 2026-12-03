@@ -541,7 +541,7 @@ mod tests {
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
         let folder = pilotvector_testkit::TempDir::new("flatten-opening-revert");
-        app.run("file.saveAs", json!({"path": folder.join("drawing.pilotvector")})).unwrap();
+        app.run("file.saveAs", json!({"path": folder.join("drawing.vectorcraft")})).unwrap();
         app.run("shape.rectangle", json!({"x": 150, "y": 150, "width": 20, "height": 20})).unwrap();
         app.run("select.all", json!({})).unwrap();
         let id = open_dialog(&mut app);

@@ -34,7 +34,7 @@ pub(crate) type Inbox = Arc<Mutex<Vec<(String, Vec<u8>)>>>;
 struct OpenInboxes {
     /// Dropped on the page.
     dropped: Inbox,
-    /// Handed over by the page's script (`window.pilotvector.openFile`).
+    /// Handed over by the page's script (`window.vectorcraft.openFile`).
     page: Inbox,
 }
 
@@ -167,11 +167,11 @@ async fn run(host: Host, canvas: web_sys::HtmlCanvasElement, moving: Option<Movi
                         app
                     }
                     None => {
-                        // `window.pilotvector`: the page's control channel (crate::api).
+                        // `window.vectorcraft`: the page's control channel (crate::api).
                         let (control_tx, control_rx) = std::sync::mpsc::channel();
                         crate::api::connect(Some(control_tx), host.inbox.page.clone(), ctx.clone());
                         if let Err(e) = crate::api::install() {
-                            log::error!("pilotvector-web: couldn't install window.pilotvector: {}", js_err(e));
+                            log::error!("pilotvector-web: couldn't install window.vectorcraft: {}", js_err(e));
                         }
                         PilotvectorApp::new(Session::new(), services).with_control(control_rx)
                     }

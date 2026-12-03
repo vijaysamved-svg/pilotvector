@@ -353,7 +353,7 @@ mod tests {
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
         let group = gapped_group(&mut app);
         let saved = options(&app, group);
-        app.run("file.saveAs", json!({"path": dir.join("Live Paint.pilotvector")})).unwrap();
+        app.run("file.saveAs", json!({"path": dir.join("Live Paint.vectorcraft")})).unwrap();
         app.run("shape.rectangle", json!({"x": 140, "y": 140, "width": 20, "height": 20})).unwrap();
         app.run("select.set", json!({"ids": [group]})).unwrap();
         app.run("ui.livePaintGapOptions", json!({})).unwrap();

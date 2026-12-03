@@ -1033,7 +1033,7 @@ mod tests {
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
         let folder = pilotvector_testkit::TempDir::new("effect-gallery-opening-revert");
-        let path = folder.join("drawing.pilotvector");
+        let path = folder.join("drawing.vectorcraft");
         app.run("file.saveAs", json!({"path": path})).unwrap();
         app.run("shape.rectangle", json!({"x": 80, "y": 80, "width": 30, "height": 30})).unwrap();
         app.run("select.set", json!({"ids": [original]})).unwrap();

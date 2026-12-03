@@ -294,7 +294,7 @@ mod tests {
         let mut app = PilotvectorApp::new(Session::new(), services);
         app.run("file.new", json!({"width": 200, "height": 200})).unwrap();
         app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 50, "height": 50})).unwrap();
-        app.run("file.save", json!({"path": "/docs/saved.pilotvector"})).unwrap();
+        app.run("file.save", json!({"path": "/docs/saved.vectorcraft"})).unwrap();
         assert!(!crate::unsaved::any_dirty(&app));
         app
     }
@@ -339,7 +339,7 @@ mod tests {
 
         app.run("shape.rectangle", json!({"x": 70, "y": 10, "width": 50, "height": 50})).unwrap();
         assert!(!safe_to_close(&app), "unsaved changes");
-        app.run("file.save", json!({"path": "/docs/saved.pilotvector"})).unwrap();
+        app.run("file.save", json!({"path": "/docs/saved.vectorcraft"})).unwrap();
         assert!(safe_to_close(&app));
 
         app.dialogs().unwrap().with(|h| {
@@ -372,7 +372,7 @@ mod tests {
         crate::background::wait_all(&mut app);
         assert!(safe_to_close(&app));
 
-        crate::opening::start(&mut app, "/art/Wait.pilotvector", pilotvector_format::save(&pilotvector_doc::Document::new(10.0, 10.0), false));
+        crate::opening::start(&mut app, "/art/Wait.vectorcraft", pilotvector_format::save(&pilotvector_doc::Document::new(10.0, 10.0), false));
         assert!(!safe_to_close(&app), "a file opening");
         app.opening.pending.clear();
         assert!(safe_to_close(&app));
@@ -384,7 +384,7 @@ mod tests {
         push_set(&mut app, "Test", vec![action("Move", &[step.clone(), step])]);
         app.ui.action_playback.speed = PlaybackSpeed::Step;
         assert_eq!(play(&mut app, 0, 0).unwrap()["pending"], json!(1));
-        app.run("file.save", json!({"path": "/docs/saved.pilotvector"})).unwrap();
+        app.run("file.save", json!({"path": "/docs/saved.vectorcraft"})).unwrap();
         crate::background::wait_all(&mut app);
         assert!(!safe_to_close(&app), "an action playing");
         app.ui.action_playing = None;
@@ -414,7 +414,7 @@ mod tests {
         for k in 0..40 {
             app.run("shape.rectangle", json!({"x": 10 * k, "y": 100, "width": 20, "height": 20})).unwrap();
         }
-        app.run("file.save", json!({"path": "/docs/saved.pilotvector"})).unwrap();
+        app.run("file.save", json!({"path": "/docs/saved.vectorcraft"})).unwrap();
         app.run("select.all", json!({})).unwrap();
         app.select_tool("shapeBuilder");
         app.session.pointer(&PointerEvent::new(PointerKind::Move, 15.0, 110.0), view).unwrap();

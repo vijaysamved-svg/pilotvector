@@ -944,7 +944,7 @@ mod tests {
         let (mut app, id) = app_with(",Original\nQ1,1", "column");
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
-        let path = SavedFile(std::env::temp_dir().join(format!("vc-ui-graph-data-revert-{}-{test}.pilotvector", std::process::id())));
+        let path = SavedFile(std::env::temp_dir().join(format!("vc-ui-graph-data-revert-{}-{test}.vectorcraft", std::process::id())));
         app.run("file.saveAs", json!({"path": path.0})).unwrap();
         assert!(path.0.is_file());
         let saved = data(&mut app, id);

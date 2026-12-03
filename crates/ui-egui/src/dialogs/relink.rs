@@ -468,7 +468,7 @@ mod tests {
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
         let original = dir.join("photo.png").to_string_lossy().into_owned();
         let id = place(&mut app, &dir.join("photo.png"));
-        app.run("file.saveAs", json!({"path": dir.join("Art.pilotvector")})).unwrap();
+        app.run("file.saveAs", json!({"path": dir.join("Art.vectorcraft")})).unwrap();
         let chosen = new_file(&dir, "replacement.png");
         let mut panel = Panel::new(app, crate::tests::picks::dialogs);
         panel.room(egui::vec2(900.0, 700.0));
@@ -707,7 +707,7 @@ mod tests {
     fn missing_links_from_this_folder_relinks_the_others_found_there() {
         let (mut app, dir) = setup("missing", &["a.png", "b.png"]);
         let (a, b) = (place(&mut app, &dir.join("a.png")), place(&mut app, &dir.join("b.png")));
-        let doc = dir.join("doc.pilotvector").to_string_lossy().into_owned();
+        let doc = dir.join("doc.vectorcraft").to_string_lossy().into_owned();
         app.run("document.save", json!({"path": doc})).unwrap();
         for n in ["a.png", "b.png"] {
             std::fs::remove_file(dir.join(n)).unwrap();

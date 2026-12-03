@@ -71,7 +71,7 @@ fn three_boards(app: &mut PilotvectorApp) {
 
 #[test]
 fn save_as_native_asks_for_its_options_and_writes_every_artboard() {
-    let (mut app, written) = app("/tmp/doc.pilotvector");
+    let (mut app, written) = app("/tmp/doc.vectorcraft");
     host(&mut app);
     three_boards(&mut app);
     let r = app.run("file.saveAs", Value::Null).unwrap();
@@ -82,16 +82,16 @@ fn save_as_native_asks_for_its_options_and_writes_every_artboard() {
     let f = open[0].fields.clone().unwrap();
     assert_eq!(
         (&f["format"], &f["separateArtboards"], &f["embedProfiles"], &f["pdfCompatible"]),
-        (&json!("pilotvector"), &json!(false), &json!(true), &json!(true))
+        (&json!("vectorcraft"), &json!(false), &json!(true), &json!(true))
     );
     assert!(written.borrow().is_empty(), "nothing is written before OK");
     answer(&mut app, &[("separateArtboards", json!(true)), ("all", json!("false")), ("range", json!("9"))], true);
     assert_eq!(open_dialogs(&app).len(), 1, "a bad range keeps the dialog open");
     assert!(written.borrow().is_empty());
     answer(&mut app, &[("range", json!("2-3"))], true);
-    assert_eq!(names(&written), ["/tmp/doc.pilotvector", "/tmp/doc-B.pilotvector", "/tmp/doc-C.pilotvector"]);
+    assert_eq!(names(&written), ["/tmp/doc.vectorcraft", "/tmp/doc-B.vectorcraft", "/tmp/doc-C.vectorcraft"]);
     let st = app.session.active().unwrap();
-    assert_eq!((st.path.as_deref(), st.is_dirty()), (Some("/tmp/doc.pilotvector"), false));
+    assert_eq!((st.path.as_deref(), st.is_dirty()), (Some("/tmp/doc.vectorcraft"), false));
     // Save writes them again with the same options, without asking.
     app.run("shape.ellipse", json!({"x": 50, "y": 40, "width": 10, "height": 10})).unwrap();
     app.run("file.save", Value::Null).unwrap();
@@ -115,25 +115,25 @@ fn names(written: &crate::tests_svg::Written) -> Vec<String> {
 /// writes every file, and Save to the document's own file then writes them again without asking.
 #[test]
 fn save_as_asks_before_replacing_an_artboard_file_that_is_there() {
-    let (mut app, written) = app("/tmp/doc.pilotvector");
+    let (mut app, written) = app("/tmp/doc.vectorcraft");
     host(&mut app);
     three_boards(&mut app);
-    let there = ["/tmp/doc-B.pilotvector", "/tmp/doc-D.pilotvector", "/tmp/doc-E.pilotvector"];
+    let there = ["/tmp/doc-B.vectorcraft", "/tmp/doc-D.vectorcraft", "/tmp/doc-E.vectorcraft"];
     app.services.exists = Some(std::sync::Arc::new(move |p: &str| there.contains(&p)));
     let pick = |app: &mut PilotvectorApp| {
         app.run("file.saveAs", Value::Null).unwrap();
         answer(app, &[("separateArtboards", json!(true)), ("all", json!("true"))], true);
     };
     pick(&mut app);
-    assert_eq!(replace_files(&app), Some(vec!["/tmp/doc-B.pilotvector".to_string()]));
+    assert_eq!(replace_files(&app), Some(vec!["/tmp/doc-B.vectorcraft".to_string()]));
     assert!(written.borrow().is_empty(), "nothing is written while it asks");
     answer(&mut app, &[], false);
     assert!(written.borrow().is_empty(), "Cancel writes nothing");
     assert!(app.session.active().unwrap().path.is_none());
     pick(&mut app);
     answer(&mut app, &[], true);
-    assert_eq!(names(&written), ["/tmp/doc.pilotvector", "/tmp/doc-Artboard-1.pilotvector", "/tmp/doc-B.pilotvector", "/tmp/doc-C.pilotvector"]);
-    assert_eq!(app.session.active().unwrap().path.as_deref(), Some("/tmp/doc.pilotvector"));
+    assert_eq!(names(&written), ["/tmp/doc.vectorcraft", "/tmp/doc-Artboard-1.vectorcraft", "/tmp/doc-B.vectorcraft", "/tmp/doc-C.vectorcraft"]);
+    assert_eq!(app.session.active().unwrap().path.as_deref(), Some("/tmp/doc.vectorcraft"));
     app.run("file.save", Value::Null).unwrap();
     assert!(open_dialogs(&app).is_empty());
     assert_eq!(written.borrow().len(), 8);
@@ -142,12 +142,12 @@ fn save_as_asks_before_replacing_an_artboard_file_that_is_there() {
     let r = app.run("file.save", Value::Null).unwrap();
     assert_eq!(r["pending"], REPLACE_FILES, "{r}");
     pass(&mut app);
-    assert_eq!(replace_files(&app), Some(vec!["/tmp/doc-D.pilotvector".to_string()]));
+    assert_eq!(replace_files(&app), Some(vec!["/tmp/doc-D.vectorcraft".to_string()]));
     assert_eq!(written.borrow().len(), 8);
     // An artboard added while it asks writes a file the question did not name: OK asks about it.
     app.run("artboard.new", json!({"x": 800, "y": 0, "width": 100, "height": 80, "name": "E"})).unwrap();
     answer(&mut app, &[], true);
-    assert_eq!(replace_files(&app), Some(vec!["/tmp/doc-E.pilotvector".to_string()]));
+    assert_eq!(replace_files(&app), Some(vec!["/tmp/doc-E.vectorcraft".to_string()]));
     assert_eq!(written.borrow().len(), 8);
     answer(&mut app, &[], true);
     assert_eq!(written.borrow().len(), 14);
@@ -157,17 +157,17 @@ fn save_as_asks_before_replacing_an_artboard_file_that_is_there() {
 /// A question asked when a Background Save or Export ends waits for a dialog open then to close.
 #[test]
 fn the_question_waits_for_an_open_dialog() {
-    let (mut app, _) = app("/tmp/doc.pilotvector");
+    let (mut app, _) = app("/tmp/doc.vectorcraft");
     host(&mut app);
     let uid = app.session.active().unwrap().uid;
     dialogs::confirm::tell(&mut app, "Open", "");
-    dialogs::confirm::ask_replace_files(&mut app, uid, &["/tmp/doc-B.pilotvector".into()], &[], "file.save", json!({}));
+    dialogs::confirm::ask_replace_files(&mut app, uid, &["/tmp/doc-B.vectorcraft".into()], &[], "file.save", json!({}));
     pass(&mut app);
     let keys: Vec<_> = open_dialogs(&app).into_iter().map(|o| o.key).collect();
     assert_eq!(keys, [Some(dialogs::confirm::MESSAGE.to_string())]);
     assert_eq!(replace_files(&app), None);
     answer(&mut app, &[], false);
-    assert_eq!(replace_files(&app), Some(vec!["/tmp/doc-B.pilotvector".to_string()]));
+    assert_eq!(replace_files(&app), Some(vec!["/tmp/doc-B.vectorcraft".to_string()]));
 }
 
 /// Export with a file per artboard asks the same way, naming every file that is there; OK writes
@@ -194,7 +194,7 @@ fn export_asks_before_replacing_artboard_files_that_are_there() {
 
 #[test]
 fn save_a_copy_and_save_dont_ask_and_options_reach_the_file() {
-    let (mut app, written) = app("/tmp/plain.pilotvector");
+    let (mut app, written) = app("/tmp/plain.vectorcraft");
     host(&mut app);
     // Save of an untitled document goes straight to the file, as before.
     app.run("file.save", Value::Null).unwrap();
@@ -230,5 +230,5 @@ fn the_web_save_as_dialog_shows_the_native_options() {
     assert!(f.get("__pick").is_some() && f.get("separateArtboards").is_some());
     answer(&mut app, &[("separateArtboards", json!(true))], true);
     let names: Vec<String> = written.borrow().iter().map(|(p, _)| p.clone()).collect();
-    assert_eq!(names, ["Untitled-1.pilotvector", "Untitled-1-Artboard-1.pilotvector", "Untitled-1-B.pilotvector", "Untitled-1-C.pilotvector"]);
+    assert_eq!(names, ["Untitled-1.vectorcraft", "Untitled-1-Artboard-1.vectorcraft", "Untitled-1-B.vectorcraft", "Untitled-1-C.vectorcraft"]);
 }

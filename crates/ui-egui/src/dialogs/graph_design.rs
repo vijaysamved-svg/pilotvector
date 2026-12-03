@@ -936,7 +936,7 @@ mod tests {
             let (mut app, ctx) = app_with_design();
             let dir = pilotvector_testkit::TempDir::new("graph-design-manager-drawing");
             if revert {
-                let path = dir.join("graph-designs.pilotvector");
+                let path = dir.join("graph-designs.vectorcraft");
                 app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
                 app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
                 app.run("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
@@ -1056,7 +1056,7 @@ mod tests {
         let graph = app.session.active().unwrap().selection.objects[0].0;
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
-        let path = SavedFile(std::env::temp_dir().join(format!("vc-ui-graph-design-revert-{}-{graph_kind}.pilotvector", std::process::id())));
+        let path = SavedFile(std::env::temp_dir().join(format!("vc-ui-graph-design-revert-{}-{graph_kind}.vectorcraft", std::process::id())));
         app.run("file.saveAs", json!({"path": path.0})).unwrap();
         assert!(path.0.is_file());
         app.run("shape.rectangle", json!({"x": 20, "y": 20, "width": 20, "height": 20})).unwrap();
@@ -1191,7 +1191,7 @@ mod tests {
         let mut app = PilotvectorApp::new(pilotvector_engine::Session::new(), Default::default());
         let ctx = crate::testing::ui_context();
         app.ui_ctx = Some(ctx.clone());
-        let p = json!({"dataBase64": pilotvector_format::base64_encode(&bytes), "name": "Dots.pilotvector"});
+        let p = json!({"dataBase64": pilotvector_format::base64_encode(&bytes), "name": "Dots.vectorcraft"});
         app.run("swatch.library.load", p).unwrap();
         app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
         select_graph(&mut app, "line");

@@ -144,7 +144,7 @@ fn define_grid_requires_a_fresh_opening_after_native_revert() {
     app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
     app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
     app.run("perspective.grid.define", json!({"rightColor": "#123456"})).unwrap();
-    app.run("file.saveAs", json!({"path": dir.join("Grid.pilotvector")})).unwrap();
+    app.run("file.saveAs", json!({"path": dir.join("Grid.vectorcraft")})).unwrap();
     app.run("perspective.grid.define", json!({"rightColor": "#765432"})).unwrap();
     let source = app.session.active().unwrap();
     let (uid, reverts) = (source.uid, source.reverts);

@@ -3766,7 +3766,7 @@ mod tests {
         let shape = square(&mut app, 10.0, "#ff0000");
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
-        let path = SavedFile(std::env::temp_dir().join(format!("vc-ui-recolor-revert-{}.pilotvector", std::process::id())));
+        let path = SavedFile(std::env::temp_dir().join(format!("vc-ui-recolor-revert-{}.vectorcraft", std::process::id())));
         app.run("file.saveAs", json!({"path": path.0})).unwrap();
         assert!(path.0.is_file());
         square(&mut app, 60.0, "#0000ff");

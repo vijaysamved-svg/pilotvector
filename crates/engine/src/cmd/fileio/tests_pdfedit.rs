@@ -84,7 +84,7 @@ fn pages_changed_elsewhere_open_as_artwork_with_a_warning() {
     assert_eq!((&r["warnings"][0], &r["restored"]), (&json!(load::EDITING_STALE), &json!(false)), "{r}");
     assert!(s.doc().unwrap().doc.symbols.is_empty(), "plain import: no symbols");
     // Editing data that isn't a native document can't be read.
-    let damaged = patched(&pdf, b"{\"format\":\"pilotvector\"", b"{\"format\":\"vectorcrafX\"");
+    let damaged = patched(&pdf, b"{\"format\":\"vectorcraft\"", b"{\"format\":\"vectorcrafX\"");
     let r = open(&mut s, "damaged.pdf", &damaged);
     assert_eq!(r["warnings"][0], load::EDITING_DAMAGED, "{r}");
 }
@@ -280,7 +280,7 @@ fn save_as_template_names_its_file_after_the_template_format() {
     let mut s = rich();
     for (name, format, saved) in [
         ("card.png", None, "card.vctemplate"),
-        ("card.pilotvector", None, "card.vctemplate"),
+        ("card.vectorcraft", None, "card.vctemplate"),
         ("card.ait", Some("template"), "card.vctemplate"),
         ("card.pdf", Some("ait"), "card.ait"),
         ("card v1.2", None, "card v1.2.vctemplate"),
@@ -369,7 +369,7 @@ fn standards_and_screens_leave_the_editing_data_out() {
 fn save_dialogs_offer_every_format_save_writes() {
     let labels = |name: &str| save_filters(name).into_iter().map(|(l, _)| l).collect::<Vec<_>>();
     assert_eq!(labels("a.ai")[0], "PDF-compatible .ai");
-    assert_eq!(labels("a.pilotvector").len(), SAVE_FORMATS.len());
+    assert_eq!(labels("a.vectorcraft").len(), SAVE_FORMATS.len());
     assert_eq!(labels("a.svg")[0], "SVG");
     assert!(labels("a.png").is_empty() && labels("noext").is_empty(), "exports pick their own name");
     assert_eq!(save_format(Some("ai"), None).unwrap().id, "ai");

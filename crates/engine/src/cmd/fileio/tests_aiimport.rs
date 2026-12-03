@@ -560,8 +560,8 @@ fn swatch_library_documents_without_swatches_or_damaged_are_refused() {
     })
     .unwrap();
     let b64 = s.execute("document.serialize", &json!({})).unwrap()["dataBase64"].as_str().unwrap().to_string();
-    let e = s.execute("swatch.library.load", &json!({"dataBase64": b64, "name": "Bare.pilotvector"})).unwrap_err().to_string();
-    assert!(e.contains("`Bare.pilotvector` has no swatches of its own"), "{e}");
+    let e = s.execute("swatch.library.load", &json!({"dataBase64": b64, "name": "Bare.vectorcraft"})).unwrap_err().to_string();
+    assert!(e.contains("`Bare.vectorcraft` has no swatches of its own"), "{e}");
     let data = ai::editing_data(200.0, 100.0, &ai::layer("Art", &format!("0 0 0 1 k\n{}f\n", ai::rect(10.0, 50.0, 40.0, 90.0))));
     let p = json!({"dataBase64": pilotvector_format::base64_encode(&ai::ai(&compressed(data.as_bytes()), "1 0 0 rg 10 50 30 40 re f")), "name": "art.ai"});
     let e = s.execute("swatch.library.load", &p).unwrap_err().to_string();
@@ -1897,7 +1897,7 @@ fn outlines_notes(r: &Value) -> Vec<String> {
 
 /// The notes the PDF part of [`half_outlined_ai`] reads with: its glyph of U+FFFD, kept as outlines.
 fn pdf_part_outlines_notes() -> [String; 2] {
-    [format!("text in Vector Craft Test Unnamed {}", pilotvector_pdf::UNNAMED_CHARACTERS_NOTE), pilotvector_pdf::OUTLINED_TEXT_NOTE.into()]
+    [format!("text in Pilot Vector Test Unnamed {}", pilotvector_pdf::UNNAMED_CHARACTERS_NOTE), pilotvector_pdf::OUTLINED_TEXT_NOTE.into()]
 }
 
 /// The note on text objects that hold the page's type without some of its characters, for `n` of

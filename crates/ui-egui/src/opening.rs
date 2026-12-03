@@ -21,7 +21,7 @@ use crate::export_progress::Shown;
 pub struct Pending {
     /// Where it is.
     pub path: String,
-    /// What the status bar shows ("Opening Poster.pilotvector").
+    /// What the status bar shows ("Opening Poster.vectorcraft").
     pub label: String,
     done: Receiver<Result<ReadFile, String>>,
     /// The automation roots in force where the open started: the document is installed under

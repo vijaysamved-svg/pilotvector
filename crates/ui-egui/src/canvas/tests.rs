@@ -1365,7 +1365,7 @@ fn a_ready_placed_bitmap() {
     src.execute("shape.rectangle", &json!({"x": 0, "y": 0, "width": 60, "height": 30})).unwrap();
     let dir = std::env::temp_dir().join(format!("pilotvector-placed-redraw-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("card.pilotvector");
+    let path = dir.join("card.vectorcraft");
     std::fs::write(&path, pilotvector_format::save_file(&src.active().unwrap().doc)).unwrap();
     let path = path.to_string_lossy().into_owned();
     let ids: Vec<u64> = [[60, 50], [140, 50]]
@@ -2948,7 +2948,7 @@ fn a_bitmap_for_another_documents_file() {
     src.execute("shape.ellipse", &json!({"x": 0, "y": 0, "width": 70, "height": 40})).unwrap();
     let dir = std::env::temp_dir().join(format!("pilotvector-placed-pan-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("badge.pilotvector");
+    let path = dir.join("badge.vectorcraft");
     std::fs::write(&path, pilotvector_format::save_file(&src.active().unwrap().doc)).unwrap();
     other.session.execute("file.new", &json!({"width": 400, "height": 300})).unwrap();
     other.session.execute("file.place", &json!({"path": path.to_string_lossy(), "at": [100, 100]})).unwrap();
@@ -3002,7 +3002,7 @@ fn a_documents_placed_key_moves_only_for_bitmaps_of_its_own_files() {
     src.execute("shape.rectangle", &json!({"x": 0, "y": 0, "width": 60, "height": 30})).unwrap();
     let dir = std::env::temp_dir().join(format!("pilotvector-placed-key-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("card.pilotvector");
+    let path = dir.join("card.vectorcraft");
     std::fs::write(&path, pilotvector_format::save_file(&src.active().unwrap().doc)).unwrap();
     session.execute("file.new", &json!({"width": 400, "height": 300})).unwrap();
     let r = session.execute("file.place", &json!({"path": path.to_string_lossy(), "at": [60, 50]})).unwrap();
@@ -3092,7 +3092,7 @@ fn a_frame_drawn_again_at_a_new_placed_value_draws_where_the_bitmaps_since_the_l
     src.execute("shape.rectangle", &json!({"x": 0, "y": 0, "width": 60, "height": 30})).unwrap();
     let dir = std::env::temp_dir().join(format!("pilotvector-placed-changes-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("card.pilotvector");
+    let path = dir.join("card.vectorcraft");
     std::fs::write(&path, pilotvector_format::save_file(&src.active().unwrap().doc)).unwrap();
     session.execute("file.new", &json!({"width": 400, "height": 300})).unwrap();
     let r = session.execute("file.place", &json!({"path": path.to_string_lossy(), "at": [60, 50]})).unwrap();

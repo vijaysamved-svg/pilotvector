@@ -304,7 +304,7 @@ fn path_sliders_close_when_file_revert_restores_the_artwork() {
         let dir = pilotvector_testkit::TempDir::new("path-slider-revert");
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
-        app.run("file.saveAs", json!({"path": dir.join("Art.pilotvector")})).unwrap();
+        app.run("file.saveAs", json!({"path": dir.join("Art.vectorcraft")})).unwrap();
         app.run("object.move", json!({"dx": 10, "dy": 0})).unwrap();
         app.run("select.anchors", json!({"id": id.0, "anchors": [[0, 19]]})).unwrap();
         crate::menus::invoke(&mut app, command, json!({}));

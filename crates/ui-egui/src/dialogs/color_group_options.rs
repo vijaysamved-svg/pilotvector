@@ -109,7 +109,7 @@ mod tests {
         let dir = pilotvector_testkit::TempDir::new("color-group-options-revert");
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|err| err.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|err| err.to_string())));
-        app.run("file.saveAs", json!({"path": dir.join("colors.pilotvector")})).unwrap();
+        app.run("file.saveAs", json!({"path": dir.join("colors.vectorcraft")})).unwrap();
         let color = |app: &PilotvectorApp| app.session.active().unwrap().doc.swatch("Bright Red").unwrap().paint.color();
         let saved_color = color(&app);
         let saved_groups = groups(&app);

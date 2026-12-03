@@ -397,7 +397,7 @@ mod tests {
             app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
             let dir = pilotvector_testkit::TempDir::new("svg-picker-original-drawing");
             app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
-            app.run("file.saveAs", json!({"path": dir.join("filters.pilotvector")})).unwrap();
+            app.run("file.saveAs", json!({"path": dir.join("filters.vectorcraft")})).unwrap();
             app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 20, "height": 20})).unwrap();
             let original = app.session.active().unwrap();
             let version = (original.uid, original.reverts);

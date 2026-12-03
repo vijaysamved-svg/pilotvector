@@ -22,9 +22,9 @@ fn headless_links_report_missing_files_and_relink() {
     std::fs::write(file("a.png"), pilotvector_format::base64_decode(png["dataBase64"].as_str().unwrap()).unwrap()).unwrap();
     std::fs::write(file("b.png"), pilotvector_format::base64_decode(png["dataBase64"].as_str().unwrap()).unwrap()).unwrap();
     let id = run(&mut h, "file.place", json!({"path": file("a.png")}))["ids"][0].clone();
-    run(&mut h, "document.save", json!({"path": file("doc.pilotvector")}));
+    run(&mut h, "document.save", json!({"path": file("doc.vectorcraft")}));
     std::fs::remove_file(file("a.png")).unwrap();
-    let r = run(&mut h, "document.open", json!({"path": file("doc.pilotvector")}));
+    let r = run(&mut h, "document.open", json!({"path": file("doc.vectorcraft")}));
     assert_eq!(r["missingLinks"][0]["ids"], json!([id]), "{r}");
     assert_eq!(run(&mut h, "links.check", json!({}))["missing"], 1);
     let r = run(&mut h, "links.relink", json!({"ids": [id], "path": file("b.png")}));

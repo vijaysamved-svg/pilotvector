@@ -562,7 +562,7 @@ mod tests {
 
     #[test]
     fn data_sets_warn_about_a_recorded_save_left_in_place() {
-        let save = ActionStep::new("document.save", json!({"path": "/x/a.pilotvector"}));
+        let save = ActionStep::new("document.save", json!({"path": "/x/a.vectorcraft"}));
         let app = app_with(vec![save]);
         let warns = |source, destination, override_save| {
             let fields = BatchFields { source, destination, override_save, destination_folder: "/out".into(), ..BatchFields::default() };

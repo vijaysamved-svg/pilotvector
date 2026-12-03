@@ -133,8 +133,8 @@ pub fn root_theme(prefs: &Prefs) -> (ThemeId, ModeChoice, Option<Rgba>) {
         }
         Scheme::Modern => {
             let id = match brightness {
-                Brightness::Dark | Brightness::Light => "craft.pilotvector-modern",
-                Brightness::MediumDark | Brightness::MediumLight => "craft.pilotvector-modern-medium",
+                Brightness::Dark | Brightness::Light => "craft.vectorcraft-modern",
+                Brightness::MediumDark | Brightness::MediumLight => "craft.vectorcraft-modern-medium",
             };
             let seed = (accent != Accent::Coral).then(|| {
                 let h = accent.seed_hex(dark);

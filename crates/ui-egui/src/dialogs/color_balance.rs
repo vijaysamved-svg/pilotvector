@@ -342,7 +342,7 @@ mod tests {
         app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
         let id = app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 30, "height": 30})).unwrap()["id"].as_u64().unwrap();
         app.run("paint.setFill", json!({"color": "#808080"})).unwrap();
-        app.run("file.saveAs", json!({"path": dir.join("color.pilotvector")})).unwrap();
+        app.run("file.saveAs", json!({"path": dir.join("color.vectorcraft")})).unwrap();
         app.run("paint.setFill", json!({"color": "#406080"})).unwrap();
         open(&mut app);
         let doc = app.session.active().unwrap();

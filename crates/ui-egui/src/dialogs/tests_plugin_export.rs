@@ -78,7 +78,7 @@ fn two_drawings(dir: &pilotvector_testkit::TempDir) -> (PilotvectorApp, Written)
     let (mut app, written) = app(1);
     app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
     app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
-    app.run("file.saveAs", json!({"path": dir.join("first.pilotvector")})).unwrap();
+    app.run("file.saveAs", json!({"path": dir.join("first.vectorcraft")})).unwrap();
     let w = written.clone();
     app.services.write = Some(Box::new(move |p: &str, b: &[u8]| {
         w.borrow_mut().push((p.to_string(), b.to_vec()));

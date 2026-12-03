@@ -132,7 +132,7 @@ fn formats_list_use_artboards() {
         assert!(opts(id).get("useArtboards").is_some(), "{id} lists useArtboards");
         assert!(opts(id).get("range").is_some(), "{id} lists range");
     }
-    assert!(opts("pilotvector").get("useArtboards").is_none());
+    assert!(opts("vectorcraft").get("useArtboards").is_none());
 }
 
 /// An export's reply gives what the file loses before its notes on the options: the type the
@@ -208,7 +208,7 @@ fn an_option_only_another_format_reads_gets_a_note() {
     assert_eq!(notes(&r), ["`quality` was not used: non-PDF-compatible .ai files don't read it"], "{r}");
     let r = s.execute("document.export", &json!({"format": "pdf", "preserveEditing": false, "range": "1"})).unwrap();
     assert!(notes(&r).is_empty(), "{r}");
-    let r = s.execute("document.export", &json!({"format": "pilotvector", "artboard": 0})).unwrap();
+    let r = s.execute("document.export", &json!({"format": "vectorcraft", "artboard": 0})).unwrap();
     assert_eq!(notes(&r), ["`artboard` was not used: PilotVector files don't read it"], "{r}");
 }
 
@@ -262,7 +262,7 @@ fn an_export_notes_the_options_that_only_a_save_reads() {
     let (mut s, notes) = (with_art(), unused);
     let r = s.execute("document.export", &json!({"format": "ai", "separateArtboards": true, "range": "1"})).unwrap();
     assert_eq!(notes(&r), ["`separateArtboards` was not used: PDF-compatible .ai files don't read it"], "{r}");
-    for (format, label) in [("pilotvector", "PilotVector"), ("template", "PilotVector Template")] {
+    for (format, label) in [("vectorcraft", "PilotVector"), ("template", "PilotVector Template")] {
         let r = s.execute("document.export", &json!({"format": format, "separateArtboards": true, "range": "1", "compress": true})).unwrap();
         assert_eq!(
             notes(&r),
@@ -342,7 +342,7 @@ fn a_save_notes_the_ai_options_its_file_does_not_read() {
 #[test]
 fn a_save_notes_an_option_beside_the_path_that_only_another_save_format_takes() {
     let (mut s, notes) = (with_art(), unused);
-    let r = s.execute("file.saveCopy", &json!({"format": "pilotvector", "marks": {"trim": true}, "svg": {"minify": true}})).unwrap();
+    let r = s.execute("file.saveCopy", &json!({"format": "vectorcraft", "marks": {"trim": true}, "svg": {"minify": true}})).unwrap();
     assert_eq!(notes(&r), ["`marks` was not used: PilotVector files don't read it", "`svg` was not used: PilotVector files don't read it"], "{r}");
 }
 
@@ -385,7 +385,7 @@ fn a_save_keeps_the_ai_options_its_file_does_not_read_from_the_last_save() {
 fn a_first_ai_save_keeps_only_the_options_it_is_given() {
     let mut s = with_art();
     let dir = tmp_dir("ai-first");
-    let native = dir.join("first.pilotvector").to_string_lossy().to_string();
+    let native = dir.join("first.vectorcraft").to_string_lossy().to_string();
     let path = dir.join("first.ai").to_string_lossy().to_string();
     s.execute("file.saveAs", &json!({"path": native, "options": {"compress": false}})).unwrap();
     let plan = save_plan(&s, SaveMode::SaveAs, &json!({"path": path, "format": "ai", "options": {"aiVersion": "7"}})).unwrap();

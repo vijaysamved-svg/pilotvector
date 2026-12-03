@@ -1288,7 +1288,7 @@ mod tests {
     fn brushed_strokes_in_a_placed_documents_art_count() {
         let d = Document::new(200.0, 200.0);
         let placed = pilotvector_doc::PlacedDocument {
-            link: pilotvector_doc::LinkInfo::new("/art/placed.pilotvector"),
+            link: pilotvector_doc::LinkInfo::new("/art/placed.vectorcraft"),
             key: "placed-1".into(),
             bounding: false,
             page_box: pilotvector_doc::placed_document::PageBox::Crop,

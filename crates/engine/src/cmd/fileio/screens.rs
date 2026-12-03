@@ -268,7 +268,7 @@ impl Row {
     /// Formats that hold a whole document to edit (native, Illustrator, EPS): written from a
     /// document of the item alone, one artboard, rather than with an `artboard` option.
     fn whole_document(&self) -> bool {
-        matches!(self.format.id, "pilotvector" | "ai" | "eps")
+        matches!(self.format.id, "vectorcraft" | "ai" | "eps")
     }
 
     /// The encoder options for `region`, `artboard` of the document written.

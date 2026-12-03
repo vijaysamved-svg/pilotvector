@@ -107,7 +107,7 @@ fn commands_prints_catalogue() {
 fn run_batch_exports() {
     let svg = tmp("batch.svg");
     let png = tmp("batch.png");
-    let dc = tmp("batch.pilotvector");
+    let dc = tmp("batch.vectorcraft");
     let out = Command::new(crate::bin())
         .args(["run", "--cmd", "file.new", "--params", r#"{"width":200,"height":100}"#])
         .args(["--cmd", "shape.ellipse", "--params", r#"{"x":10,"y":10,"width":80,"height":60}"#])
@@ -488,7 +488,7 @@ fn automation_roots(base: &std::path::Path) {
         call(2, "open_file", json!({"path": file("outside", "b.svg")})),
         call(3, "export", json!({"path": file("out", "a.png")})),
         call(4, "export", json!({"path": file("in", "a.png")})),
-        call(5, "save_file", json!({"path": file("outside", "a.pilotvector")})),
+        call(5, "save_file", json!({"path": file("outside", "a.vectorcraft")})),
         call(6, "open_file", json!({"path": file("in", "../outside/b.svg")})),
         call(7, "export", json!({"path": file("out", "../outside/traversal.png")})),
     ];
@@ -504,7 +504,7 @@ fn automation_roots(base: &std::path::Path) {
         expected_errors.extend([true; 4]);
     }
     // An access error is per request: the server continues and can still save inside its root.
-    calls.push(call(12, "save_file", json!({"path": file("out", "allowed.pilotvector")})));
+    calls.push(call(12, "save_file", json!({"path": file("out", "allowed.vectorcraft")})));
     expected_errors.push(false);
     {
         let mut stdin = child.stdin.take().unwrap();
@@ -518,8 +518,8 @@ fn automation_roots(base: &std::path::Path) {
     let errors: Vec<bool> = replies.iter().map(|r| r["result"]["isError"] == true).collect();
     assert_eq!(errors, expected_errors, "{replies:?}");
     assert!(replies[1]["result"]["content"][0]["text"].as_str().unwrap().contains("outside the read root"));
-    assert!(base.join("out/a.png").is_file() && !base.join("in/a.png").exists() && !base.join("outside/a.pilotvector").exists());
-    assert!(base.join("out/allowed.pilotvector").is_file());
+    assert!(base.join("out/a.png").is_file() && !base.join("in/a.png").exists() && !base.join("outside/a.vectorcraft").exists());
+    assert!(base.join("out/allowed.vectorcraft").is_file());
     for denied in ["traversal.png", "escaped.png", "missing.png"] {
         assert!(!base.join("outside").join(denied).exists(), "{denied}");
     }

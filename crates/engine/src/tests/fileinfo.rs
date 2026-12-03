@@ -124,7 +124,7 @@ fn file_info_round_trips_and_old_files_load() {
 fn saving_to_a_file_stamps_the_modified_date() {
     let mut s = session();
     let created = s.doc().unwrap().doc.metadata.created;
-    let path = std::env::temp_dir().join(format!("vc-fileinfo-{}.pilotvector", std::process::id()));
+    let path = std::env::temp_dir().join(format!("vc-fileinfo-{}.vectorcraft", std::process::id()));
     s.execute("document.save", &json!({"path": path.to_string_lossy()})).unwrap();
     let st = s.doc().unwrap();
     assert!(st.doc.metadata.modified.is_some() && st.doc.metadata.created == created);
@@ -139,7 +139,7 @@ fn saving_to_a_file_stamps_the_modified_date() {
 fn inspect_and_open_report_the_file_info_title_beside_the_file_name() {
     let dir = std::env::temp_dir().join(format!("vc-fileinfotitle-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("poster.pilotvector");
+    let path = dir.join("poster.vectorcraft");
     let mut s = session();
     // Untitled, the two are the same.
     let r = s.execute("document.inspect", &json!({"depth": 0})).unwrap();
@@ -147,13 +147,13 @@ fn inspect_and_open_report_the_file_info_title_beside_the_file_name() {
     s.execute("file.info", &json!({"title": "Poster: final"})).unwrap();
     s.execute("document.save", &json!({"path": path.to_str().unwrap()})).unwrap();
     let r = s.execute("document.inspect", &json!({"depth": 0})).unwrap();
-    assert_eq!((r["title"].as_str(), r["fileInfoTitle"].as_str()), (Some("poster.pilotvector"), Some("Poster: final")));
+    assert_eq!((r["title"].as_str(), r["fileInfoTitle"].as_str()), (Some("poster.vectorcraft"), Some("Poster: final")));
     // Opened from the file, in another session.
     let mut s = Session::new();
     let opened = s.execute("document.open", &json!({"path": path.to_str().unwrap()})).unwrap();
-    assert_eq!((opened["title"].as_str(), opened["fileInfoTitle"].as_str()), (Some("poster.pilotvector"), Some("Poster: final")));
+    assert_eq!((opened["title"].as_str(), opened["fileInfoTitle"].as_str()), (Some("poster.vectorcraft"), Some("Poster: final")));
     let r = s.execute("document.inspect", &json!({"depth": 0})).unwrap();
-    assert_eq!((r["title"].as_str(), r["fileInfoTitle"].as_str()), (Some("poster.pilotvector"), Some("Poster: final")));
+    assert_eq!((r["title"].as_str(), r["fileInfoTitle"].as_str()), (Some("poster.vectorcraft"), Some("Poster: final")));
     assert_eq!(r["fileInfoTitle"], s.execute("file.info", &json!({})).unwrap()["title"]);
     let _ = std::fs::remove_dir_all(dir);
 }
@@ -446,11 +446,11 @@ fn file_info_edits_a_files_own_title_and_the_document_follows() {
 fn restored_file_info_title_keeps_authored_spaces() {
     let mut s = session();
     std::sync::Arc::make_mut(&mut s.doc_mut().unwrap().doc).metadata.title = Some("Release  Plan".into());
-    for format in ["pilotvector", "svg", "pdf"] {
+    for format in ["vectorcraft", "svg", "pdf"] {
         let bytes = b64(&s.execute("document.export", &json!({"format": format, "preserveEditing": true})).unwrap());
         let mut reopened = Session::new();
         let reply = open_named(&mut reopened, &format!("again.{format}"), &bytes);
-        assert_eq!(reply["restored"], format != "pilotvector", "{format}");
+        assert_eq!(reply["restored"], format != "vectorcraft", "{format}");
         assert_eq!(reopened.doc().unwrap().doc.metadata.title.as_deref(), Some("Release  Plan"), "{format}");
         assert_eq!(titles(&mut reopened)[1], "Release  Plan", "{format}");
     }
@@ -461,9 +461,9 @@ fn the_files_own_title_is_kept_by_saves_and_written_by_exports() {
     let mut s = Session::new();
     open_named(&mut s, "box.svg", svg_titled("<title>Access paths</title>").as_bytes());
     // The native file: its own title is the document's name, the File Info title survives.
-    let native = b64(&s.execute("document.export", &json!({"format": "pilotvector"})).unwrap());
+    let native = b64(&s.execute("document.export", &json!({"format": "vectorcraft"})).unwrap());
     let mut t = Session::new();
-    open_named(&mut t, "other.pilotvector", &native);
+    open_named(&mut t, "other.vectorcraft", &native);
     assert_eq!(titles(&mut t), ["box.svg", "Access paths"]);
     // An SVG with the editing data it carries, reopened under another name.
     let svg = s.execute("document.serialize", &json!({"format": "svg", "preserveEditing": true, "metadata": true})).unwrap()["text"]
@@ -561,7 +561,7 @@ fn xmp_title(pdf: &str) -> &str {
 fn an_untitled_document_saved_to_a_file_exports_titled_after_it() {
     let dir = std::env::temp_dir().join(format!("vc-pdftitle-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("Document C.pilotvector");
+    let path = dir.join("Document C.vectorcraft");
     // Unsaved and untitled: viewers keep showing the file name, not "Untitled-1".
     let mut untitled = Session::new();
     untitled.execute("file.new", &json!({"width": 100, "height": 80})).unwrap();
@@ -594,7 +594,7 @@ fn an_untitled_document_saved_to_a_file_exports_titled_after_it() {
     assert_eq!(s.doc().unwrap().doc.title, "Untitled-1");
     // A title of its own (File Info, New Document's Name) stays.
     let mut s = session();
-    s.execute("document.save", &json!({"path": dir.join("Document D.pilotvector").to_str().unwrap()})).unwrap();
+    s.execute("document.save", &json!({"path": dir.join("Document D.vectorcraft").to_str().unwrap()})).unwrap();
     for pdf in pdf_texts(&mut s) {
         assert!(pdf.contains("/Title(Poster)") && xmp_title(&pdf).contains("Poster"));
         assert!(pdf.contains("/ViewerPreferences<</DisplayDocTitle true>>"), "{pdf}");

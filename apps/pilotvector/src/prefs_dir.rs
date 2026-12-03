@@ -131,7 +131,7 @@ pub fn attach_custom_dictionary(session: &mut pilotvector_engine::Session) {
     }
 }
 
-/// Keep the custom arrowheads (Stroke panel menu › Edit Arrowheads…) in the `Arrowheads.pilotvector`
+/// Keep the custom arrowheads (Stroke panel menu › Edit Arrowheads…) in the `Arrowheads.vectorcraft`
 /// file next to the settings, and list the heads it holds.
 pub fn attach_arrowheads(session: &mut pilotvector_engine::Session) {
     if let Some(path) = store_dir(pilotvector_engine::cmd::arrowheads::FILE_NAME) {
@@ -139,7 +139,7 @@ pub fn attach_arrowheads(session: &mut pilotvector_engine::Session) {
     }
 }
 
-/// Keep the custom bevels (`threeD.bevels.edit`) in the `Bevels.pilotvector` file next to the
+/// Keep the custom bevels (`threeD.bevels.edit`) in the `Bevels.vectorcraft` file next to the
 /// settings, and list the bevels it holds.
 pub fn attach_bevels(session: &mut pilotvector_engine::Session) {
     if let Some(path) = store_dir(pilotvector_engine::cmd::bevels::FILE_NAME) {

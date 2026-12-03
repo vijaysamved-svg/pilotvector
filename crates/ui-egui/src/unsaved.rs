@@ -309,9 +309,9 @@ mod tests {
         (ctx, picker)
     }
 
-    /// Save As picks `out.pilotvector`, and what it asked runs.
+    /// Save As picks `out.vectorcraft`, and what it asked runs.
     fn save_as_out(app: &mut PilotvectorApp, ctx: &egui::Context, picker: &Picker) {
-        picker.answer_saved("out.pilotvector", None);
+        picker.answer_saved("out.vectorcraft", None);
         poll(app, ctx);
         pump(app, ctx);
     }
@@ -395,7 +395,7 @@ mod tests {
         app.run("file.close", json!({ "index": 0 })).unwrap();
         answer(&mut app, &ctx, CloseAnswer::Save);
         save_as_out(&mut app, &ctx, &picker);
-        assert_eq!(picker.written(), vec!["out.pilotvector".to_string()]);
+        assert_eq!(picker.written(), vec!["out.vectorcraft".to_string()]);
         assert_eq!((docs(&app), app.views.len()), (1, 1));
     }
 
@@ -421,7 +421,7 @@ mod tests {
         close(&mut app, 1).unwrap();
         answer(&mut app, &ctx, CloseAnswer::Save);
         save_as_out(&mut app, &ctx, &picker);
-        assert_eq!(picker.written(), vec!["out.pilotvector".to_string()]);
+        assert_eq!(picker.written(), vec!["out.vectorcraft".to_string()]);
         let uids: Vec<u64> = app.session.documents().iter().map(|d| d.uid).collect();
         assert_eq!((uids, front_uid(&app)), (vec![a, c], Some(a)));
     }
@@ -523,7 +523,7 @@ mod tests {
         assert_eq!(quit(&mut app), json!({"ok": true, "result": {"pending": KIND}}));
         assert_eq!((pending(&app), app.ui.status.as_str()), (Some(0), ""));
         app.closing = None;
-        app.run("file.save", json!({"path": "/docs/saved.pilotvector"})).unwrap();
+        app.run("file.save", json!({"path": "/docs/saved.vectorcraft"})).unwrap();
         assert_eq!(quit(&mut app), json!({"ok": true, "result": null}));
         assert_eq!(app.ui.status, "quit");
     }

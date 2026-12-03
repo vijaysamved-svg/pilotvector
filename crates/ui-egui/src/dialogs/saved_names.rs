@@ -389,7 +389,7 @@ mod tests {
     }
 
     fn exercise_reverted_draft(is_view: bool) {
-        let path = SavedFile(std::env::temp_dir().join(format!("vc-saved-names-revert-{}-{is_view}.pilotvector", std::process::id())));
+        let path = SavedFile(std::env::temp_dir().join(format!("vc-saved-names-revert-{}-{is_view}.vectorcraft", std::process::id())));
         let services = crate::Services {
             read: Some(Box::new(|path: &str| std::fs::read(path).map_err(|e| e.to_string()))),
             write: Some(Box::new(|path: &str, bytes: &[u8]| std::fs::write(path, bytes).map_err(|e| e.to_string()))),

@@ -1,4 +1,4 @@
-//! Windows: the thumbnail handler that Explorer and the file dialogs run for `.pilotvector`,
+//! Windows: the thumbnail handler that Explorer and the file dialogs run for `.vectorcraft`,
 //! `.drawcraft` and `.vctemplate` files. It is a COM server DLL whose class implements
 //! `IThumbnailProvider` and `IInitializeWithStream`
 //! (<https://learn.microsoft.com/windows/win32/shell/thumbnail-providers>,
@@ -42,7 +42,7 @@ pub const CLSID_VALUE: u128 = 0x1971_f5da_d761_4655_ab25_6b38_25bd_1748;
 pub const THUMBNAIL_SHELL_EX: &str = "{e357fccd-a995-4576-b01f-234630154e96}";
 /// The extensions the handler is registered for: documents, documents under their former
 /// extension, and templates (the globs of `packaging/linux/com.deskpilot.pilotvector.mime.xml`).
-pub const EXTENSIONS: &[&str] = &[".pilotvector", ".drawcraft", ".vctemplate"];
+pub const EXTENSIONS: &[&str] = &[".vectorcraft", ".drawcraft", ".vctemplate"];
 /// The description in the class key.
 pub const DESCRIPTION: &str = "PilotVector document thumbnail handler";
 /// The largest file the handler reads, in bytes, the limit `pilotvector-cli thumbnail` applies.
@@ -164,14 +164,14 @@ impl Drop for TempFile {
     }
 }
 
-/// Writes `bytes` to a new file `pilotvector-thumbnail-<pid>-<n>.pilotvector` in `dir`, with the
+/// Writes `bytes` to a new file `pilotvector-thumbnail-<pid>-<n>.vectorcraft` in `dir`, with the
 /// first `n` whose name no file has.
 fn write_input(dir: &Path, bytes: &[u8]) -> io::Result<TempFile> {
     use std::io::Write;
     static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     loop {
         let n = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-        let path = dir.join(format!("pilotvector-thumbnail-{}-{n}.pilotvector", std::process::id()));
+        let path = dir.join(format!("pilotvector-thumbnail-{}-{n}.vectorcraft", std::process::id()));
         match File::options().write(true).create_new(true).open(&path) {
             Ok(mut file) => {
                 let temp = TempFile(path);

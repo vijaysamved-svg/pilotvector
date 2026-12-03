@@ -10,7 +10,7 @@ use crate::i18n::LangExt as _;
 use crate::{PilotvectorApp, dialogs, io, menus};
 
 const DESATURATE: &[u8] = include_bytes!("../../../plugins/tests/fixtures/desaturate.wasm");
-const DESATURATE_ID: &str = "org.pilotvector.example.desaturate";
+const DESATURATE_ID: &str = "org.vectorcraft.example.desaturate";
 
 fn app() -> PilotvectorApp {
     let mut app = PilotvectorApp::new(Session::new(), Default::default());

@@ -11,7 +11,7 @@ use crate::*;
 
 /// The example Desaturate plug-in (built from `crates/plugins/example`).
 const DESATURATE: &[u8] = include_bytes!("../../../plugins/tests/fixtures/desaturate.wasm");
-const DESATURATE_ID: &str = "org.pilotvector.example.desaturate";
+const DESATURATE_ID: &str = "org.vectorcraft.example.desaturate";
 
 /// Held by the tests that set the Additional Plug-ins Folder preference or run `plugin.reload`:
 /// the folder last loaded and its report are kept for the whole process, so another test loading
@@ -5202,7 +5202,7 @@ fn an_unselected_filter_reads_the_document_context_it_asks_for() {
     run(&mut s, "layer.setCurrent", json!({"id": locked}));
     run(&mut s, "swatch.new", json!({"name": "Tone", "color": "#ff0000", "global": true}));
     run(&mut s, "select.none", json!({}));
-    s.doc_mut().unwrap().path = Some("/private/folder/Poster.pilotvector".into());
+    s.doc_mut().unwrap().path = Some("/private/folder/Poster.vectorcraft".into());
     let second = s.doc().unwrap().doc.artboards[1].id;
     s.doc_mut().unwrap().active_artboard = Some(second);
     let id = "test.engine.context";
@@ -5217,7 +5217,7 @@ fn an_unselected_filter_reads_the_document_context_it_asks_for() {
     assert_eq!(given["revision"], json!(st.revision));
     let board = &d.artboards[1];
     let settings = json!({
-        "name": "Poster.pilotvector", "colorMode": "rgb", "units": d.units.label(), "width": board.rect.width(),
+        "name": "Poster.vectorcraft", "colorMode": "rgb", "units": d.units.label(), "width": board.rect.width(),
         "height": board.rect.height(), "bleed": d.setup.bleed, "rasterEffectsPpi": d.raster_ppi(), "activeArtboard": second,
     });
     assert_eq!(given["settings"], settings);

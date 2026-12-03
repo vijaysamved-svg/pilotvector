@@ -532,7 +532,7 @@ impl DocState {
             mask_view: None,
             spelling_ignored: Default::default(),
             transparency_grid,
-            format: "pilotvector",
+            format: "vectorcraft",
             save_options: Default::default(),
             save_artboards: vec![],
             converted: false,

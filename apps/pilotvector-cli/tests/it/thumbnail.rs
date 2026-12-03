@@ -71,7 +71,7 @@ fn exec(size: u32, input: &Path, output: &Path) -> Vec<String> {
 #[test]
 fn the_thumbnailer_entry_writes_the_first_artboard() {
     let dir = tmp();
-    let doc = document(dir.path(), "wide.pilotvector", 200, 100);
+    let doc = document(dir.path(), "wide.vectorcraft", 200, 100);
     let out = dir.path().join("wide.png");
     let command = exec(128, &doc, &out);
     assert_eq!(command[0], entry("TryExec"));
@@ -103,7 +103,7 @@ fn the_thumbnailer_entry_covers_the_native_types() {
 #[test]
 fn thumbnail_fits_the_longer_side() {
     let dir = tmp();
-    let doc = document(dir.path(), "tall.pilotvector", 100, 400);
+    let doc = document(dir.path(), "tall.vectorcraft", 100, 400);
     let out = dir.path().join("tall.png");
     let run = cli(&["thumbnail", doc.to_str().unwrap(), out.to_str().unwrap()]);
     assert!(run.status.success(), "{}", String::from_utf8_lossy(&run.stderr));
@@ -115,7 +115,7 @@ fn thumbnail_fits_the_longer_side() {
 #[test]
 fn thumbnail_refuses_bad_arguments() {
     let dir = tmp();
-    let doc = document(dir.path(), "args.pilotvector", 100, 100);
+    let doc = document(dir.path(), "args.vectorcraft", 100, 100);
     let out = dir.path().join("args.png");
     let (d, o) = (doc.to_str().unwrap(), out.to_str().unwrap());
     for (args, says) in [
@@ -138,16 +138,16 @@ fn thumbnail_refuses_bad_arguments() {
 #[test]
 fn thumbnail_writes_nothing_for_files_it_cannot_read() {
     let dir = tmp();
-    let text = dir.path().join("notes.pilotvector");
+    let text = dir.path().join("notes.vectorcraft");
     std::fs::write(&text, b"not a document").unwrap();
-    let saved = std::fs::read(document(dir.path(), "whole.pilotvector", 100, 100)).unwrap();
-    let damaged = dir.path().join("damaged.pilotvector");
+    let saved = std::fs::read(document(dir.path(), "whole.vectorcraft", 100, 100)).unwrap();
+    let damaged = dir.path().join("damaged.vectorcraft");
     std::fs::write(&damaged, &saved[..saved.len() / 2]).unwrap();
     // Sparse where the file system allows it: its size is checked before anything is read.
-    let large = dir.path().join("large.pilotvector");
+    let large = dir.path().join("large.vectorcraft");
     std::fs::File::create(&large).unwrap().set_len((256 << 20) + 1).unwrap();
-    let missing = dir.path().join("missing.pilotvector");
-    let empty = save(dir.path(), "empty.pilotvector", 100, 100, &[]);
+    let missing = dir.path().join("missing.vectorcraft");
+    let empty = save(dir.path(), "empty.vectorcraft", 100, 100, &[]);
     for (input, says) in
         [(&text, None), (&damaged, None), (&large, Some("larger than 256 MiB")), (&missing, None), (&empty, Some("the document shows nothing"))]
     {

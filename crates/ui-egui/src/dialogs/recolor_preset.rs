@@ -116,7 +116,7 @@ mod tests {
         let dir = pilotvector_testkit::TempDir::new("recolor-preset-revert");
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
-        app.run("file.saveAs", json!({"path": dir.join("Art.pilotvector")})).unwrap();
+        app.run("file.saveAs", json!({"path": dir.join("Art.vectorcraft")})).unwrap();
         app.run("paint.setFill", json!({"ids": [shape], "color": "#ff0000"})).unwrap();
         app.run("select.set", json!({"ids": [shape]})).unwrap();
         app.run("ui.recolorDialog", json!({"preset": true, "colors": 1})).unwrap();

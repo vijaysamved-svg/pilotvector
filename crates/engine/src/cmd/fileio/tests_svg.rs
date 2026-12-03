@@ -309,7 +309,7 @@ fn save_writes_svg_and_remembers_its_options() {
     assert!(text.contains("<style>") && pilotvector_testkit::svg_shapes(&text) == 2, "Save reuses the options: {text}");
     assert!(s.execute("document.save", &json!({"path": dir.join("x.png").to_string_lossy()})).is_err(), "PNG is an export");
     // A native save switches back.
-    let native = dir.join("doc.pilotvector").to_string_lossy().to_string();
+    let native = dir.join("doc.vectorcraft").to_string_lossy().to_string();
     s.execute("document.save", &json!({"path": native})).unwrap();
     assert!(pilotvector_format::sniff(&std::fs::read(&native).unwrap()));
     assert_eq!(

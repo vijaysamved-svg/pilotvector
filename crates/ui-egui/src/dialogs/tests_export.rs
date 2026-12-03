@@ -573,7 +573,7 @@ fn native_export_as_source() -> (PilotvectorApp, Written, crate::tests_picks::Pi
     let dir = pilotvector_testkit::TempDir::new("export-as-after-revert");
     let capture = written.clone();
     app.services.write = Some(Box::new(move |path, bytes| {
-        if path.ends_with(".pilotvector") {
+        if path.ends_with(".vectorcraft") {
             std::fs::write(path, bytes).map_err(|error| error.to_string())
         } else {
             capture.borrow_mut().push((path.to_string(), bytes.to_vec()));
@@ -582,7 +582,7 @@ fn native_export_as_source() -> (PilotvectorApp, Written, crate::tests_picks::Pi
     }));
     app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|error| error.to_string())));
     let picker = crate::tests_picks::scripted(&mut app);
-    app.run("file.saveAs", json!({"path": dir.join("Export.pilotvector")})).unwrap();
+    app.run("file.saveAs", json!({"path": dir.join("Export.vectorcraft")})).unwrap();
     app.run("shape.ellipse", json!({"x": 45, "y": 20, "width": 10, "height": 10})).unwrap();
     (app, written, picker, dir)
 }

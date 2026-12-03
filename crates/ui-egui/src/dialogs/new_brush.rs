@@ -193,7 +193,7 @@ mod tests {
             app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
             app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
             let saved = app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 50, "height": 20})).unwrap()["id"].clone();
-            app.run("file.saveAs", json!({"path": dir.join("Saved.pilotvector")})).unwrap();
+            app.run("file.saveAs", json!({"path": dir.join("Saved.vectorcraft")})).unwrap();
             app.run("shape.ellipse", json!({"x": 10, "y": 60, "width": 60, "height": 40})).unwrap();
             app.run("ui.newBrush", json!({})).unwrap();
             if in_options {

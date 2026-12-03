@@ -1188,7 +1188,7 @@ mod tests {
             app.services.read = Some(Box::new(|path: &str| std::fs::read(path).map_err(|error| error.to_string())));
             app.services.write = Some(Box::new(|path: &str, bytes: &[u8]| std::fs::write(path, bytes).map_err(|error| error.to_string())));
             let dir = pilotvector_testkit::TempDir::new("spelling-revert");
-            app.run("file.saveAs", json!({"path": dir.join("Spelling.pilotvector")})).unwrap();
+            app.run("file.saveAs", json!({"path": dir.join("Spelling.vectorcraft")})).unwrap();
             let state = app.session.active().unwrap();
             let (uid, reverts) = (state.uid, state.reverts);
             app.run("text.editRange", json!({"id": id, "start": saved.len(), "end": saved.len(), "insert": " draft"})).unwrap();

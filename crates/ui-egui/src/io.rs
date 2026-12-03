@@ -188,8 +188,8 @@ mod tests {
         assert!(app.ui.status.contains("with 2 notes"), "{}", app.ui.status);
         assert_eq!(app.ui.status_notes, Some((app.ui.status.clone(), notes)));
 
-        app.run("file.save", json!({"path": "/out/b.pilotvector"})).unwrap();
-        assert_eq!((app.ui.status.as_str(), &app.ui.status_notes), ("Saved /out/b.pilotvector", &None));
+        app.run("file.save", json!({"path": "/out/b.vectorcraft"})).unwrap();
+        assert_eq!((app.ui.status.as_str(), &app.ui.status_notes), ("Saved /out/b.vectorcraft", &None));
 
         // A PDF export of a knockout group whose soft masks would draw a brushed stroke, and of type
         // in a font that isn't installed.
@@ -244,9 +244,9 @@ mod tests {
             (st.is_dirty(), st.path.clone())
         };
         for (command, path, message) in [
-            ("file.save", "/docs/Poster.pilotvector", "Can't save “Poster.pilotvector”."),
-            ("file.saveAs", "/docs/Poster.pilotvector", "Can't save “Poster.pilotvector”."),
-            ("file.saveCopy", "/docs/Copy.pilotvector", "Can't save “Copy.pilotvector”."),
+            ("file.save", "/docs/Poster.vectorcraft", "Can't save “Poster.vectorcraft”."),
+            ("file.saveAs", "/docs/Poster.vectorcraft", "Can't save “Poster.vectorcraft”."),
+            ("file.saveCopy", "/docs/Copy.vectorcraft", "Can't save “Copy.vectorcraft”."),
             ("file.exportAs", "/docs/Poster.png", "Can't export “Poster.png”."),
             ("file.export.pdf", "/docs/Poster.pdf", "Can't save “Poster.pdf”."),
         ] {
@@ -259,14 +259,14 @@ mod tests {
         }
         // An agent waiting on its request gets the error as its reply, and no dialog.
         app.ui.answering_control = true;
-        assert!(app.run("file.save", json!({"path": "/docs/Poster.pilotvector"})).is_err());
+        assert!(app.run("file.save", json!({"path": "/docs/Poster.vectorcraft"})).is_err());
         app.ui.answering_control = false;
         assert!(open_dialogs(&app).is_empty() && app.told.0.is_empty());
         // Under another dialog (a background save that fails later) the message waits its turn,
         // once, and is drawn when that dialog is closed.
         dialogs::confirm::ask(&mut app, "Delete the swatch?", "", "edit.undo", json!({}));
         for _ in 0..2 {
-            report_write_error(&mut app, false, "/docs/Poster.pilotvector", "the disk is full");
+            report_write_error(&mut app, false, "/docs/Poster.vectorcraft", "the disk is full");
         }
         assert_eq!((open_dialogs(&app).is_empty(), app.told.0.len()), (false, 1));
         let ctx = app.ui_ctx.clone().expect("a window context");
@@ -276,7 +276,7 @@ mod tests {
             let mut out = ctx.run_ui(egui::RawInput::default(), |ui| crate::tests::picks::dialogs(&mut app, ui));
             out.textures_delta.clear();
         }
-        assert_eq!(told(&mut app), Some(("Can't save “Poster.pilotvector”.".to_string(), "the disk is full".to_string())), "the message is shown");
+        assert_eq!(told(&mut app), Some(("Can't save “Poster.vectorcraft”.".to_string(), "the disk is full".to_string())), "the message is shown");
         assert!(app.told.0.is_empty());
     }
 
@@ -295,12 +295,12 @@ mod tests {
             let st = app.session.doc().unwrap();
             (st.is_dirty(), st.path.clone())
         };
-        let e = save(&mut app, SaveMode::Save, &json!({"path": "Poster.pilotvector"}), false).unwrap_err();
+        let e = save(&mut app, SaveMode::Save, &json!({"path": "Poster.vectorcraft"}), false).unwrap_err();
         assert!(e.contains("the browser refused the download"), "{e}");
         assert_eq!(unsaved(&app), (true, None));
         // Save Changes › Save: not saved, so not closed.
         let i = app.session.active_index().unwrap();
-        app.session.doc_mut().unwrap().path = Some("Poster.pilotvector".into());
+        app.session.doc_mut().unwrap().path = Some("Poster.vectorcraft".into());
         let ctx = app.ui_ctx.clone().expect("a window context");
         crate::unsaved::close(&mut app, i).unwrap();
         let question = open_dialogs(&app).last().map(|d| d.id).expect("Save Changes asks");
@@ -429,13 +429,13 @@ mod tests {
         let (mut app, written) = app();
         app.session.execute("file.new", &json!({"width": 100, "height": 50, "artboards": 2})).unwrap();
         app.session.execute("artboard.setProps", &json!({"index": 1, "width": 40})).unwrap();
-        app.session.doc_mut().unwrap().path = Some("/tmp/doc.pilotvector".into());
+        app.session.doc_mut().unwrap().path = Some("/tmp/doc.vectorcraft".into());
         export(&mut app, None, Some("/tmp/b.png".into()), &json!({"artboard": 1, "scale": 2})).unwrap();
-        export(&mut app, None, Some("/tmp/copy.pilotvector".into()), &Value::Null).unwrap();
+        export(&mut app, None, Some("/tmp/copy.vectorcraft".into()), &Value::Null).unwrap();
         let w = written.borrow();
         assert_eq!(&w[0].1[16..20], 80u32.to_be_bytes(), "artboard 1 (40 pt) at scale 2");
         assert!(pilotvector_format::sniff(&w[1].1));
-        assert_eq!(app.session.active().unwrap().path.as_deref(), Some("/tmp/doc.pilotvector"));
+        assert_eq!(app.session.active().unwrap().path.as_deref(), Some("/tmp/doc.vectorcraft"));
         drop(w);
         assert!(export(&mut app, None, Some("/tmp/x.dwg".into()), &Value::Null).is_err(), "DWG can't be written");
     }

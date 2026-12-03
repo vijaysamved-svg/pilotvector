@@ -1,4 +1,4 @@
-//! `window.pilotvector`: the control channel for the page, as promises.
+//! `window.vectorcraft`: the control channel for the page, as promises.
 //!
 //! `request`, `execute`, `commands`, `docInspect`, `uiInspect` and `screenshot` come from
 //! `craft-web-api` (storytold/craft-libs#413), the same in every Craft app; PilotVector adds its own
@@ -155,7 +155,7 @@ fn set_fn(obj: &js_sys::Object, name: &str, f: JsValue) -> Result<(), JsValue> {
     js_sys::Reflect::set(obj, &name.into(), &f).map(|_| ())
 }
 
-/// Install `window.pilotvector`: the crate's functions, then PilotVector's own (`inspect` is its
+/// Install `window.vectorcraft`: the crate's functions, then PilotVector's own (`inspect` is its
 /// `ui.inspect`).
 pub fn install() -> Result<(), JsValue> {
     let request: Request = Rc::new(|method, params| send(&method, params));

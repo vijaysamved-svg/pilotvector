@@ -378,7 +378,7 @@ fn clear_selection_perf() {
         }
         let mut s = Session::new();
         let data = pilotvector_format::base64_encode(&pilotvector_format::save(&doc, false));
-        s.execute("document.open", &json!({"name": "perf.pilotvector", "dataBase64": data})).unwrap();
+        s.execute("document.open", &json!({"name": "perf.vectorcraft", "dataBase64": data})).unwrap();
         s.execute("select.all", &json!({})).unwrap();
         let mut cut = Vec::new();
         for _ in 0..7 {

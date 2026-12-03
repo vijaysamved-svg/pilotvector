@@ -328,7 +328,7 @@ fn a_file_read_apart_from_the_session_places_as_file_place_does() {
     let mut src = Session::new();
     src.execute("file.new", &json!({"width": 100, "height": 50})).unwrap();
     src.execute("shape.rectangle", &json!({"x": 5, "y": 5, "width": 20, "height": 10})).unwrap();
-    let (pdf, native, eps) = (serialize(&mut src, "pdf"), serialize(&mut src, "pilotvector"), eps_of(&mut src));
+    let (pdf, native, eps) = (serialize(&mut src, "pdf"), serialize(&mut src, "vectorcraft"), eps_of(&mut src));
     // SVG is serialized as text.
     let svg = src.execute("document.serialize", &json!({"format": "svg"})).unwrap()["text"].as_str().unwrap().as_bytes().to_vec();
     let dxf = serialize(&mut src, "dxf");
@@ -339,7 +339,7 @@ fn a_file_read_apart_from_the_session_places_as_file_place_does() {
         std::fs::write(&p, bytes).unwrap();
         p.to_string_lossy().into_owned()
     };
-    let (pdf_path, native_path) = (saved("page.pdf", &pdf), saved("art.pilotvector", &native));
+    let (pdf_path, native_path) = (saved("page.pdf", &pdf), saved("art.vectorcraft", &native));
     let words = crate::tests_textimport::docx(r#"<w:p><w:r><w:t>Placed words</w:t></w:r></w:p>"#, crate::tests_textimport::STYLES);
     let cases = [
         with(file("red.png", &png(30, 20, [255, 0, 0, 255], Some(144.0))), json!({"at": [150, 100]})),
@@ -699,9 +699,9 @@ fn pdf_pages_and_native_artboards_place_as_clipped_groups() {
     let b1 = src.doc().unwrap().doc.artboards[1].rect;
     src.execute("shape.rectangle", &json!({"x": b1.x0 + 5.0, "y": 5, "width": 20, "height": 10})).unwrap();
     let pdf = serialize(&mut src, "pdf");
-    let native = serialize(&mut src, "pilotvector");
+    let native = serialize(&mut src, "vectorcraft");
     let mut s = session();
-    for (name, bytes) in [("two.pdf", &pdf), ("two.pilotvector", &native)] {
+    for (name, bytes) in [("two.pdf", &pdf), ("two.vectorcraft", &native)] {
         let r = place(&mut s, name, bytes, json!({"page": 2}));
         assert!(close(r["width"].as_f64().unwrap(), 40.0) && close(r["height"].as_f64().unwrap(), 50.0), "{name}: {r}");
         let g = node(&s, &r["ids"][0]);
@@ -724,10 +724,10 @@ fn bounding_native_placement_measures_aligned_point_type() {
         let shown = pilotvector_render::encode::art_bounds(&src.doc().unwrap().doc).unwrap();
         let width = node(&src, &square).geometric_bounds().unwrap().width();
         assert!(close(shown.width(), width), "the {justify}-aligned text starts inside the square");
-        let native = serialize(&mut src, "pilotvector");
+        let native = serialize(&mut src, "vectorcraft");
 
         let mut placed = session();
-        let r = place(&mut placed, "aligned.pilotvector", &native, json!({"crop": "bounding", "link": false}));
+        let r = place(&mut placed, "aligned.vectorcraft", &native, json!({"crop": "bounding", "link": false}));
         assert!(close(r["width"].as_f64().unwrap(), width), "{justify}: {r}");
         placed.execute("object.setBounds", &json!({"width": width, "proportional": true})).unwrap();
         let after = pilotvector_render::encode::art_bounds(&placed.doc().unwrap().doc).unwrap();
@@ -741,13 +741,13 @@ fn bounding_native_placement_measures_aligned_point_type() {
 fn bounding_box_placement_measures_only_the_art_that_shows() {
     let (mut src, shown) = group_with_a_hidden_member();
     let eps = eps_of(&mut src);
-    let native = serialize(&mut src, "pilotvector");
+    let native = serialize(&mut src, "vectorcraft");
     let svg = br#"<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><g><rect x="20" y="20" width="40" height="40"/><rect x="100" y="100" width="170" height="42" style="display:none"/></g></svg>"#;
     // The sample's group `Pair` has a hidden member 42 pt tall; what shows is 170 × 40 pt.
     let sample = pilotvector_testkit::ai::eps(&pilotvector_testkit::ai::sample_data(), pilotvector_testkit::ai::page_ps());
     let cases: [(&str, &[u8], (f64, f64)); 4] = [
         ("pair.eps", &eps, (shown.width(), shown.height())),
-        ("pair.pilotvector", &native, (shown.width(), shown.height())),
+        ("pair.vectorcraft", &native, (shown.width(), shown.height())),
         ("pair.svg", svg, (40.0, 40.0)),
         ("art.eps", &sample, (170.0, 40.0)),
     ];
@@ -774,8 +774,8 @@ fn bounding_box_placement_counts_a_drop_shadow() {
     let export = pilotvector_render::encode::art_bounds(&src.doc().unwrap().doc).unwrap();
     assert!(export.width() > square.width() + 7.0, "{export:?}");
     let eps = eps_of(&mut src);
-    let native = serialize(&mut src, "pilotvector");
-    let cases: [(&str, &[u8]); 2] = [("shadow.eps", &eps), ("shadow.pilotvector", &native)];
+    let native = serialize(&mut src, "vectorcraft");
+    let cases: [(&str, &[u8]); 2] = [("shadow.eps", &eps), ("shadow.vectorcraft", &native)];
     for (name, bytes) in cases {
         let mut s = session();
         let (w, h) = info_size(&mut s, name, bytes, json!({"crop": "bounding"}));
@@ -810,9 +810,9 @@ fn a_placed_symbol_instance_is_measured_by_its_art() {
 fn crop_placement_keeps_the_artboard_with_a_hidden_member() {
     let (mut src, _) = group_with_a_hidden_member();
     let eps = eps_of(&mut src);
-    let native = serialize(&mut src, "pilotvector");
+    let native = serialize(&mut src, "vectorcraft");
     let svg = br#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><g><rect x="20" y="20" width="40" height="40"/><rect x="100" y="100" width="170" height="42" style="display:none"/></g></svg>"#;
-    let cases: [(&str, &[u8]); 3] = [("pair.eps", &eps), ("pair.pilotvector", &native), ("pair.svg", svg)];
+    let cases: [(&str, &[u8]); 3] = [("pair.eps", &eps), ("pair.vectorcraft", &native), ("pair.svg", svg)];
     for (name, bytes) in cases {
         let mut s = session();
         assert_eq!(info_size(&mut s, name, bytes, json!({"crop": "crop"})), (400.0, 300.0), "{name}");
@@ -835,8 +835,8 @@ fn a_group_whose_only_part_on_the_artboard_is_hidden_is_left_out() {
     let ghost = src.execute("shape.rectangle", &json!({"x": 300, "y": 200, "width": 20, "height": 20})).unwrap()["id"].clone();
     src.execute("object.hide", &json!({"ids": [ghost]})).unwrap();
     let eps = eps_of(&mut src);
-    let native = serialize(&mut src, "pilotvector");
-    let cases: [(&str, &[u8]); 2] = [("parts.eps", &eps), ("parts.pilotvector", &native)];
+    let native = serialize(&mut src, "vectorcraft");
+    let cases: [(&str, &[u8]); 2] = [("parts.eps", &eps), ("parts.vectorcraft", &native)];
     for (name, bytes) in cases {
         let mut s = session();
         let (w, h) = info_size(&mut s, name, bytes, json!({"crop": "bounding"}));
@@ -858,13 +858,13 @@ fn placed_art_brings_its_symbols_and_swatches_renaming_on_conflict() {
     src.execute("paint.setFill", &json!({"swatch": "Brand"})).unwrap();
     src.execute("shape.ellipse", &json!({"x": 50, "y": 10, "width": 20, "height": 20})).unwrap();
     src.execute("symbol.new", &json!({"name": "Star"})).unwrap();
-    let bytes = serialize(&mut src, "pilotvector");
+    let bytes = serialize(&mut src, "vectorcraft");
     // The document: its own, different "Brand" and "Star".
     let mut s = session();
     s.execute("swatch.new", &json!({"name": "Brand", "color": "#00ff00", "global": true})).unwrap();
     s.execute("shape.rectangle", &json!({"x": 0, "y": 0, "width": 5, "height": 5})).unwrap();
     s.execute("symbol.new", &json!({"name": "Star"})).unwrap();
-    let r = place(&mut s, "logo.pilotvector", &bytes, json!({"crop": "bounding"}));
+    let r = place(&mut s, "logo.vectorcraft", &bytes, json!({"crop": "bounding"}));
     let g = node(&s, &r["ids"][0]);
     let (mut fill, mut symbol) = (None, None);
     g.walk(&mut |n| match &n.kind {
@@ -882,7 +882,7 @@ fn placed_art_brings_its_symbols_and_swatches_renaming_on_conflict() {
     assert_eq!(doc.swatch("Brand").and_then(|w| w.paint.color()).map(|c| c.to_hex()).as_deref(), Some("#00ff00"));
     // A document without them gets them as they are.
     let mut fresh = session();
-    let r = place(&mut fresh, "logo.pilotvector", &bytes, json!({}));
+    let r = place(&mut fresh, "logo.vectorcraft", &bytes, json!({}));
     let doc = &fresh.doc().unwrap().doc;
     assert!(doc.symbols.iter().any(|x| x.name == "Star") && doc.swatch("Brand").is_some());
     let mut linked = false;
@@ -907,14 +907,14 @@ fn placed_art_brings_its_symbols_and_patterns_with_ids_of_the_documents_own() {
     let tile = src.doc().unwrap().selection.objects[0];
     src.execute("object.pattern.make", &json!({"ids": [tile.0], "edit": false, "name": "Dots"})).unwrap();
     src.execute("paint.setFill", &json!({"ids": [tile.0], "swatch": "Dots"})).unwrap();
-    let bytes = serialize(&mut src, "pilotvector");
+    let bytes = serialize(&mut src, "vectorcraft");
     // The document's objects take the same ids the file's do.
     let mut s = session();
     for x in [0, 20, 40, 60] {
         s.execute("shape.rectangle", &json!({"x": x, "y": 0, "width": 5, "height": 5})).unwrap();
     }
     s.execute("symbol.new", &json!({"name": "Box"})).unwrap();
-    place(&mut s, "logo.pilotvector", &bytes, json!({}));
+    place(&mut s, "logo.vectorcraft", &bytes, json!({}));
     let doc = &s.doc().unwrap().doc;
     assert!(doc.symbols.iter().any(|x| x.name == "Star") && doc.pattern("Dots").is_some());
     let mut ids = vec![];
@@ -934,16 +934,16 @@ fn placing_the_same_art_again_shares_its_symbols_and_patterns() {
     let tile = src.doc().unwrap().selection.objects[0];
     src.execute("object.pattern.make", &json!({"ids": [tile.0], "edit": false, "name": "Dots"})).unwrap();
     src.execute("paint.setFill", &json!({"ids": [tile.0], "swatch": "Dots"})).unwrap();
-    let bytes = serialize(&mut src, "pilotvector");
+    let bytes = serialize(&mut src, "vectorcraft");
     let mut s = session();
     let counts = |s: &Session| {
         let doc = &s.doc().unwrap().doc;
         (doc.symbols.len(), doc.patterns.len())
     };
-    place(&mut s, "logo.pilotvector", &bytes, json!({}));
+    place(&mut s, "logo.vectorcraft", &bytes, json!({}));
     let once = counts(&s);
     for _ in 0..2 {
-        place(&mut s, "logo.pilotvector", &bytes, json!({}));
+        place(&mut s, "logo.vectorcraft", &bytes, json!({}));
     }
     assert_eq!(counts(&s), once);
     let doc = &s.doc().unwrap().doc;
@@ -960,15 +960,15 @@ fn placed_art_does_not_share_a_symbol_whose_pattern_moves() {
     src.execute("object.pattern.make", &json!({"ids": [tile.0], "edit": false, "name": "Dots"})).unwrap();
     src.execute("paint.setFill", &json!({"ids": [tile.0], "swatch": "Dots"})).unwrap();
     src.execute("symbol.new", &json!({"name": "Star", "ids": [tile.0]})).unwrap();
-    let bytes = serialize(&mut src, "pilotvector");
+    let bytes = serialize(&mut src, "vectorcraft");
     let mut s = session();
-    place(&mut s, "logo.pilotvector", &bytes, json!({}));
+    place(&mut s, "logo.vectorcraft", &bytes, json!({}));
     // The document's "Dots" changes; its "Star" still matches the file's.
     let st = s.doc_mut().unwrap();
     let d = Arc::make_mut(&mut st.doc);
     let dots = d.pattern_mut("Dots").unwrap();
     dots.tile = Rect::new(0.0, 0.0, 50.0, 50.0);
-    let r = place(&mut s, "logo.pilotvector", &bytes, json!({}));
+    let r = place(&mut s, "logo.vectorcraft", &bytes, json!({}));
     let mut symbol = None;
     node(&s, &r["ids"][0]).walk(&mut |n| {
         if let NodeKind::SymbolInstance { symbol: name, .. } = &n.kind {
@@ -1000,7 +1000,7 @@ fn placed_art_brings_its_brushes_renaming_on_conflict() {
     src.execute("brush.apply", &json!({"name": "Nib"})).unwrap();
     src.execute("shape.rectangle", &json!({"x": 50, "y": 10, "width": 20, "height": 20})).unwrap();
     src.execute("brush.apply", &json!({"name": "Charcoal"})).unwrap();
-    let bytes = serialize(&mut src, "pilotvector");
+    let bytes = serialize(&mut src, "vectorcraft");
     let brushes = |n: &Node| {
         let mut names = vec![];
         n.walk(&mut |c| names.extend(c.appearance.stroke().and_then(|st| st.brush.clone())));
@@ -1010,24 +1010,24 @@ fn placed_art_brings_its_brushes_renaming_on_conflict() {
     let mut s = session();
     s.execute("brush.new", &json!({"type": "calligraphic", "name": "Nib", "params": {"angle": 90, "roundness": 100, "size": 2}})).unwrap();
     let before = s.execute("brush.list", &json!({})).unwrap()["brushes"].as_array().unwrap().len();
-    let r = place(&mut s, "art.pilotvector", &bytes, json!({"crop": "bounding"}));
+    let r = place(&mut s, "art.vectorcraft", &bytes, json!({"crop": "bounding"}));
     assert_eq!(brushes(&node(&s, &r["ids"][0])), ["Nib 2", "Charcoal"]);
     assert_eq!(s.execute("brush.get", &json!({"name": "Nib"})).unwrap()["size"], json!(2.0), "its own stays");
     assert_eq!(s.execute("brush.get", &json!({"name": "Nib 2"})).unwrap()["size"], json!(8.0));
     assert_eq!(s.execute("brush.list", &json!({})).unwrap()["brushes"].as_array().unwrap().len(), before + 1, "the same Charcoal is shared");
     // A document without it gets it as it is.
     let mut fresh = session();
-    let r = place(&mut fresh, "art.pilotvector", &bytes, json!({"crop": "bounding"}));
+    let r = place(&mut fresh, "art.vectorcraft", &bytes, json!({"crop": "bounding"}));
     assert_eq!(brushes(&node(&fresh, &r["ids"][0])), ["Nib", "Charcoal"]);
     assert_eq!(fresh.execute("brush.get", &json!({"name": "Nib"})).unwrap()["size"], json!(8.0));
     // The name a conflict would take is not one the art already uses.
     src.execute("brush.new", &json!({"type": "calligraphic", "name": "Nib 2", "params": {"angle": 40, "roundness": 50, "size": 5}})).unwrap();
     src.execute("shape.rectangle", &json!({"x": 90, "y": 10, "width": 20, "height": 20})).unwrap();
     src.execute("brush.apply", &json!({"name": "Nib 2"})).unwrap();
-    let bytes = serialize(&mut src, "pilotvector");
+    let bytes = serialize(&mut src, "vectorcraft");
     let mut s = session();
     s.execute("brush.new", &json!({"type": "calligraphic", "name": "Nib", "params": {"angle": 90, "roundness": 100, "size": 2}})).unwrap();
-    let r = place(&mut s, "art.pilotvector", &bytes, json!({"crop": "bounding"}));
+    let r = place(&mut s, "art.vectorcraft", &bytes, json!({"crop": "bounding"}));
     assert_eq!(brushes(&node(&s, &r["ids"][0])), ["Nib 3", "Charcoal", "Nib 2"]);
     assert_eq!(s.execute("brush.get", &json!({"name": "Nib 3"})).unwrap()["size"], json!(8.0));
     assert_eq!(s.execute("brush.get", &json!({"name": "Nib 2"})).unwrap()["size"], json!(5.0));
@@ -1097,11 +1097,11 @@ fn a_placed_brush_whose_art_uses_a_renamed_image_is_copied() {
         })
         .unwrap();
         s.execute("brush.apply", &json!({"name": "Speck"})).unwrap();
-        serialize(&mut s, "pilotvector")
+        serialize(&mut s, "vectorcraft")
     };
     let mut s = session();
-    let first = place(&mut s, "one.pilotvector", &file(0), json!({"crop": "bounding"}));
-    let second = place(&mut s, "two.pilotvector", &file(255), json!({"crop": "bounding"}));
+    let first = place(&mut s, "one.vectorcraft", &file(0), json!({"crop": "bounding"}));
+    let second = place(&mut s, "two.vectorcraft", &file(255), json!({"crop": "bounding"}));
     let brush_of = |r: &Value| {
         let mut name = None;
         node(&s, &r["ids"][0]).walk(&mut |c| name = name.take().or_else(|| c.appearance.stroke().and_then(|st| st.brush.clone())));

@@ -168,7 +168,7 @@ fn the_macos_bundle_opens_every_readable_format() {
 /// (one row per type): shared-mime-info's, or one that `com.deskpilot.pilotvector.mime.xml`
 /// declares.
 const LINUX_TYPES: &[(&str, &str)] = &[
-    ("pilotvector", "application/x-pilotvector"),
+    ("vectorcraft", "application/x-pilotvector"),
     ("drawcraft", "application/x-pilotvector"),
     ("svg", "image/svg+xml"),
     ("svgz", "image/svg+xml-compressed"),

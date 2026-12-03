@@ -653,7 +653,7 @@ mod average_document_tests {
             let generation = app.session.active().unwrap().reverts;
             let dir = pilotvector_testkit::TempDir::new("average-path-dialog-drawing");
             if revert {
-                let path = dir.join("saved-paths.pilotvector");
+                let path = dir.join("saved-paths.vectorcraft");
                 app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
                 app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
                 app.run("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
@@ -739,7 +739,7 @@ mod split_tests {
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
         let folder = pilotvector_testkit::TempDir::new("split-into-grid-revert");
-        let path = folder.join("drawing.pilotvector");
+        let path = folder.join("drawing.vectorcraft");
         selected_rectangle(&mut app, 112, 62);
         let original = app.session.active().unwrap().selection.objects[0];
         app.run("file.saveAs", json!({"path": path})).unwrap();
@@ -935,7 +935,7 @@ mod preview_document_tests {
             app.run("shape.rectangle", json!({"x": 10, "y": 20, "width": 100, "height": 60})).unwrap()["id"].as_u64().unwrap()
         };
         let folder = pilotvector_testkit::TempDir::new("path-options-revert");
-        let path = folder.join("paths.pilotvector");
+        let path = folder.join("paths.vectorcraft");
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
         app.run("file.saveAs", json!({"path": path})).unwrap();

@@ -79,7 +79,7 @@ mod tests {
             let id = app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 40, "height": 40})).unwrap()["id"].clone();
             app.run("paint.setFill", json!({"ids": [id], "color": "#123456"})).unwrap();
             app.run("swatch.new", json!({"name": "Saved Ink", "color": "#446688"})).unwrap();
-            app.run("file.saveAs", json!({"path": dir.join("Saved.pilotvector")})).unwrap();
+            app.run("file.saveAs", json!({"path": dir.join("Saved.vectorcraft")})).unwrap();
             app.run("paint.setFill", json!({"ids": [id], "color": "#abcdef"})).unwrap();
             app.run("select.set", json!({"ids": [id]})).unwrap();
             let before = app.session.active().unwrap();

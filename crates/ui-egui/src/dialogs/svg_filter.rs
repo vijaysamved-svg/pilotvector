@@ -614,7 +614,7 @@ mod tests {
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
         let dir = pilotvector_testkit::TempDir::new("svg-filter-drawing-revert");
-        let path = dir.join("drawing.pilotvector");
+        let path = dir.join("drawing.vectorcraft");
         app.run("svgFilter.define", json!({"xml": SHIFT})).unwrap();
         let object = rect(&mut app);
         app.run("file.saveAs", json!({"path": path})).unwrap();

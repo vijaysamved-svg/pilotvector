@@ -244,7 +244,7 @@ mod tests {
         app.run("file.new", json!({"width": 400, "height": 400})).unwrap();
         let shape = app.run("shape.rectangle", json!({"x": 20, "y": 20, "width": 50, "height": 50})).unwrap()["id"].clone();
         app.run("threeD.addGraphic", json!({"name": "Opening Graphic"})).unwrap();
-        app.run("file.saveAs", json!({"path": dir.join("Art.pilotvector")})).unwrap();
+        app.run("file.saveAs", json!({"path": dir.join("Art.vectorcraft")})).unwrap();
         app.run("shape.rectangle", json!({"x": 120, "y": 90, "width": 45, "height": 40})).unwrap();
         app.run("file.new", json!({"width": 400, "height": 400})).unwrap();
         assert!(app.session.set_active(0));

@@ -135,7 +135,7 @@ fn the_exporter_is_given_the_native_file_s_json() {
     saved_members.remove("pdfCompatible");
     assert_eq!(doc, saved_json, "the native document JSON without optional save members");
     assert!(!given.contains(&b'\n'), "without indentation");
-    assert_eq!((&doc["format"], &doc["version"]), (&json!("pilotvector"), &json!(pilotvector_format::VERSION)));
+    assert_eq!((&doc["format"], &doc["version"]), (&json!("vectorcraft"), &json!(pilotvector_format::VERSION)));
     let images = doc["images"].as_object().unwrap();
     let image = images.values().next().unwrap();
     assert_eq!(images.len(), 1);
@@ -385,7 +385,7 @@ fn a_confined_exporter_is_refused_stored_paths_outside_the_read_roots() {
 
     let mut part = Session::new();
     part.execute("file.new", &json!({"width": 100, "height": 100})).unwrap();
-    let placed = path_of(&away.join("part.pilotvector"));
+    let placed = path_of(&away.join("part.vectorcraft"));
     part.execute("file.saveAs", &json!({"path": placed})).unwrap();
     s.execute("file.place", &json!({"path": placed, "link": true})).unwrap();
     refused(&mut s, "a linked image file is outside the read roots", false);
