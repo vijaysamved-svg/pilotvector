@@ -23,7 +23,10 @@ jobs:
       CARGO_INCREMENTAL: "0"
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      # Rust 1.95: the release PilotVector declares (rust-version); 1.100 breaks its property tests (metadata stub for alloc)
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.95"
       - uses: Swatinem/rust-cache@v2
       - name: Build
         run: cargo build --release --locked -p pilotvector -p pilotvector-cli -p pilotvector-plugin-worker
@@ -50,7 +53,10 @@ jobs:
       CARGO_INCREMENTAL: "0"
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      # Rust 1.95: the release PilotVector declares (rust-version); 1.100 breaks its property tests (metadata stub for alloc)
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.95"
       - uses: Swatinem/rust-cache@v2
         with:
           key: tests
