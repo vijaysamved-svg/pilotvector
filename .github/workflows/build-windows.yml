@@ -87,4 +87,8 @@ jobs:
       - name: Download every library first (some tests read them offline, as upstream's CI does)
         run: cargo fetch --locked
       - name: Run the tests
+        # A temp folder with a full path: the runner's default one is a short 8.3 name (RUNNER~1)
+        env:
+          TMP: ${{ runner.temp }}
+          TEMP: ${{ runner.temp }}
         run: cargo nextest run --locked -p pilotvector-engine -p pilotvector-ui-egui -p pilotvector-cli --no-fail-fast --test-threads 2

@@ -5,12 +5,21 @@ use craft::ui::runtime::windows::WindowHost;
 use super::{PilotvectorApp, browsable_url};
 
 impl PilotvectorApp {
-    /// Open a link in the browser (Help → Discord, website, GitHub…).
+    /// Open one of the app's own links in the browser (Help, About, updates).
     pub fn open_url(&mut self, url: &str) {
         let web = url.starts_with("http://") || url.starts_with("https://");
         let local = url.contains("://127.0.0.1") || url.contains("://localhost");
         if url.is_empty() || (web && !local) {
-            // DeskPilot Studio: PilotVector works offline and never opens web pages.
+            // DeskPilot Studio: PilotVector works offline and never sends anyone to a web page of its own.
+            return;
+        }
+        self.open_user_url(url);
+    }
+
+    /// Open a link the user chose themselves (a URL in their document, a plug-in's help page): it
+    /// opens in their browser, which is their choice, not the app going online.
+    pub(crate) fn open_user_url(&mut self, url: &str) {
+        if url.is_empty() {
             return;
         }
         self.pending_url = Some(url.to_string());
@@ -25,7 +34,7 @@ impl PilotvectorApp {
     /// [`browsable_url`]s only.
     pub(crate) fn open_document_url(&mut self, url: &str) -> Result<(), String> {
         browsable_url(url)?;
-        self.open_url(url);
+        self.open_user_url(url);
         Ok(())
     }
 

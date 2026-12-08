@@ -308,7 +308,7 @@ mod tests {
         assert!(!app_updates_allowed_for(LaunchIdentity::Stable), "no online updater in DeskPilot Studio");
         assert!(!app_updates_allowed_for(LaunchIdentity::NightlyV1));
         assert!(Runtime::for_identity(LaunchIdentity::NightlyV1).updater.is_none());
-        assert!(Runtime::for_identity(LaunchIdentity::Stable).updater.is_some());
+        assert!(Runtime::for_identity(LaunchIdentity::Stable).updater.is_none(), "no online updater in DeskPilot Studio");
 
         let mut app = app_with_saved_object();
         // A nightly's runtime has no updater at all, so not even the frame that gives the app its

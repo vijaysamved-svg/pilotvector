@@ -438,7 +438,7 @@ pub(crate) fn plugin_params(manifest: &Manifest, _fields: &Map<String, Value>) -
 /// click automation sent opens nothing.
 pub(crate) fn open_help(app: &mut crate::PilotvectorApp, link: &str) {
     if app.refuse_automation("the plug-in help button").is_ok() {
-        app.open_url(link);
+        app.open_user_url(link);
     }
 }
 
