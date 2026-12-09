@@ -68,10 +68,9 @@ mod tests {
             crate::menus::invoke(&mut app, id, serde_json::json!({}));
             opened.extend(opened_in_frame(&mut app, &ctx));
         }
-        // DeskPilot Studio: no link opens a web page.
+        // DeskPilot Studio: there are no link commands, so nothing opens a web page.
         assert!(opened.is_empty(), "{opened:?}");
-        let v = app.run("help.discord", serde_json::json!({})).unwrap();
-        assert_eq!(v["url"], "");
+        assert!(app.run("help.discord", serde_json::json!({})).is_err(), "no Discord command");
         assert!(opened_in_frame(&mut app, &ctx).is_empty(), "nothing more is opened");
     }
 
