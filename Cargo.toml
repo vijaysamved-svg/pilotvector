@@ -213,3 +213,8 @@ egui_extras = { git = "https://github.com/storytold/egui.git", rev = "861d60a65c
 egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "861d60a65c50850e995bbb3dcee7c1f3b06815f6" }
 eframe = { git = "https://github.com/storytold/egui.git", rev = "861d60a65c50850e995bbb3dcee7c1f3b06815f6" }
 winit = { git = "https://github.com/storytold/winit.git", rev = "0dfcec0eb62fda5904137a63a6dd0c3d83295f45" }
+
+# Upstream parts this app uses (storytold/filmcraft, vectorcraft, egui) ask for storytold/craft-libs themselves:
+# they get our fork too, at the branded copy of the same version, so there is one copy of each library.
+[patch."https://github.com/storytold/craft-libs"]
+linesweeper = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "55259e0531200e06442d4fb42b149d0fa2911528" }
