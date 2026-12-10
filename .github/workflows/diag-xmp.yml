@@ -6,7 +6,6 @@ permissions:
   contents: read
 jobs:
   tests:
-    needs: windows
     runs-on: windows-latest
     timeout-minutes: 240
     env:
