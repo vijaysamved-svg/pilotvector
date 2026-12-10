@@ -2050,9 +2050,10 @@ fn xmp_write(host: &Host, a: &[Data]) -> Result<Data, HostError> {
     let name = target.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
     let temp_name = |n: u32| target.with_file_name(format!(".{name}.{}.{n}.tmp", std::process::id()));
     let first = temp_name(0);
-    let temp_allowed = disk.target(&first.to_string_lossy(), false).is_ok_and(|t| t == first);
-    #[cfg(test)]
-    eprintln!("XMPDBG target={target:?} first={first:?} checked={:?} safely={safely} temp_allowed={temp_allowed}", disk.target(&first.to_string_lossy(), false));
+    // On Windows the sidecar's real path is in the long \?\ form, which the script's grants never
+    // name: each temporary name is checked, and compared, in its plain form.
+    let plain = |p: &Path| crate::cmd::findfiles::plain(p.to_path_buf());
+    let temp_allowed = disk.target(&plain(&first).to_string_lossy(), false).is_ok_and(|t| plain(&t) == plain(&first));
     // A safe update writes only through a temporary file.
     if safely && !temp_allowed {
         return Ok(error(WRITE_FAILED));
@@ -2065,7 +2066,7 @@ fn xmp_write(host: &Host, a: &[Data]) -> Result<Data, HostError> {
         // The temporary file takes a name no file or link has, so only the sidecar is replaced; when
         // none of the names is free the sidecar is left as it is.
         // Each name is checked against the places the run may write before it is made.
-        let allowed = |t: &Path| disk.target(&t.to_string_lossy(), false).is_ok_and(|r| r == t);
+        let allowed = |t: &Path| disk.target(&plain(t).to_string_lossy(), false).is_ok_and(|r| plain(&r) == plain(t));
         let new_file = |t: &Path| {
             let mut options = std::fs::OpenOptions::new();
             options.write(true).create_new(true);
