@@ -2051,6 +2051,8 @@ fn xmp_write(host: &Host, a: &[Data]) -> Result<Data, HostError> {
     let temp_name = |n: u32| target.with_file_name(format!(".{name}.{}.{n}.tmp", std::process::id()));
     let first = temp_name(0);
     let temp_allowed = disk.target(&first.to_string_lossy(), false).is_ok_and(|t| t == first);
+    #[cfg(test)]
+    eprintln!("XMPDBG target={target:?} first={first:?} checked={:?} safely={safely} temp_allowed={temp_allowed}", disk.target(&first.to_string_lossy(), false));
     // A safe update writes only through a temporary file.
     if safely && !temp_allowed {
         return Ok(error(WRITE_FAILED));
