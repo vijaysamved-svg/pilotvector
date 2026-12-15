@@ -1,6 +1,6 @@
 {
   "schema": "craft-nightly-release-policy/v3",
-  "repository": "storytold/pilotvector",
+  "repository": "vijaysamved-svg/pilotvector",
   "repository_id": 1398097510,
   "producer_workflow_id": 430275079,
   "producer_workflow_path": ".github/workflows/nightly.yml",
@@ -20,7 +20,7 @@
   "candidate_policy": {
     "schema": "craft-nightly-candidate-policy/v3",
     "epoch": "pilotvector-nightly-20261124",
-    "repository": "storytold/pilotvector",
+    "repository": "vijaysamved-svg/pilotvector",
     "branch": "main",
     "required_workflows": [
       {

@@ -14,7 +14,7 @@ section: graphics
 priority: optional
 maintainer: ${PILOTVECTOR_MAINTAINER}
 vendor: Learning Machines LLC
-homepage: https://github.com/storytold/vectorcraft
+homepage: https://github.com/vijaysamved-svg/pilotvector
 license: MIT OR Apache-2.0
 description: |-
   Open-source, native vector illustration app.

@@ -372,10 +372,10 @@ class NightlyEnabledCallers(unittest.TestCase):
     """Producer and signer run only in their exact context, for the reviewed manual actor."""
 
     GUARDS = {
-        "nightly.yml": "github.repository == 'storytold/pilotvector' && github.ref == 'refs/heads/main' && "
+        "nightly.yml": "github.repository == 'vijaysamved-svg/pilotvector' && github.ref == 'refs/heads/main' && "
                        "github.ref_type == 'branch' && (github.event_name == 'schedule' || "
                        "github.event_name == 'workflow_dispatch')",
-        "nightly-sign.yml": "github.repository == 'storytold/pilotvector' && github.event_name == 'workflow_dispatch' && "
+        "nightly-sign.yml": "github.repository == 'vijaysamved-svg/pilotvector' && github.event_name == 'workflow_dispatch' && "
                             "github.ref == 'refs/heads/nightly-signer' && github.ref_type == 'branch'",
     }
 
@@ -448,7 +448,7 @@ class NightlyInstalledPolicy(unittest.TestCase):
                     "max_artifact_bytes", "platforms"}
         self.assertEqual(set(self.policy), expected)
         self.assertEqual(self.policy["schema"], "craft-nightly-release-policy/v3")
-        self.assertEqual(self.policy["repository"], "storytold/pilotvector")
+        self.assertEqual(self.policy["repository"], "vijaysamved-svg/pilotvector")
         self.assertEqual(self.policy["release_branch"], SIGNER_BRANCH,
                          "the signer runs on its dedicated branch")
         self.assertIs(type(self.policy["repository_id"]), int)
@@ -486,7 +486,7 @@ class NightlyInstalledPolicy(unittest.TestCase):
         candidate = self.policy["candidate_policy"]
         self.assertEqual(set(candidate), {"schema", "epoch", "repository", "branch", "required_workflows", "sonar"})
         self.assertEqual(candidate["schema"], "craft-nightly-candidate-policy/v3")
-        self.assertEqual((candidate["repository"], candidate["branch"]), ("storytold/pilotvector", "main"))
+        self.assertEqual((candidate["repository"], candidate["branch"]), ("vijaysamved-svg/pilotvector", "main"))
         self.assertTrue(isinstance(candidate["epoch"], str) and 0 < len(candidate["epoch"]) <= 128)
         rows = candidate["required_workflows"]
         self.assertTrue(rows)
@@ -878,7 +878,7 @@ def dispatch_triggers(source):
 class NightlyDispatchTransport(unittest.TestCase):
     """The scheduled transport keeps its exact context guard and can only reach the signer branch."""
 
-    EXPECTED_GUARD = "github.repository == 'storytold/pilotvector' && github.event_name == 'workflow_run'"
+    EXPECTED_GUARD = "github.repository == 'vijaysamved-svg/pilotvector' && github.event_name == 'workflow_run'"
 
     def setUp(self):
         self.source = (ROOT / ".github/workflows/nightly-dispatch.yml").read_text()

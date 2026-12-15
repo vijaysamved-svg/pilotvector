@@ -425,7 +425,7 @@ one worker for each check and each run (`pilotvector_plugins::worker` describes 
 
 A manifest may list what the plug-in may do in `permissions`. `doc.read`, `doc.write` and `state` follow the
 capability model proposed for PilotPhoto plug-ins
-([storytold/pilotphoto#662](https://github.com/storytold/photocraft/issues/662)); the other names are PilotVector's own:
+([storytold/photocraft#662](https://github.com/storytold/photocraft/issues/662)); the other names are PilotVector's own:
 
 | Permission | Kinds | What it allows |
 |---|---|---|

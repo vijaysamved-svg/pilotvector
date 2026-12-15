@@ -9,7 +9,7 @@ schedule. The installed policy
 Its `producer_workflow_id` is the registration of `nightly.yml` on main, read with:
 
 ```bash
-gh api repos/storytold/pilotvector/actions/workflows/nightly.yml --jq .id
+gh api repos/vijaysamved-svg/pilotvector/actions/workflows/nightly.yml --jq .id
 ```
 
 The callers pass no platform secrets. The unsigned reusable caller's maximum OIDC/attestation
@@ -72,8 +72,8 @@ Read on 2026-11-24; re-read anything that may have moved before `nightly-signer`
 
 | Field | Value | Source |
 |---|---|---|
-| `repository_id` | `1398097510` | `gh api repos/storytold/pilotvector --jq .id` |
-| `producer_workflow_id` | `430275079` | `gh api repos/storytold/pilotvector/actions/workflows/nightly.yml --jq .id` |
+| `repository_id` | `1398097510` | `gh api repos/vijaysamved-svg/pilotvector --jq .id` |
+| `producer_workflow_id` | `430275079` | `gh api repos/vijaysamved-svg/pilotvector/actions/workflows/nightly.yml --jq .id` |
 | `producer_tooling_revision`, `signer_tooling_revision`, `producer_workflow_ref` | `be00e5cc…` (craft-common-actions #371 after #370, #369 and #364) | The callers' pin |
 | `manual_actors` / `automatic_signer_actors` | the five release managers / `[]` | release-managers team (id 19837241) members who can push; equals the producer caller's `manual-actors` |
 | `max_age_seconds`, `max_artifact_bytes` | `86400`, `2147483648` | Go-live checklist |

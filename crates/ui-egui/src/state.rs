@@ -1664,7 +1664,7 @@ pub(crate) const FONT_INSTALL_POLL: std::time::Duration = std::time::Duration::f
 mod tests {
     use super::*;
 
-    /// storytold/pilotvector#2719: 100% in the zoom field matches Actual Size when Display Print Size is on.
+    /// storytold/vectorcraft#2719: 100% in the zoom field matches Actual Size when Display Print Size is on.
     #[test]
     fn zoom_percent_honors_display_print_size_baseline() {
         let print = zoom_baseline(print_ppi(true, None));

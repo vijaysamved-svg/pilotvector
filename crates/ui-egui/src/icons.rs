@@ -248,7 +248,7 @@ mod tests {
     }
 
     /// Appearance (effects) and Pathfinder both lived in the icon column; they used the same
-    /// overlapping-squares motif (storytold/pilotvector#2681).
+    /// overlapping-squares motif (storytold/vectorcraft#2681).
     #[test]
     fn appearance_panel_icon_is_not_the_pathfinder_icon() {
         let appearance = String::from_utf8_lossy(include_bytes!("../../../assets/icons/dc-appearance.svg"));
@@ -257,7 +257,7 @@ mod tests {
         assert!(appearance.contains("<circle") && !pathfinder.contains("<circle"), "appearance should read as a list, not overlapping squares");
     }
 
-    // Regression test for storytold/pilotvector#9229: the Stroke panel's three cap icons looked
+    // Regression test for storytold/vectorcraft#9229: the Stroke panel's three cap icons looked
     // almost the same. The end-of-path line sat at a different x in Round, and the stroke bar was
     // as opaque as the line, so the line vanished where it crossed the bar.
     #[test]
