@@ -7591,7 +7591,10 @@ use pilotvector_doc::MAX_DEPTH;
 
 /// `f` on a thread with a 1 MB stack.
 fn on_a_small_stack(f: impl FnOnce() + Send + 'static) {
-    std::thread::Builder::new().stack_size(1 << 20).spawn(f).unwrap().join().unwrap();
+    // Windows (MSVC) test builds use larger stack frames than Linux, so the drawing at the depth cap needs more
+    // than 1 MB there; 4 MB is still small enough that a recursion the cap fails to stop overflows.
+    let size = if cfg!(windows) { 4 << 20 } else { 1 << 20 };
+    std::thread::Builder::new().stack_size(size).spawn(f).unwrap().join().unwrap();
 }
 
 /// Open `bytes` as the file `name`: an error, or a document within the cap that renders and
