@@ -19,7 +19,6 @@
 	About PilotVector	O PilotVectoru
 	Align to Path	Poravnaj s putanjom
 	Cut Path at Selected Anchor Points	Presijeci putanju na odabranim sidrenim tačkama
-	Join Our Discord	Pridružite se našem Discordu
 	Language	Jezik
 	UI Brightness	Svjetlina interfejsa
 	Dark	Tamno
@@ -4634,9 +4633,6 @@ effect	Regular	Obično
 	Vector illustration — fast, open, scriptable.	Vektorska ilustracija — brza, otvorena, skriptabilna.
 	Welcome to PilotVector	Dobro došli u PilotVector
 	DeskPilot website	Web stranica DeskPilota
-	Discord	Discord
-	Join our Discord	Pridružite nam se na Discordu
-	Join the DeskPilot community on Discord (discord.gg/deskpilot)	Pridružite se DeskPilot zajednici na Discordu (discord.gg/deskpilot)
 	Source code on GitHub	Izvorni kod na GitHubu
 	All Tools	Svi alati
 	Draw	Crtaj

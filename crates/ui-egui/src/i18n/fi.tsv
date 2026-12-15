@@ -34,7 +34,6 @@
 	About PilotVector	Tietoja PilotVectorista
 	Align to Path	Tasaa polkuun
 	Cut Path at Selected Anchor Points	Leikkaa polku valituista ankkuripisteistä
-	Join Our Discord	Liity Discordiimme
 	Language	Kieli
 	UI Brightness	Käyttöliittymän kirkkaus
 	Dark	Tumma
@@ -4653,9 +4652,6 @@ effect	Regular	Normaali
 	Vector illustration — fast, open, scriptable.	Vektorikuvitusta – nopea, avoin, skriptattava.
 	Welcome to PilotVector	Tervetuloa PilotVectoriin
 	DeskPilot website	DeskPilotin verkkosivusto
-	Discord	Discord
-	Join our Discord	Liity Discordiimme
-	Join the DeskPilot community on Discord (discord.gg/deskpilot)	Liity DeskPilot-yhteisöön Discordissa (discord.gg/deskpilot)
 	Source code on GitHub	Lähdekoodi GitHubissa
 	All Tools	Kaikki työkalut
 	Draw	Piirrä

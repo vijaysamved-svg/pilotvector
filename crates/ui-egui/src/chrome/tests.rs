@@ -452,7 +452,7 @@ fn the_app_bar_gives_up_its_right_hand_controls_in_order() {
     // The bar is the shell's title bar, which only the whole window's frame draws.
     let mut bar = Shown::new(app, egui::vec2(1600.0, 600.0), |app, ui| app.ui(ui));
     // In the order the bar gives them up; the search's name goes on with its chord.
-    // No Discord button: DeskPilot Studio has no community links.
+    // DeskPilot Studio has no community button.
     let controls = ["Search commands", "Choose a workspace"];
     let mut before: Option<Vec<bool>> = None;
     let mut search_widths = vec![];
@@ -547,7 +547,7 @@ fn the_app_bar_keeps_its_right_hand_controls_an_item_gap_apart() {
     });
     bar.frame(Vec::new()).frame(Vec::new());
     assert!(gap.get() > 0.0, "the item gap is read from the theme");
-    // No Discord button: DeskPilot Studio has no community links.
+    // DeskPilot Studio has no community button.
     let controls = ["Search commands", "Choose a workspace"];
     let rects: Vec<egui::Rect> = controls.iter().map(|c| bar.app_bar_control(c).unwrap_or_else(|| panic!("{c} shows")).rect).collect();
     for pair in rects.windows(2) {

@@ -52,8 +52,6 @@ const PALETTE: &str = "help.commandPalette";
 enum Trailing {
     /// The Safe Mode label, shown only in Safe Mode.
     Safe,
-    /// The community button.
-    Discord,
     /// The search icon that opens the command palette.
     Search,
     /// The workspace switcher.
@@ -62,14 +60,13 @@ enum Trailing {
 
 impl Trailing {
     /// The controls in the order they are drawn.
-    const SHOWN: [Trailing; 4] = [Trailing::Discord, Trailing::Search, Trailing::Safe, Trailing::Switcher];
+    const SHOWN: [Trailing; 3] = [Trailing::Search, Trailing::Safe, Trailing::Switcher];
 
-    /// The rank the bar gives it up in, lowest first: Discord, then the search. Each is also in a menu, so a hidden one
+    /// The rank the bar gives it up in, lowest first: the search. Each is also in a menu, so a hidden one
     /// goes nowhere. Safe Mode and the switcher always show.
     fn rank(self) -> Option<u8> {
         match self {
-            Trailing::Discord => Some(1),
-            Trailing::Search => Some(2),
+            Trailing::Search => Some(1),
             Trailing::Safe | Trailing::Switcher => None,
         }
     }
@@ -83,7 +80,6 @@ impl Trailing {
                     app.run("help.safeMode", json!({})).ok();
                 }
             }
-            Trailing::Discord => crate::community::discord_button(app, ui),
             // Named as production's search, not after the command's menu row.
             Trailing::Search => {
                 IconButton::command(IconId::new("search"), PALETTE).label(tl!("Search commands")).show(ui);
@@ -132,7 +128,7 @@ fn trailing(ui: &mut Ui, app: &mut PilotvectorApp) {
     });
 }
 
-/// The application bar, the body of the shell's title bar: brand mark, Home and menus, then Discord,
+/// The application bar, the body of the shell's title bar: brand mark, Home and menus, then
 /// the search and the workspace switcher at the end. The title bar draws
 /// the caption buttons and drags the window; it shows the title only while the menus are in the macOS
 /// menu bar, where the bar has the room the menus leave.

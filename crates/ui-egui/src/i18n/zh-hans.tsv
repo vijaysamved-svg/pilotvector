@@ -877,7 +877,6 @@ antiAlias	Sharp	锐利
 	Discard Empty Type	丢弃空文字
 	Discard Recovered Documents	丢弃已恢复的文档
 	Discard White Overprint in Output	输出时放弃白色叠印
-	Discord	Discord
 	Discretionary Hyphen	选择性连字号
 	Discretionary Ligatures	任意连字
 	Display All Blacks Accurately	准确显示所有黑色
@@ -1955,9 +1954,6 @@ file-filter	Templates	模板
 	Isolate Group	隔离编组
 	Italian	意大利语
 	Join	连接
-	Join Our Discord	加入 Discord
-	Join our Discord	加入我们的 Discord
-	Join the DeskPilot community on Discord (discord.gg/deskpilot)	在 Discord 加入 DeskPilot 社区 (discord.gg/deskpilot)
 	Join the lines of each paragraph	合并每个段落的行
 	Join Tool	连接工具
 	Justification…	对齐设置…

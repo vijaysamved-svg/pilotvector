@@ -904,7 +904,7 @@ fn not_mac() -> Platforms {
     Platforms::WINDOWS | Platforms::LINUX | Platforms::WEB
 }
 
-/// The application menu, shown on macOS only: About and Discord, and the Settings pages, Language
+/// The application menu, shown on macOS only: About, and the Settings pages, Language
 /// and Appearance the Mac layout places by their roles.
 fn app_menu() -> Vec<Node> {
     let settings: Vec<Node> = pilotvector_engine::cmd::prefscmds::PREF_CATEGORIES
