@@ -111,7 +111,7 @@ fn ui_color_wheel_errors_are_translated() {
         ("`view` must be wheel or box", &["wheel", "box"][..]),
         ("`channel` must be hue, saturation, brightness, red, green or blue", &["hue", "saturation", "brightness", "red", "green", "blue"][..]),
     ];
-    for code in ["de", "ja"] {
+    for code in ["de", "ko"] {
         let lang = crate::i18n::Lang::from_code(code).expect("registered");
         for (error, values) in errors {
             let shown = crate::i18n::message(lang, error);

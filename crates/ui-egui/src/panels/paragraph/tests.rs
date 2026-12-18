@@ -290,7 +290,7 @@ fn mojikumi_menu_offers_and_sets_every_predefined_set() {
     let keys: Vec<&str> = mojikumi_sets().iter().map(|s| s.2).collect();
     assert_eq!(keys, ["none", "yakumonoHankaku", "gyomatsuYakumonoHankaku", "gyomatsuYakumonoZenkaku", "yakumonoZenkaku", "lineEndHalf"]);
     use crate::i18n::LangExt as _;
-    for lang in [crate::i18n::Lang::EN, crate::i18n::Lang::from_code("ja").expect("ja registered")] {
+    for lang in [crate::i18n::Lang::EN, crate::i18n::Lang::from_code("ko").expect("ko registered")] {
         crate::i18n::set_current(lang);
         let labels: std::collections::BTreeSet<&str> = mojikumi_sets().iter().map(|s| s.0).collect();
         crate::i18n::set_current(crate::i18n::Lang::EN);

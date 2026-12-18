@@ -1,4 +1,4 @@
-# Ukrainian (uk) catalog. Same format as zh-hant.tsv: context <TAB> source <TAB> translation.
+# Ukrainian (uk) catalog. Same format as ko.tsv: context <TAB> source <TAB> translation.
 # Empty context = a plain UI string; @plural = one|few|many; @msg = a status/error template.
 #
 # Clean-room: translations of PilotVector's labels, reviewed against their English meaning.
@@ -5249,7 +5249,7 @@ liquify-list-end	{0}, {1}	{0} і {1}
 @msg	`{color}` is not a colour (#rrggbb or a preset name)	`{color}` не є кольором (#rrggbb або ім’ям набору)
 @msg	`{id}` has no envelope dialog	`{id}` не має діалогового вікна оболонки
 @msg	`{keep}` is not a side of this axis	`{keep}` не є стороною цієї осі
-@msg	`{key}` must be `auto` or a language code such as `en` or `zh-hant`	`{key}` має бути `auto` або кодом мови, наприклад `en` або `zh-hant`
+@msg	`{key}` must be `auto` or a language code such as `en` or `ko`	`{key}` має бути `auto` або кодом мови, наприклад `en` або `ko`
 @msg	`{key}` must be a #rrggbb color	`{key}` має бути кольором #rrggbb
 @msg	`{key}` must be a #rrggbb color or a layer color name	`{key}` має бути кольором #rrggbb або назвою кольору шару
 @msg	unknown Live Paint option `{key}`	невідомий параметр швидкої заливки `{key}`

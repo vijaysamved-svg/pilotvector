@@ -140,7 +140,7 @@ const ISSUE_MESSAGES: [&str; 17] = [
 #[test]
 fn every_issue_message_translates_in_every_complete_message_catalog() {
     for code in [
-        "cs", "de", "el", "es", "fr", "hi", "hu", "it", "ja", "ka", "ko", "pl", "pt-br", "ru", "sv", "uk", "vi", "zh-hans", "zh-hant", "fi", "tr",
+        "cs", "de", "el", "es", "fr", "hi", "hu", "it", "ka", "ko", "pl", "pt-br", "ru", "sv", "uk", "vi", "fi", "tr",
         "ca", "nl", "da",
     ] {
         let lang = crate::i18n::Lang::from_code(code).unwrap();

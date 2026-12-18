@@ -1,4 +1,4 @@
-# Indonesian (id) catalog. Same format as zh-hant.tsv:  context <TAB> source <TAB> translation
+# Indonesian (id) catalog. Same format as ko.tsv:  context <TAB> source <TAB> translation
 # (empty context = a plain UI string; `@id` = a command id; `@plural` = a single form, the count reading the same)
 #
 # Clean-room: written from the meaning of PilotVector's English labels in neutral, international
@@ -5770,7 +5770,7 @@ imageTrace	Outline	Kontur
 @msg	`{color}` is not a colour (#rrggbb or a preset name)	`{color}` bukan warna (#rrggbb atau nama preset)
 @msg	`{id}` has no envelope dialog	`{id}` tidak memiliki dialog amplop
 @msg	`{keep}` is not a side of this axis	`{keep}` bukan sisi dari sumbu ini
-@msg	`{key}` must be `auto` or a language code such as `en` or `zh-hant`	`{key}` harus `auto` atau kode bahasa seperti `en` atau `zh-hant`
+@msg	`{key}` must be `auto` or a language code such as `en` or `ko`	`{key}` harus `auto` atau kode bahasa seperti `en` atau `ko`
 @msg	`{key}` must be a #rrggbb colour	`{key}` harus berupa warna #rrggbb
 @msg	`{key}` must be a number	`{key}` harus berupa angka
 @msg	`{key}` must be a number, not {v}	`{key}` harus berupa angka, bukan {v}

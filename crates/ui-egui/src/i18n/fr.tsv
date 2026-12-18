@@ -1,4 +1,4 @@
-# French (fr) catalog. Same format as zh-hant.tsv:  context <TAB> source <TAB> translation
+# French (fr) catalog. Same format as ko.tsv:  context <TAB> source <TAB> translation
 # (empty context = a plain UI string; `@id` = a command id; `@plural` = "one|other" forms).
 #
 # Clean-room: written from the meaning of PilotVector's English labels in standard French, using the
@@ -5194,7 +5194,7 @@ liquify-list-end	{0}, {1}	{0} et {1}
 @msg	`{color}` is not a colour (#rrggbb or a preset name)	`{color}` n’est pas une couleur (#rrggbb ou un nom de paramètre prédéfini)
 @msg	`{id}` has no envelope dialog	`{id}` n’a pas de boîte de dialogue d’enveloppe
 @msg	`{keep}` is not a side of this axis	`{keep}` n’est pas un côté de cet axe
-@msg	`{key}` must be `auto` or a language code such as `en` or `zh-hant`	`{key}` doit être `auto` ou un code de langue comme `en` ou `zh-hant`
+@msg	`{key}` must be `auto` or a language code such as `en` or `ko`	`{key}` doit être `auto` ou un code de langue comme `en` ou `ko`
 @msg	`{key}` must be a #rrggbb color	`{key}` doit être une couleur #rrggbb
 @msg	`{key}` must be a #rrggbb color or a layer color name	`{key}` doit être une couleur #rrggbb ou le nom d’une couleur de calque
 @msg	unknown Live Paint option `{key}`	option de peinture dynamique inconnue `{key}`

@@ -1,4 +1,4 @@
-# Spanish (es) catalog. Same format as zh-hant.tsv:  context <TAB> source <TAB> translation
+# Spanish (es) catalog. Same format as ko.tsv:  context <TAB> source <TAB> translation
 # (empty context = a plain UI string; `@id` = a command id; `@plural` = "one|other" forms).
 #
 # Clean-room: written from the meaning of PilotVector's English labels in neutral, international
@@ -5237,7 +5237,7 @@ liquify-list-end	{0}, {1}	{0}, {1}
 @msg	`{color}` is not a colour (#rrggbb or a preset name)	`{color}` no es un color (#rrggbb o el nombre de un preajuste)
 @msg	`{id}` has no envelope dialog	`{id}` no tiene cuadro de diálogo de envolvente
 @msg	`{keep}` is not a side of this axis	`{keep}` no es un lado de este eje
-@msg	`{key}` must be `auto` or a language code such as `en` or `zh-hant`	`{key}` debe ser `auto` o un código de idioma como `en` o `zh-hant`
+@msg	`{key}` must be `auto` or a language code such as `en` or `ko`	`{key}` debe ser `auto` o un código de idioma como `en` o `ko`
 @msg	`{key}` must be a #rrggbb color	`{key}` debe ser un color #rrggbb
 @msg	`{key}` must be a #rrggbb color or a layer color name	`{key}` debe ser un color #rrggbb o el nombre de un color de capa
 @msg	unknown Live Paint option `{key}`	opción de pintura interactiva desconocida `{key}`

@@ -1,4 +1,4 @@
-# German (de) catalog. Same format as zh-hant.tsv:  context <TAB> source <TAB> translation
+# German (de) catalog. Same format as ko.tsv:  context <TAB> source <TAB> translation
 # (empty context = a plain UI string; `@id` = a command id; `@plural` = "one|other" forms).
 #
 # Clean-room: written from the meaning of PilotVector's English labels in standard German, using the
@@ -5127,7 +5127,7 @@ liquify-list-end	{0}, {1}	{0} und {1}
 @msg	`{color}` is not a colour (#rrggbb or a preset name)	`{color}` ist keine Farbe (#rrggbb oder ein Vorgabename)
 @msg	`{id}` has no envelope dialog	`{id}` hat kein Hüllendialogfeld
 @msg	`{keep}` is not a side of this axis	`{keep}` ist keine Seite dieser Achse
-@msg	`{key}` must be `auto` or a language code such as `en` or `zh-hant`	`{key}` muss `auto` oder ein Sprachcode wie `en` oder `zh-hant` sein
+@msg	`{key}` must be `auto` or a language code such as `en` or `ko`	`{key}` muss `auto` oder ein Sprachcode wie `en` oder `ko` sein
 @msg	`{key}` must be a #rrggbb color	`{key}` muss eine Farbe der Form #rrggbb sein
 @msg	`{key}` must be a #rrggbb color or a layer color name	`{key}` muss eine Farbe der Form #rrggbb oder der Name einer Ebenenfarbe sein
 @msg	unknown Live Paint option `{key}`	unbekannte Option für Interaktiv malen `{key}`

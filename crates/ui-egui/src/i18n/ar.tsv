@@ -1,4 +1,4 @@
-# Arabic (ar) catalog. Same format as zh-hant.tsv: context <TAB> source <TAB> translation
+# Arabic (ar) catalog. Same format as ko.tsv: context <TAB> source <TAB> translation
 # (empty context = a plain UI string; `@id` = a command id; `@plural` = 6 CLDR forms;
 # `@msg` = a status or error message).
 #

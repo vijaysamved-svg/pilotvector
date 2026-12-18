@@ -247,7 +247,7 @@ pub struct Prefs {
     pub large_tabs: bool,
     pub ui_scaling: f64,
     pub scale_cursor_with_ui: bool,
-    /// UI language: `auto` (follow the system locale) or a language code such as `en`, `zh-hant`.
+    /// UI language: `auto` (follow the system locale) or a language code such as `en`, `ko`.
     /// The list of languages belongs to the shell (`ui-egui` i18n); an unknown code reads as `auto`.
     pub interface_language: String,
     /// Windows and Linux: use the system's title bar and window buttons instead of the app bar

@@ -297,7 +297,7 @@ mod tests {
         [
             crate::i18n::Lang::EN,
             crate::i18n::Lang::from_code("de").expect("de registered"),
-            crate::i18n::Lang::from_code("ja").expect("ja registered"),
+            crate::i18n::Lang::from_code("ko").expect("ko registered"),
         ]
     }
 
@@ -321,10 +321,10 @@ mod tests {
             run("charStyle.apply", json!({"name": name, "id": text}));
         }
         run("charStyle.setAttrs", json!({"name": "Graphic Style “X”", "attrs": {"size": 30.0}}));
-        let ja = crate::i18n::Lang::from_code("ja").expect("ja registered");
-        crate::i18n::set_current(ja);
+        let ko = crate::i18n::Lang::from_code("ko").expect("ko registered");
+        crate::i18n::set_current(ko);
         let rows = names(&app);
-        let step = |template: &str, name: &str| crate::i18n::fmt(crate::i18n::tr(ja, template), &[("name", name)]);
+        let step = |template: &str, name: &str| crate::i18n::fmt(crate::i18n::tr(ko, template), &[("name", name)]);
         let apply = |name: &str| step("Apply {name}", name);
         let want = [
             step("Redefine Graphic Style “{name}”", "S"),
@@ -332,7 +332,7 @@ mod tests {
             apply("{name}"),
             apply("Apply"),
             apply("Brush"),
-            apply(crate::i18n::tr(ja, "[Normal Character Style]")),
+            apply(crate::i18n::tr(ko, "[Normal Character Style]")),
             step("Redefine {name}", "Graphic Style “X”"),
         ];
         assert!(rows.contains(&want[0]), "{rows:#?}");
@@ -352,8 +352,8 @@ mod tests {
             let plain_row = crate::i18n::has(lang, "Clean Up").then(|| crate::i18n::tr(lang, "Clean Up").to_string());
             assert_eq!(step_name(lang, "Clean Up"), plain_row.or(menu_row), "{}", lang.code());
         }
-        let ja = crate::i18n::Lang::from_code("ja").expect("ja registered");
-        assert_eq!(step_name(ja, "No Such Step"), None);
+        let ko = crate::i18n::Lang::from_code("ko").expect("ko registered");
+        assert_eq!(step_name(ko, "No Such Step"), None);
     }
 
     /// Every built-in effect has one name in each language checked: History (and Edit › Undo and Redo)

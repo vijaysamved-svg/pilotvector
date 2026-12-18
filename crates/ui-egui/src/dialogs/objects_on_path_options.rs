@@ -81,7 +81,7 @@ fn compact_objects_on_path_options_pivot_rotate_reset_and_save() {
     crate::testing::wait_for_cjk_fonts();
     let screen = Rect::from_min_size(Pos2::ZERO, vec2(800.0, 500.0));
     let mut untranslated = Vec::new();
-    for lang in ["en", "de", "fr", "ja"] {
+    for lang in ["en", "de", "fr", "ko"] {
         let mut app = crate::testing::windowed(PilotvectorApp::new(Session::new(), Default::default()));
         app.session.prefs.interface_language = lang.into();
         app.run("file.new", json!({"width": 400, "height": 300})).unwrap();

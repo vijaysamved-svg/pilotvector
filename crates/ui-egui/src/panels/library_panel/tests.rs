@@ -18,7 +18,7 @@ fn app() -> PilotvectorApp {
 fn the_swatch_libraries_footer_button_uses_the_interface_language() {
     use craft::ui::testing::Fixture;
 
-    for (locale, label) in [("en", "Swatch Libraries Menu"), ("de", "Menü „Farbfeldbibliotheken“"), ("ja", "スウォッチライブラリメニュー")]
+    for (locale, label) in [("en", "Swatch Libraries Menu"), ("de", "Menü „Farbfeldbibliotheken“"), ("ko", "견본 라이브러리 메뉴")]
     {
         let mut app = app();
         app.session.prefs.interface_language = locale.into();

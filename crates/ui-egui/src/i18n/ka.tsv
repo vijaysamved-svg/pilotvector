@@ -1,4 +1,4 @@
-# Georgian (ka) catalog. Same format as zh-hant.tsv:  context <TAB> source <TAB> translation
+# Georgian (ka) catalog. Same format as ko.tsv:  context <TAB> source <TAB> translation
 # (empty context = a plain UI string; `@id` = a command id; `@plural` = "one|other" forms).
 #
 # Clean-room: every entry is written from the meaning of PilotVector's English label, following
@@ -7026,7 +7026,7 @@ font-technology	Variable	ცვლადი
 @msg	`{color}` is not a colour (#rrggbb or a preset name)	`{color}` ფერი არ არის (#rrggbb ან პრესეტის სახელი)
 @msg	`{id}` has no envelope dialog	`{id}`-ს გარსის დიალოგი არ აქვს
 @msg	`{keep}` is not a side of this axis	`{keep}` ამ ღერძის მხარე არ არის
-@msg	`{key}` must be `auto` or a language code such as `en` or `zh-hant`	`{key}` უნდა იყოს `auto` ან ენის კოდი, მაგალითად `en` ან `zh-hant`
+@msg	`{key}` must be `auto` or a language code such as `en` or `ko`	`{key}` უნდა იყოს `auto` ან ენის კოდი, მაგალითად `en` ან `ko`
 @msg	`{key}` must be a #rrggbb colour	`{key}` უნდა იყოს #rrggbb ფერი
 @msg	`{key}` must be a number	`{key}` უნდა იყოს რიცხვი
 @msg	`{key}` must be a number, not {v}	`{key}` უნდა იყოს რიცხვი და არა {v}

@@ -653,10 +653,10 @@ fn undo_and_redo_name_the_step_as_the_history_panel_does() {
     app.run("edit.undo", json!({})).unwrap();
     assert_eq!(shown(&mut app, "edit.redo"), step(fr, "Redo {name}", &feather));
     // Japanese names a rectangle in other words than English.
-    let ja = crate::i18n::Lang::from_code("ja").expect("ja registered");
-    crate::i18n::set_current(ja);
-    let rectangle = crate::panels::history::step_name(ja, "Rectangle").unwrap_or_else(|| "Rectangle".to_string());
-    assert_eq!(shown(&mut app, "edit.undo"), step(ja, "Undo {name}", &rectangle), "a step with a plain row");
+    let ko = crate::i18n::Lang::from_code("ko").expect("ko registered");
+    crate::i18n::set_current(ko);
+    let rectangle = crate::panels::history::step_name(ko, "Rectangle").unwrap_or_else(|| "Rectangle".to_string());
+    assert_eq!(shown(&mut app, "edit.undo"), step(ko, "Undo {name}", &rectangle), "a step with a plain row");
     crate::i18n::set_current(crate::i18n::Lang::EN);
     assert_eq!(shown(&mut app, "edit.redo"), "Redo Feather");
 }
@@ -1127,11 +1127,11 @@ fn undo_and_redo_name_a_style_step_around_the_style_name() {
     let text = app.run("text.create", json!({"x": 0, "y": 40, "text": "Hello"})).unwrap()["id"].clone();
     app.run("charStyle.new", json!({"name": "Brush"})).unwrap();
     app.run("charStyle.apply", json!({"name": "Brush", "id": text})).unwrap();
-    let ja = crate::i18n::Lang::from_code("ja").expect("ja registered");
-    crate::i18n::set_current(ja);
+    let ko = crate::i18n::Lang::from_code("ko").expect("ko registered");
+    crate::i18n::set_current(ko);
     let step = |template: &str| {
-        let applied = crate::i18n::fmt(crate::i18n::tr(ja, "Apply {name}"), &[("name", "Brush")]);
-        crate::i18n::fmt(crate::i18n::tr(ja, template), &[("name", &applied)])
+        let applied = crate::i18n::fmt(crate::i18n::tr(ko, "Apply {name}"), &[("name", "Brush")]);
+        crate::i18n::fmt(crate::i18n::tr(ko, template), &[("name", &applied)])
     };
     assert_eq!(display_label(&app, "edit.undo", "Undo"), step("Undo {name}"));
     app.run("edit.undo", json!({})).unwrap();

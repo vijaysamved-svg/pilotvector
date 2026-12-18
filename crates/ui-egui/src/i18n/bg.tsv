@@ -1,4 +1,4 @@
-# Bulgarian (bg) catalog. Same format as zh-hant.tsv:  context <TAB> source <TAB> translation
+# Bulgarian (bg) catalog. Same format as ko.tsv:  context <TAB> source <TAB> translation
 # (empty context = a plain UI string; `@id` = a command id; `@plural` = "one|other" English forms,
 # translated as two Bulgarian forms "one|other"; see `plural` in i18n.rs).
 #
@@ -5043,7 +5043,7 @@ axis	Both	И двете
 @msg	`{color}` is not a colour (#rrggbb or a preset name)	`{color}` не е цвят (#rrggbb или име на предварителна настройка)
 @msg	`{id}` has no envelope dialog	`{id}` няма диалогов прозорец за обвивка
 @msg	`{keep}` is not a side of this axis	`{keep}` не е страна на тази ос
-@msg	`{key}` must be `auto` or a language code such as `en` or `zh-hant`	`{key}` трябва да бъде `auto` или езиков код като `en` или `zh-hant`
+@msg	`{key}` must be `auto` or a language code such as `en` or `ko`	`{key}` трябва да бъде `auto` или езиков код като `en` или `ko`
 @msg	`{key}` must be a #rrggbb color	`{key}` трябва да бъде цвят във формат #rrggbb
 @msg	`{key}` must be a #rrggbb color or a layer color name	`{key}` трябва да бъде цвят във формат #rrggbb или име на цвят на слой
 @msg	unknown Live Paint option `{key}`	неизвестна опция за динамично оцветяване `{key}`

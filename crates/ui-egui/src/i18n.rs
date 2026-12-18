@@ -1,12 +1,12 @@
 //! UI localisation. Strings in code stay English and are the default lookup keys; a per-language
-//! catalog (`*.tsv`, see `zh-hant.tsv` for the format) maps them to display text at render time.
+//! catalog (`*.tsv`, see `ko.tsv` for the format) maps them to display text at render time.
 //! Command ids, menu paths used for logic, the control channel, the CLI and MCP never see
 //! translated text, so agents and scripts are unaffected. A string without a translation is shown
 //! in English. The catalogs are read by `craft-i18n`; this module is the app's face on it.
 //!
 //! # Adding a language
-//! 1. Add `xx.tsv` next to `zh-hant.tsv` (copy its header; translate from the *meaning* of the
-//!    English text, clean-room, see `zh-hant.tsv`), with an `@id` row `language.name` holding the
+//! 1. Add `xx.tsv` next to `ko.tsv` (copy its header; translate from the *meaning* of the
+//!    English text, clean-room, see `ko.tsv`), with an `@id` row `language.name` holding the
 //!    language's name in itself.
 //! 2. Add one entry to [`EMBEDDED`].
 //!
@@ -44,7 +44,6 @@ static EMBEDDED: &Embedded = &[
     ("hi", "", include_str!("i18n/hi.tsv")),
     ("gu", "", include_str!("i18n/gu.tsv")),
     ("el", "", include_str!("i18n/el.tsv")),
-    ("ja", "", include_str!("i18n/ja.tsv")),
     ("ko", "", include_str!("i18n/ko.tsv")),
     ("vi", "", include_str!("i18n/vi.tsv")),
     ("cs", "", include_str!("i18n/cs.tsv")),
@@ -61,8 +60,6 @@ static EMBEDDED: &Embedded = &[
     ("pl", "", include_str!("i18n/pl.tsv")),
     ("sv", "", include_str!("i18n/sv.tsv")),
     ("pt-br", "", include_str!("i18n/pt-br.tsv")),
-    ("zh-hant", "", include_str!("i18n/zh-hant.tsv")),
-    ("zh-hans", "", include_str!("i18n/zh-hans.tsv")),
     ("nl", "", include_str!("i18n/nl.tsv")),
     ("da", "", include_str!("i18n/da.tsv")),
     ("id", "", include_str!("i18n/id.tsv")),
@@ -111,7 +108,7 @@ fn offered() -> &'static [Lang] {
 
 /// What the app asks of a [`Lang`] besides what `craft-i18n` gives it.
 pub trait LangExt: Sized {
-    /// The language's code, lowercase BCP 47 (`ja`, `zh-hant`, `pt-br`). Also the
+    /// The language's code, lowercase BCP 47 (`ko`, `pt-br`). Also the
     /// `interfaceLanguage` value.
     fn code(self) -> &'static str;
     /// The language's name in itself, shown in the Preferences dropdown.
@@ -266,8 +263,7 @@ pub fn replace_words() -> craft::dialogs::service::ReplaceWords {
 }
 
 /// `label`, already in the current language, followed by a field label's colon as the current
-/// language writes it (its catalog row for ":"): French puts a no-break space before the colon, and
-/// Chinese and Japanese write a full-width colon.
+/// language writes it (its catalog row for ":"): French puts a no-break space before the colon.
 pub fn colon(label: &str) -> String {
     format!("{label}{}", t(":"))
 }

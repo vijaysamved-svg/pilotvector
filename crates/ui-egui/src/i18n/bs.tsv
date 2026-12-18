@@ -1,4 +1,4 @@
-# Bosnian (bs) catalog, Latin script, Ijekavian. Same format as zh-hant.tsv:  context <TAB> source <TAB> translation
+# Bosnian (bs) catalog, Latin script, Ijekavian. Same format as ko.tsv:  context <TAB> source <TAB> translation
 # (empty context = a plain UI string; `@id` = a command id; `@plural` = "one|few|other" forms).
 #
 # Clean-room: every entry is written from the meaning of PilotVector's English label, in standard
@@ -5257,7 +5257,7 @@ imageTrace	Outline	Obris
 @msg	`{color}` is not a colour (#rrggbb or a preset name)	`{color}` nije boja (#rrggbb ili naziv predloška)
 @msg	`{id}` has no envelope dialog	`{id}` nema dijalog omotnice
 @msg	`{keep}` is not a side of this axis	`{keep}` nije strana ove ose
-@msg	`{key}` must be `auto` or a language code such as `en` or `zh-hant`	`{key}` mora biti `auto` ili kod jezika poput `en` ili `zh-hant`
+@msg	`{key}` must be `auto` or a language code such as `en` or `ko`	`{key}` mora biti `auto` ili kod jezika poput `en` ili `ko`
 @msg	`{key}` must be a #rrggbb color	`{key}` mora biti boja #rrggbb
 @msg	`{key}` must be a #rrggbb colour	`{key}` mora biti boja #rrggbb
 @msg	`{key}` must be a number	`{key}` mora biti broj

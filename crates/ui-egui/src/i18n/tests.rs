@@ -1,6 +1,6 @@
 use super::*;
 
-const ZH: fn() -> Lang = || lang("zh-hant");
+const KO: fn() -> Lang = || lang("ko");
 
 /// The language with `code`.
 fn lang(code: &str) -> Lang {
@@ -20,7 +20,6 @@ const TERMS: &[(&str, &str, &str, &str)] = &[
     ("hi", "", "Save As…", "सेव ऐज़…"),
     ("hi", "", "Path", "पाथ"),
     ("hi", "", "Selection", "सिलेक्शन"),
-    ("zh-hant", "", "Layers", "圖層"),
     ("el", "", "Knockout Group", "Ομάδα διάτρησης"),
     ("el", "", "Page Knockout Group", "Ομάδα διάτρησης σελίδας"),
     ("el", "", "Clip Group", "Ομάδα αποκοπής"),
@@ -30,12 +29,8 @@ const TERMS: &[(&str, &str, &str, &str)] = &[
     ("pl", "", "Line Art and Text Resolution:", "Rozdzielczość grafiki liniowej i tekstu:"),
     ("uk", "", "Color Library", "Бібліотека кольорів"),
     ("uk", "", "Color Library…", "Бібліотека кольорів…"),
-    // A field label's colon: French puts a no-break space before it, Chinese and Japanese write a
-    // full-width colon.
+    // A field label's colon: French puts a no-break space before it.
     ("fr", "", ":", "\u{a0}:"),
-    ("zh-hans", "", ":", "："),
-    ("zh-hant", "", ":", "："),
-    ("ja", "", ":", "："),
 ];
 
 /// A language's rows name a concept with the term its glossary gives it, whatever the English
@@ -197,9 +192,9 @@ fn arabic_plural_rule_and_catalog_infrastructure() {
 
 #[test]
 fn current_language_is_a_frame_setting() {
-    set_current(ZH());
-    assert_eq!(current(), ZH());
-    assert_eq!(t("Layers"), "圖層");
+    set_current(KO());
+    assert_eq!(current(), KO());
+    assert_eq!(t("Layers"), "레이어");
     set_current(Lang::EN);
     assert_eq!(current(), Lang::EN);
     assert_eq!(t("Layers"), "Layers");
@@ -209,7 +204,7 @@ fn current_language_is_a_frame_setting() {
 /// another thread (by a test running beside this one) leaves this thread's text in English.
 #[test]
 fn a_language_set_by_another_test_leaves_this_one_in_english() {
-    std::thread::spawn(|| set_current(ZH())).join().unwrap();
+    std::thread::spawn(|| set_current(KO())).join().unwrap();
     assert_eq!(current(), Lang::EN);
     assert_eq!(t("Layers"), "Layers");
 }
@@ -279,9 +274,8 @@ fn message_translations_keep_their_english_edges() {
     assert!(wrong.is_empty(), "{} message translations add whitespace at an edge:\n{}", wrong.len(), wrong.join("\n"));
 }
 
-/// The engine learns the language the UI is drawn in each frame: new type takes the Japanese
-/// defaults while it is Japanese (#432). A Japanese frame draws in Japanese on this test's thread
-/// only: the tests running beside it on other threads still draw in English.
+/// The engine learns the language the UI is drawn in each frame. A Korean frame draws in Korean on
+/// this test's thread only: the tests running beside it on other threads still draw in English.
 #[test]
 fn the_engine_follows_the_interface_language() {
     let mut app = crate::PilotvectorApp::new(pilotvector_engine::Session::new(), crate::Services::default());
@@ -292,11 +286,11 @@ fn the_engine_follows_the_interface_language() {
     frame(&mut app);
     assert_eq!(app.session.ui_language.as_deref(), Some("en"), "tests resolve `auto` to English");
     assert!(!app.session.japanese_interface());
-    app.session.prefs.interface_language = "ja".into();
+    app.session.prefs.interface_language = "ko".into();
     frame(&mut app);
-    assert_eq!(app.session.ui_language.as_deref(), Some("ja"));
-    assert!(app.session.japanese_interface());
-    assert_eq!(current().code(), "ja");
+    assert_eq!(app.session.ui_language.as_deref(), Some("ko"));
+    assert!(!app.session.japanese_interface(), "no Japanese interface");
+    assert_eq!(current().code(), "ko");
     // A test running beside this one on another thread still draws in English.
     assert_eq!(std::thread::spawn(|| (current(), t("Layers"))).join().unwrap(), (Lang::EN, "Layers"));
     // With the preference back on `auto`, the next frame hands the engine `en` again.
@@ -314,15 +308,15 @@ fn language_command_sets_the_preference() {
     use crate::menus::{checked, run_ui_command};
     let mut app = crate::PilotvectorApp::new(pilotvector_engine::Session::new(), crate::Services::default());
     assert_eq!(checked(&app, "app.language", &serde_json::json!({"lang": "auto"})), Some(true));
-    run_ui_command(&mut app, "app.language", &serde_json::json!({"lang": "ja"})).unwrap().unwrap();
-    assert_eq!(app.session.prefs.interface_language, "ja");
-    assert_eq!(app.ui_language(), Lang::from_code("ja").unwrap());
-    assert_eq!(checked(&app, "app.language", &serde_json::json!({"lang": "ja"})), Some(true));
+    run_ui_command(&mut app, "app.language", &serde_json::json!({"lang": "ko"})).unwrap().unwrap();
+    assert_eq!(app.session.prefs.interface_language, "ko");
+    assert_eq!(app.ui_language(), Lang::from_code("ko").unwrap());
+    assert_eq!(checked(&app, "app.language", &serde_json::json!({"lang": "ko"})), Some(true));
     assert_eq!(checked(&app, "app.language", &serde_json::json!({"lang": "auto"})), Some(false));
-    assert_eq!(checked(&app, "app.language", &serde_json::json!({"lang": "zh-hant"})), Some(false));
+    assert_eq!(checked(&app, "app.language", &serde_json::json!({"lang": "de"})), Some(false));
     let err = run_ui_command(&mut app, "app.language", &serde_json::json!({"lang": "xx"})).unwrap().unwrap_err();
-    assert!(err.contains("auto") && err.contains("zh-hant"), "{err}");
-    assert_eq!(app.session.prefs.interface_language, "ja");
+    assert!(err.contains("auto") && err.contains("ko"), "{err}");
+    assert_eq!(app.session.prefs.interface_language, "ko");
     run_ui_command(&mut app, "app.language", &serde_json::json!({"lang": "auto"})).unwrap().unwrap();
     assert_eq!(app.session.prefs.interface_language, "auto");
     assert_eq!(checked(&app, "app.language", &serde_json::json!({"lang": "auto"})), Some(true));
@@ -842,10 +836,10 @@ fn dump_source_strings() {
 }
 
 /// Languages whose catalogs leave [`MENU_KEEP_AS_IS`] in English.
-const KEEPS_MENU_NAMES: [&str; 20] =
-    ["cs", "de", "el", "es", "fr", "hi", "hu", "it", "ja", "ka", "ko", "pl", "pt-br", "ru", "sv", "uk", "vi", "fi", "tr", "ca"];
+const KEEPS_MENU_NAMES: [&str; 19] =
+    ["cs", "de", "el", "es", "fr", "hi", "hu", "it", "ka", "ko", "pl", "pt-br", "ru", "sv", "uk", "vi", "fi", "tr", "ca"];
 
-/// Menu labels the menu-complete catalogs (Czech, German, Spanish, Italian, Japanese, Brazilian Portuguese) show as they are: the product name, a format name, the built-in workspace
+/// Menu labels the menu-complete catalogs (Czech, German, Spanish, Italian, Brazilian Portuguese) show as they are: the product name, a format name, the built-in workspace
 /// names and the perspective grid presets (names, shown untranslated wherever else they appear).
 /// Each language's own name in the Language menu is left alone too.
 const MENU_KEEP_AS_IS: &[&str] = &[
@@ -2037,7 +2031,7 @@ fn command_ids(s: &str) -> Vec<&str> {
 /// Languages whose catalogs translate status and error messages; [`untranslated_report`] lists
 /// the messages each one lacks.
 const COMPLETE_MESSAGES: &[&str] = &[
-    "cs", "de", "el", "es", "fr", "hi", "hu", "it", "ja", "ka", "ko", "pl", "pt-br", "ru", "sv", "uk", "vi", "zh-hans", "zh-hant", "fi", "tr", "ca",
+    "cs", "de", "el", "es", "fr", "hi", "hu", "it", "ka", "ko", "pl", "pt-br", "ru", "sv", "uk", "vi", "fi", "tr", "ca",
     "nl", "da", "id", "bg",
 ];
 

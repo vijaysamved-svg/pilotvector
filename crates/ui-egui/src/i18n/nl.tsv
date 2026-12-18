@@ -1,4 +1,4 @@
-# Dutch (nl) catalog. Same format as zh-hant.tsv:  context <TAB> source <TAB> translation
+# Dutch (nl) catalog. Same format as ko.tsv:  context <TAB> source <TAB> translation
 # (empty context = a plain UI string; `@id` = a command id; `@plural` = "one|other" forms)
 #
 # Clean-room: written from the meaning of PilotVector's English labels in neutral, international
@@ -5772,7 +5772,7 @@ imageTrace	Outline	Contour
 @msg	`{color}` is not a colour (#rrggbb or a preset name)	`{color}` is geen kleur (#rrggbb of een voorinstellingsnaam)
 @msg	`{id}` has no envelope dialog	`{id}` heeft geen omslagdialoogvenster
 @msg	`{keep}` is not a side of this axis	`{keep}` is geen zijde van deze as
-@msg	`{key}` must be `auto` or a language code such as `en` or `zh-hant`	`{key}` moet `auto` zijn of een taalcode zoals `en` of `zh-hant`
+@msg	`{key}` must be `auto` or a language code such as `en` or `ko`	`{key}` moet `auto` zijn of een taalcode zoals `en` of `ko`
 @msg	`{key}` must be a #rrggbb colour	`{key}` moet een #rrggbb-kleur zijn
 @msg	`{key}` must be a number	`{key}` moet een getal zijn
 @msg	`{key}` must be a number, not {v}	`{key}` moet een getal zijn, niet {v}

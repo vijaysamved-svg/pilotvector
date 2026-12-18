@@ -1,5 +1,14 @@
-# Korean (ko) catalog. Same format as zh-hant.tsv:  context <TAB> source <TAB> translation
-# (empty context = a plain UI string; `@id` = a command id; `@plural` = "one|other" forms).
+# Korean (ko) catalog. Columns, separated by a TAB:  context <TAB> source <TAB> translation
+#
+#   context  empty                a plain UI string; `source` is the English text in the code
+#            @id                  a command id (e.g. file.saveAs): wins over the English text for
+#                                 that menu item, so one id can read differently from its twin
+#            @plural              `source` is "one|other" (English forms); Korean has one form, so
+#                                 the translation is a single string (see `plural` in i18n.rs)
+#            anything else        a disambiguating context passed to `tr_ctx`
+#   escapes  \n  \t  \\  inside a column. `{name}` placeholders must appear in both columns.
+#            In @msg rows a literal brace is written {{ or }}, as in a Rust format string.
+#   lines starting with # and blank lines are ignored.
 #
 # Clean-room: written from the meaning of PilotVector's English labels in ordinary Korean
 # vocabulary; no other application's Korean localisation was copied. AI-drafted; native review welcome.
@@ -5236,7 +5245,7 @@ variable-list-end	{0}, {1}	{0} 및 {1}
 @msg	the document has no patterns	문서에 패턴이 없습니다
 @msg	no artboard	아트보드가 없습니다
 @msg	installing from a path is not available on the web; pass the module as `dataBase64`	웹에서는 경로로 설치할 수 없습니다. 모듈을 `dataBase64`로 전달하세요
-@msg	`{key}` must be `auto` or a language code such as `en` or `zh-hant`	`{key}`은(는) `auto` 또는 `en`, `zh-hant` 같은 언어 코드여야 합니다
+@msg	`{key}` must be `auto` or a language code such as `en` or `ko`	`{key}`은(는) `auto` 또는 `en`, `ko` 같은 언어 코드여야 합니다
 @msg	`{key}` must be a #rrggbb color	`{key}`은(는) #rrggbb 색상이어야 합니다
 @msg	`{key}` must be a #rrggbb color or a layer color name	`{key}`은(는) #rrggbb 색상이나 레이어 색상 이름이어야 합니다
 @msg	unknown Live Paint option `{key}`	알 수 없는 라이브 페인트 옵션 `{key}`

@@ -1,4 +1,4 @@
-# Catalan (ca) catalog. Same format as zh-hant.tsv: context <TAB> source <TAB> translation
+# Catalan (ca) catalog. Same format as ko.tsv: context <TAB> source <TAB> translation
 # (empty context = a plain UI string; `@id` = a command id; `@plural` = "one|other" forms;
 # `@msg` = a status or error message).
 #
@@ -6239,7 +6239,7 @@ digits	Malayalam	Malaiàlam
 @msg	`{keep}` is not a side of this axis	`{keep}` no és un costat d’aquest eix
 @msg	`{key}: {top}` and `options.{key}: {inner}` disagree: give the option once	`{key}: {top}` i `options.{key}: {inner}` no coincideixen: doneu l’opció una sola vegada
 @msg	`{key}` must be [x, y, width, height]: four finite numbers, width and height not negative	`{key}` ha de ser [x, y, width, height]: quatre nombres finits, amb amplada i alçada no negatives
-@msg	`{key}` must be `auto` or a language code such as `en` or `zh-hant`	`{key}` ha de ser `auto` o un codi d’idioma com `en` o `zh-hant`
+@msg	`{key}` must be `auto` or a language code such as `en` or `ko`	`{key}` ha de ser `auto` o un codi d’idioma com `en` o `ko`
 @msg	`{key}` must be a #rrggbb color	`{key}` ha de ser un color #rrggbb
 @msg	`{key}` must be a #rrggbb color or a layer color name	`{key}` ha de ser un color #rrggbb o el nom d’un color de capa
 @msg	unknown Live Paint option `{key}`	opció de pintura interactiva desconeguda `{key}`

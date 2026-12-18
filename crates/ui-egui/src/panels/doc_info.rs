@@ -1043,7 +1043,6 @@ mod tests {
             ]
         );
         assert_eq!(in_lang("ru", &grid), "Повтор сеткой, 500 строк × 500 столбцов, 125000 экземпляров");
-        assert_eq!([1, 2].map(|n| in_lang("ja", &radial(n))), ["ラジアルリピート、インスタンス 1 個", "ラジアルリピート、インスタンス 2 個"]);
         // A full grid shows its rows and columns alone; an unknown kind is shown as `document.info` gives it.
         assert_eq!(in_lang("de", &json!({"type": "grid", "rows": 1, "cols": 3, "instances": 3})), "Rasterwiederholung, 1 Zeile × 3 Spalten");
         assert_eq!(repeat_value(&json!({"type": "spiral", "instances": 2})), None);

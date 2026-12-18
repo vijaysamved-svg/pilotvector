@@ -762,45 +762,6 @@ fn alt_clicking_new_character_style_asks_for_its_name() {
     assert_eq!(text_editing(&app), Some((id, 3, 5)), "the Type selection stays");
 }
 
-#[test]
-fn new_character_style_without_selection_uses_japanese_defaults() {
-    let mut app = PilotvectorApp::new(pilotvector_engine::Session::new(), Default::default());
-    let ctx = ui_context();
-    app.ui_ctx = Some(ctx.clone());
-    app.session.prefs.interface_language = "ja".into();
-    app.run("file.new", json!({"width": 300, "height": 200})).unwrap();
-    assert!(app.session.japanese_interface());
-
-    for (name, size) in [("Default", None), ("Edited", Some(18))] {
-        act(&mut app, Kind::Char, TextStyleAction::new_style(false, true));
-        assert_eq!(fields_of(&app, "newTextStyle").unwrap()["charAlign"], "emBoxCenter");
-        let mut fields = vec![("name", json!(name))];
-        if let Some(size) = size {
-            fields.push(("size", json!(f64::from(size))));
-        }
-        answer(&mut app, "newTextStyle", &fields, true);
-        let style = app.session.doc().unwrap().doc.char_styles.iter().find(|style| style.name == name).unwrap();
-        assert_eq!(style.attrs.get("charAlign"), Some(&json!("emBoxCenter")));
-        assert_eq!(style.attrs.get("size").cloned(), size.map(|value| json!(f64::from(value))));
-    }
-    act(&mut app, Kind::Char, TextStyleAction::new_style(false, true));
-    let id = open_dialogs(&app).into_iter().find(|d| d.key.as_deref() == Some("newTextStyle")).map(|d| d.id).unwrap();
-    app.dialogs().unwrap().with(|host| {
-        host.set_json_field(&ctx, id, "tab", json!("basic")).unwrap();
-        host.reset_by_id(&ctx, id);
-    });
-    assert_ne!(fields_of(&app, "newTextStyle").unwrap().get("charAlign"), Some(&json!("emBoxCenter")), "Reset Panel drops charAlign");
-    answer(&mut app, "newTextStyle", &[], false);
-
-    let defaults = pilotvector_engine::cmd::textstyles::default_new_style_attrs(&app.session, true);
-    act(&mut app, Kind::Para, TextStyleAction::new_style(false, true));
-    let edited = app.dialogs().unwrap().with(|host| host.get_mut::<crate::dialogs::new_text_style::NewTextStyle>().map(|d| d.edited()));
-    assert_eq!(edited, Some(Ok(defaults.clone())), "the dialog opens with the paragraph defaults");
-    confirm_new(&mut app, "Lead");
-    let style = app.session.doc().unwrap().doc.para_styles.iter().find(|style| style.name == "Lead").unwrap();
-    assert_eq!(style.attrs, defaults, "the new style has the paragraph defaults for the interface language");
-}
-
 /// The panel highlights the style the dialog made once its own `show` pass runs; the other kind's
 /// pass leaves it pending.
 #[test]

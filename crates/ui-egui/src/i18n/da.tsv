@@ -1,4 +1,4 @@
-# Danish (da) catalog. Same format as zh-hant.tsv:  context <TAB> source <TAB> translation
+# Danish (da) catalog. Same format as ko.tsv:  context <TAB> source <TAB> translation
 # (empty context = a plain UI string; `@id` = a command id; `@plural` = "one|other" forms)
 #
 # Clean-room: written from the meaning of PilotVector's English labels in neutral, international
@@ -7910,7 +7910,7 @@ imageTrace	Outline	Kontur
 @msg	`{color}` is not a colour (#rrggbb or a preset name)	`{color}` er ikke en farve (#rrggbb eller et forudindstillingsnavn)
 @msg	`{id}` has no envelope dialog	`{id}` har ingen konvolutdialog
 @msg	`{keep}` is not a side of this axis	`{keep}` er ikke en side af denne akse
-@msg	`{key}` must be `auto` or a language code such as `en` or `zh-hant`	`{key}` skal være `auto` eller en sprogkode som `en` eller `zh-hant`
+@msg	`{key}` must be `auto` or a language code such as `en` or `ko`	`{key}` skal være `auto` eller en sprogkode som `en` eller `ko`
 @msg	`{key}` must be a #rrggbb colour	`{key}` skal være en #rrggbb-farve
 @msg	`{key}` must be a number	`{key}` skal være et tal
 @msg	`{key}` must be a number, not {v}	`{key}` skal være et tal, ikke {v}

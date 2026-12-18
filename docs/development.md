@@ -258,7 +258,7 @@ review is pending; see [Hindi terminology and checks](localization-hi.md).
 
 Strings in code stay English and are the default lookup keys. `crates/ui-egui/src/i18n` maps them to display
 text at render time from one catalog per language (`i18n/<code>.tsv`; the format is documented in the header of
-`zh-hant.tsv`). Command ids, menu paths used for logic, `ui.menu.list`, the control channel, the CLI and MCP
+`ko.tsv`). Command ids, menu paths used for logic, `ui.menu.list`, the control channel, the CLI and MCP
 always use the English ids and labels, so agents and scripts never see translated text.
 
 Languages shipped: English (`en`, the source), Traditional Chinese (`zh-hant`, complete, in the vocabulary used

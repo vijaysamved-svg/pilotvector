@@ -179,7 +179,7 @@ mod tests {
         crate::testing::wait_for_cjk_fonts();
         let screen = Rect::from_min_size(Pos2::ZERO, vec2(800.0, 500.0));
         let mut failures = Vec::new();
-        for lang in ["en", "de", "fr", "ja"] {
+        for lang in ["en", "de", "fr", "ko"] {
             for answer in ["Cancel", "OK", "ui.dialog.confirm"] {
                 let (mut app, id) = app();
                 app.session.prefs.interface_language = lang.into();

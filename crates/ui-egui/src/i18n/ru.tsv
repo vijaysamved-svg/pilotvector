@@ -1,4 +1,4 @@
-# Russian (ru) catalog. Same format as zh-hant.tsv:  context <TAB> source <TAB> translation
+# Russian (ru) catalog. Same format as ko.tsv:  context <TAB> source <TAB> translation
 # (empty context = a plain UI string; `@id` = a command id; `@plural` = "one|other" forms).
 #
 # Clean-room: written from the meaning of PilotVector's English labels in neutral, international
@@ -5262,7 +5262,7 @@ liquify-list-end	{0}, {1}	{0} и {1}
 @msg	`{color}` is not a colour (#rrggbb or a preset name)	`{color}` не является цветом (#rrggbb или именем набора)
 @msg	`{id}` has no envelope dialog	`{id}` не имеет диалогового окна оболочки
 @msg	`{keep}` is not a side of this axis	`{keep}` не является стороной этой оси
-@msg	`{key}` must be `auto` or a language code such as `en` or `zh-hant`	`{key}` должно быть `auto` или кодом языка, например `en` или `zh-hant`
+@msg	`{key}` must be `auto` or a language code such as `en` or `ko`	`{key}` должно быть `auto` или кодом языка, например `en` или `ko`
 @msg	`{key}` must be a #rrggbb color	`{key}` должно быть цветом #rrggbb
 @msg	`{key}` must be a #rrggbb color or a layer color name	`{key}` должно быть цветом #rrggbb или названием цвета слоя
 @msg	unknown Live Paint option `{key}`	неизвестный параметр быстрой заливки `{key}`

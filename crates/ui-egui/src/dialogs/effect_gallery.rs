@@ -728,7 +728,7 @@ mod tests {
         crate::testing::wait_for_cjk_fonts();
         let viewport = Rect::from_min_size(Pos2::ZERO, vec2(800.0, 500.0));
         let mut preview_heights = Vec::new();
-        for language in ["en", "de", "ja"] {
+        for language in ["en", "de", "ko"] {
             let mut app = crate::testing::windowed(PilotvectorApp::new(Session::new(), Default::default()));
             app.session.prefs.interface_language = language.to_owned();
             let lang = app.ui_language();

@@ -318,7 +318,7 @@ mod tests {
         crate::testing::wait_for_cjk_fonts();
         let viewport = Rect::from_min_size(Pos2::ZERO, vec2(800.0, 500.0));
         let mut shown_labels = Vec::new();
-        for (language, expected) in [("en", "Levels"), ("de", "Stufen"), ("ja", "レベル数")] {
+        for (language, expected) in [("en", "Levels"), ("de", "Stufen"), ("ko", "레벨 수")] {
             let mut app = crate::testing::windowed(PilotvectorApp::new(Session::new(), Default::default()));
             app.session.prefs.interface_language = language.to_owned();
             let lang = app.ui_language();
@@ -359,6 +359,6 @@ mod tests {
             eprintln!("{language}: expected {expected:?}, found {found:?}");
             shown_labels.push(found);
         }
-        assert_eq!(shown_labels, [Some("Levels"), Some("Stufen"), Some("レベル数")]);
+        assert_eq!(shown_labels, [Some("Levels"), Some("Stufen"), Some("레벨 수")]);
     }
 }
